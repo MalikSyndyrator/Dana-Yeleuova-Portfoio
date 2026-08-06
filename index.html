@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Alice&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
 
 <!-- в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ
      GSAP + CustomEase + ScrollTrigger + ScrollToPlugin
@@ -101,9 +101,9 @@ html.is-scroll-locked .modal-close-btn--project{
 }
 body{
   width:100%;
-  background: url('bg.jpg') center center / cover no-repeat fixed #e0e0e0; /* РџРѕР»РѕР¶Рё СЃРІРѕРµ С„РѕС‚Рѕ РїРѕРґ РЅР°Р·РІР°РЅРёРµРј bg.jpg РІ РїР°РїРєСѓ */
-  color:#191919;
-  font-family:'Overpass Mono', monospace;
+  background: #FCF6E4;
+  color:#393737;
+  font-family:'Alice', serif;
   cursor:none;
   overflow-x:hidden;
 }
@@ -193,7 +193,7 @@ body{
   padding: 0 24px;
 }
 #loader-name {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Libre Baskerville', serif;
   font-size: clamp(48px, 8vw, 110px);
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -228,7 +228,7 @@ body{
   position: absolute;
   bottom: 40px;
   right: 48px;
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Libre Baskerville', serif;
   font-size: 11px;
   letter-spacing: 0.15em;
   color: rgba(255, 255, 255, 0.45);
@@ -259,10 +259,10 @@ nav{
 }
 /* Blend-mode removed per request to hardcode color to #191919 */
 .nav-logo{
-  font-family:'Barlow Condensed', sans-serif;
+  font-family:'Libre Baskerville', serif;
   font-size:15px;font-weight:800;
   letter-spacing:.18em;text-transform:uppercase;
-  color: #191919;
+  color: #393737;
   cursor: pointer;
   opacity:0;
   transform:translateY(-20px);
@@ -281,7 +281,7 @@ nav{
 .nav-links li a{
   font-size:12px;font-weight:300;
   letter-spacing:.12em;text-transform:uppercase;
-  color: #191919;text-decoration:none;
+  color: #393737;text-decoration:none;
   opacity:0;transform:translateY(-20px);
   position:relative;
   display: block;
@@ -353,7 +353,7 @@ nav{
   margin-bottom: 6px;
   margin-top: 16px;
   border-bottom: 1px solid #eee;
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Libre Baskerville', serif;
 }
 .work-dropdown-label:first-child {
   margin-top: 0;
@@ -363,7 +363,7 @@ nav{
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #111;
+  color: #393737;
   text-decoration: none;
   display: block;
   padding: 8px 0;
@@ -440,52 +440,15 @@ nav:has(.nav-work-wrapper:hover:not(.force-close)) ~ #nav-backdrop {
   overflow: visible;
 }
 .hero-inner{
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: clamp(16px, 2vw, 32px);
-}
-.hero-text{
-  grid-column: 1;
-  min-width: 0;
-}
-.hero-visual{
-  grid-column: 2;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin-right: clamp(24px, 4vw, 56px);
-  pointer-events: none;
-  perspective: 1200px;
+  width: 100%;
 }
-.hero-bird-img{
-  width: clamp(280px, 36vw, 500px);
-  height: auto;
-  display: block;
-  object-fit: contain;
-  opacity: 0;
-  transform-origin: 42% 58%;
-  will-change: opacity, transform, filter;
-}
-@media (max-width: 900px) {
-  .hero-inner{
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .hero-visual{
-    grid-column: 1;
-    justify-content: flex-start;
-    perspective: none;
-  }
-  .hero-bird-img{
-    width: min(100%, 420px);
-    transform-origin: 50% 55%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-bird-img{
-    will-change: opacity;
-  }
+.hero-text{
+  width: 100%;
+  text-align: center;
 }
 
 /* Fallback when GSAP CDN fails — keep content visible, no JS animations */
@@ -510,6 +473,13 @@ html.gsap-unavailable .about-text-links,
 html.gsap-unavailable .project-card-wrapper,
 html.gsap-unavailable .project-card-footer,
 html.gsap-unavailable .category-header,
+html.gsap-unavailable .section-intro-title,
+html.gsap-unavailable .section-intro-text,
+html.gsap-unavailable .want-cta-title,
+html.gsap-unavailable .brand-level-steps,
+html.gsap-unavailable .brand-level-title,
+html.gsap-unavailable .start-project-btn,
+html.gsap-unavailable .brand-level-socials,
 html.gsap-unavailable #loader-name {
   opacity: 1 !important;
   transform: none !important;
@@ -518,19 +488,46 @@ html.gsap-unavailable #loader-name {
 html.gsap-unavailable .hero-title {
   transform: translateY(0) !important;
 }
-html.gsap-unavailable .project-card {
-  clip-path: none !important;
+.hero-title-wrap{
+  overflow: hidden;
+  padding-bottom: 0.22em;
 }
-.hero-title-wrap{overflow:hidden;}
 .hero-title{
-  font-family:'Barlow Condensed', sans-serif;
+  font-family:'Libre Baskerville', serif;
   font-size:clamp(44px, 7vw, 96px);
-  font-weight:800;
-  line-height:.95;
+  font-weight:400;
+  line-height:110%;
   letter-spacing:-.03em;
-  text-transform: uppercase;
+  text-transform: none;
   transform:translateY(110%);
   will-change:transform;
+  padding-bottom: 0.08em;
+}
+.hero-title-lead,
+.hero-brand {
+  display: inline;
+}
+.hero-brand {
+  white-space: nowrap;
+}
+.hero-rotate{
+  display: inline-flex;
+  position: relative;
+  vertical-align: baseline;
+  overflow: hidden;
+  height: 1.25em;
+  align-items: flex-end;
+  white-space: nowrap;
+  text-align: left;
+  padding: 0 0.02em;
+  box-sizing: content-box;
+}
+.hero-rotate-word{
+  display: inline-block;
+  line-height: 1.25em;
+  padding-bottom: 0.06em;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
 }
 .hero-subtitle-wrap{overflow:hidden;margin-top:16px;}
 .hero-subtitle{
@@ -540,6 +537,7 @@ html.gsap-unavailable .project-card {
   display: flex;
   gap: 14px;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
 }
 .hero-cat-item,
@@ -572,92 +570,115 @@ html.gsap-unavailable .project-card {
   border-bottom: 1px solid currentColor;
 }
 
-/* в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ
-   ABOUT ME РЎР•РљР¦РРЇ (РћР±Рѕ РјРЅРµ)
-   в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   ABOUT ME СЕКЦИЯ (Обо мне)
+   ═══════════════════════════════════════════════════════════════════════════ */
 #about {
-  padding: 72px 48px 56px;
+  padding: clamp(72px, 12vh, 120px) var(--page-gutter, 48px) clamp(64px, 10vh, 100px);
   max-width: 1200px;
   margin: 0 auto;
 }
 #about::after {
-  content: '';
-  display: block;
-  height: 1px;
-  margin-top: 56px;
-  background: var(--rule-fade);
+  display: none;
 }
 .about-container {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 56px;
-  align-items: center;
+  grid-template-columns: minmax(260px, 0.95fr) 1.15fr;
+  gap: clamp(36px, 5vw, 72px);
+  align-items: start;
 }
 .about-img-wrap {
   width: 100%;
-  aspect-ratio: 3/4;
+  aspect-ratio: 1 / 1.05;
   overflow: hidden;
-  background: #111;
-  clip-path: inset(100% 0 0 0);
-  will-change: clip-path;
+  background: #e8e0d0;
+  border-radius: 18px;
+  opacity: 0;
+  transform: translateY(36px);
+  will-change: transform, opacity;
 }
 .about-img {
-  width: 100%; height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  transform: scale(1.1);
-  filter: grayscale(100%);
+  object-position: center top;
+  display: block;
+  transform: scale(1.04);
   will-change: transform;
 }
 .about-info {
   will-change: transform, opacity;
+  padding-top: 4px;
 }
 .about-title,
 .about-subtitle,
-.about-text {
+.about-text,
+.about-text-links {
   opacity: 0;
   transform: translateY(40px);
   will-change: transform, opacity;
 }
 .about-title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: clamp(32px, 5vw, 60px);
-  font-weight: 800;
-  text-transform: uppercase;
-  margin-bottom: 8px;
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(36px, 4.8vw, 56px);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #393737;
+  margin: 0 0 10px;
 }
 .about-subtitle {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 14px;
+  font-family: 'Alice', serif;
+  font-size: clamp(11px, 1.1vw, 13px);
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: inherit;
-  margin-bottom: 24px;
+  letter-spacing: 0.14em;
+  color: #393737;
+  margin: 0 0 28px;
 }
 .about-text {
-  font-size: 16px;
-  line-height: 1.6;
-  color: inherit;
-  margin-bottom: 16px;
-  font-weight: 300;
+  font-family: 'Alice', serif;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.65;
+  color: #393737;
+  margin: 0 0 1.15em;
+  font-weight: 400;
+}
+.about-text:last-child {
+  margin-bottom: 0;
 }
 .about-edu-link {
-  color: #fff;
-  text-decoration: none;
-  font-weight: 600;
-  border-bottom: 1.5px solid rgba(255, 255, 255, 0.4);
-  padding-bottom: 1px;
-  transition: border-color 0.25s, opacity 0.25s;
+  color: #393737;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  font-weight: 400;
+  border-bottom: none;
+  padding-bottom: 0;
+  transition: opacity 0.25s;
   cursor: none;
 }
 .about-edu-link:hover {
-  border-color: rgba(255, 255, 255, 1);
-  opacity: 0.8;
+  opacity: 0.55;
+  border-color: transparent;
 }
 .about-text-collapsible {
   display: block;
 }
 .about-text-links {
-  margin-top: 0;
+  margin-top: 28px;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  font-family: 'Alice', serif;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.55;
+  color: #393737;
+}
+.about-text-links .about-link-line {
+  margin: 0;
 }
 .about-read-more {
   display: none;
@@ -665,12 +686,12 @@ html.gsap-unavailable .project-card {
   padding: 0;
   border: none;
   background: none;
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Libre Baskerville', serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #191919;
+  color: #393737;
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -691,7 +712,8 @@ body.project-modal-open nav {
 #grid{
   display:grid;
   grid-template-columns:repeat(3, 1fr);
-  gap:36px 28px;
+  column-gap: 28px;
+  row-gap: 0;
   align-items:start;
   width: 100%;
   max-width: 1200px;
@@ -699,11 +721,70 @@ body.project-modal-open nav {
   padding: 8px 48px 80px;
 }
 
+.section-cases {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px 28px;
+  align-items: start;
+  margin-top: 36px;
+  will-change: transform, opacity;
+}
+
+.want-cta {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(80px, 14vh, 140px) var(--page-gutter, 48px) clamp(100px, 18vh, 180px);
+  min-height: min(70vh, 640px);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+.want-cta-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(32px, 5.5vw, 64px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #393737;
+  margin: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0.28em;
+  white-space: nowrap;
+  width: max-content;
+  max-width: 100%;
+  opacity: 0;
+  transform: translateY(48px);
+  will-change: transform, opacity;
+}
+.want-cta-static {
+  flex-shrink: 0;
+}
+.want-cta-rotate {
+  display: inline-flex;
+  position: relative;
+  vertical-align: baseline;
+  overflow: hidden;
+  height: 1.2em;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.want-cta-rotate-word {
+  display: inline-block;
+  line-height: 1.2em;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+}
+
 .category-header {
   grid-column: 1 / -1;
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Libre Baskerville', serif;
   font-size: 24px;
-  color: #191919;
+  color: #393737;
   padding-bottom: 14px;
   margin-top: 48px;
   margin-bottom: 4px;
@@ -725,19 +806,72 @@ body.project-modal-open nav {
   margin-top: 24px;
 }
 
+.section-intro {
+  grid-column: 1 / -1;
+  margin: 120px 0 0;
+  padding-bottom: 28px;
+  border-bottom: 1px solid rgba(57, 55, 55, 0.28);
+}
+.section-intro:first-of-type {
+  margin-top: 8px;
+}
+.section-intro-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #393737;
+  margin: 0 0 18px;
+  opacity: 0;
+  transform: translateY(28px);
+  will-change: transform, opacity;
+}
+.section-intro-text {
+  font-family: 'Alice', serif;
+  font-size: clamp(15px, 1.5vw, 18px);
+  font-weight: 400;
+  line-height: 1.55;
+  color: #393737;
+  max-width: none;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(24px);
+  will-change: transform, opacity;
+}
+.section-intro-line {
+  display: inline-block;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .section-intro-line {
+    white-space: normal;
+  }
+}
+
 .project-card-wrapper {
   display: flex;
   flex-direction: column;
   align-self: start;
+  opacity: 0;
+  transform: translateY(40px);
+  will-change: transform, opacity;
+}
+
+/* Illustration cards fade with the section — no rise offset (keeps gap under the rule equal to Branding) */
+#illustration-cases .project-card-wrapper {
+  opacity: 1;
+  transform: none;
 }
 
 .project-card{
   position:relative;
-  overflow:hidden;
+  overflow:visible;
   cursor:none;
-  clip-path:inset(100% 0 0 0);
-  will-change:clip-path,transform;
   background: transparent;
+  perspective: 800px;
+  transform-style: preserve-3d;
 }
 
 /* Пропорции карточек (разные высоты, верх выровнен сеткой) */
@@ -747,83 +881,159 @@ body.project-modal-open nav {
 .project-card.proj-ar-16-10 { aspect-ratio: 16/10; }
 .project-card.proj-ar-16-9 { aspect-ratio: 16/9; }
 
-/* РџРѕРґСЃРІРµС‚РєР° РїРµСЂРёРјРµС‚СЂР° РїСЂРё РїРµСЂРµС…РѕРґРµ */
-.project-highlight-outline {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 10;
-  opacity: 0;
-}
-/* Corner brackets вЂ” top-left, top-right, bottom-left, bottom-right */
-.project-highlight-outline::before,
-.project-highlight-outline::after {
-  content: '';
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  opacity: 0;
-  transition: opacity 0s;
-}
-.project-highlight-outline::before {
-  top: 0; left: 0;
-  border-top: 2.5px solid #fff;
-  border-left: 2.5px solid #fff;
-}
-.project-highlight-outline::after {
-  bottom: 0; right: 0;
-  border-bottom: 2.5px solid #fff;
-  border-right: 2.5px solid #fff;
-}
-/* Scan line */
-.project-highlight-scan {
-  position: absolute;
-  left: 0; right: 0;
-  top: 0;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), transparent);
-  z-index: 11;
-  opacity: 0;
-  pointer-events: none;
-}
-/* Flash overlay */
-.project-highlight-flash {
-  position: absolute;
-  inset: 0;
-  background: rgba(255,255,255,0);
-  z-index: 12;
-  pointer-events: none;
+.project-card-tilt{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #111;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
-/* РР·РѕР±СЂР°Р¶РµРЅРёРµ */
 .project-img{
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 1;
-  width:100%;height:100%;
+  width:100%;
+  height:100%;
   object-fit:cover;
   display:block;
-  transform:scale(1.12);
-  transform-origin: center center;
-  will-change:transform;
-  filter:grayscale(100%);
-  transition: filter 0.22s ease-out;
-}
-.project-card.is-in-view .project-img {
-  filter: grayscale(0%);
+  transition: filter 0.7s ease-out;
 }
 
-/* РРЅС„РѕСЂРјР°С†РёСЏ */
+.project-card-shade{
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.1) 45%, rgba(0,0,0,0.55) 100%);
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.project-card-rest,
+.project-card-hover{
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 22px 24px;
+  pointer-events: none;
+}
+
+.project-card-rest{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.project-card-hover{
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.project-card-overlay-title{
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #fff;
+  max-width: 70%;
+}
+
+.project-card-overlay-year{
+  font-family: 'Alice', serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  flex-shrink: 0;
+}
+
+.project-card-overlay-cat{
+  font-family: 'Alice', serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+
+.project-card-hover .project-card-overlay-title{
+  max-width: 100%;
+  margin-top: 8px;
+}
+
+.project-card-overlay-services{
+  list-style: none;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.project-card-overlay-services li{
+  font-family: 'Alice', serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+}
+
+.project-card-overlay-services li::before{
+  content: '/';
+  margin-right: 8px;
+  color: rgba(255,255,255,0.35);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover .project-img,
+  .project-card:focus-visible .project-img{
+    filter: blur(5px);
+  }
+  .project-card:hover .project-card-shade,
+  .project-card:focus-visible .project-card-shade{
+    opacity: 0.9;
+  }
+  .project-card:hover .project-card-rest,
+  .project-card:focus-visible .project-card-rest{
+    opacity: 0;
+  }
+  .project-card:hover .project-card-hover,
+  .project-card:focus-visible .project-card-hover{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-img,
+  .project-card-shade,
+  .project-card-rest,
+  .project-card-hover{
+    transition: none !important;
+  }
+  .project-card:hover .project-img,
+  .project-card:focus-visible .project-img{
+    filter: none;
+  }
+}
+
+/* Информация */
 .project-card-footer {
   margin-top: 18px;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  font-family: 'Inter', sans-serif;
-  opacity: 0;
-  transform: translateY(20px);
+  font-family: 'Alice', serif;
 }
 .project-card-title {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Libre Baskerville', serif;
   font-size: 15px;
   font-weight: 700;
   text-transform: uppercase;
@@ -836,29 +1046,22 @@ body.project-modal-open nav {
   margin-top: 4px;
 }
 .project-card-num {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Libre Baskerville', serif;
   font-size: 11px;
   color: #444;
   font-weight: 700;
 }
 
-/* в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ
-   РљРћРќРўРђРљРўР« РЎРќРР—РЈ (CONTACTS SECTION)
-   в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ */
-#contact {
-  padding: 120px 48px 60px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
+/* Contact nav scrolls to footer (#contact) */
 .contact-sup {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Libre Baskerville', serif;
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   color: #666;
 }
 .contact-title {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Libre Baskerville', serif;
   font-size: clamp(40px, 7vw, 85px);
   font-weight: 800;
   text-transform: uppercase;
@@ -912,20 +1115,138 @@ body.project-modal-open nav {
 .social-link:hover::after {
   width: 100%;
 }
-.main-footer {
+
+.brand-level {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(80px, 14vh, 140px) var(--page-gutter, 48px) clamp(72px, 12vh, 120px);
+  text-align: center;
   display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  color: #444;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding-top: 40px;
-  border-top: 1px solid var(--rule-soft);
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.5vh, 28px);
+}
+.brand-level-steps {
+  margin: 0;
+  font-family: 'Alice', serif;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.5;
+  color: #393737;
+  font-weight: 400;
+  opacity: 0;
+  transform: translateY(28px);
+  will-change: transform, opacity;
+}
+.brand-level-title {
+  margin: 0;
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(28px, 4.5vw, 52px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #393737;
+  opacity: 0;
+  transform: translateY(36px);
+  will-change: transform, opacity;
+}
+.start-project-btn {
+  position: relative;
+  margin-top: clamp(8px, 1.5vh, 16px);
+  padding: 14px 36px;
+  border: 1.5px solid #393737;
+  background: transparent;
+  color: #393737;
+  font-family: 'Alice', serif;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.2;
+  cursor: none;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(28px);
+  will-change: transform, opacity, background-color, color;
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.start-project-btn-track {
+  display: grid;
+  place-items: center;
+  min-width: 12.5em;
+  height: 1.25em;
+  overflow: hidden;
+}
+.start-project-label {
+  grid-area: 1 / 1;
+  display: block;
+  white-space: nowrap;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.35s ease;
+}
+.start-project-label--default {
+  transform: translateY(0);
+  opacity: 1;
+}
+.start-project-label--hover,
+.start-project-label--copied {
+  transform: translateY(110%);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .start-project-btn:hover {
+    background: #393737;
+    color: #FCF6E4;
+  }
+  .start-project-btn:hover .start-project-label--default {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  .start-project-btn:hover .start-project-label--hover {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .start-project-btn:hover .start-project-label--copied {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+}
+.start-project-btn.is-copied {
+  background: #393737;
+  color: #FCF6E4;
+}
+.start-project-btn.is-copied .start-project-label--default,
+.start-project-btn.is-copied .start-project-label--hover {
+  transform: translateY(-110%);
+  opacity: 0;
+}
+.start-project-btn.is-copied .start-project-label--copied {
+  transform: translateY(0);
+  opacity: 1;
+}
+@media (hover: none) {
+  .start-project-btn {
+    cursor: pointer;
+  }
+}
+.brand-level-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 4px;
+  opacity: 0;
+  transform: translateY(20px);
+  will-change: transform, opacity;
+}
+.brand-level-socials .social-icon-link svg {
+  width: 20px;
+  height: 20px;
 }
 
-/* в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ
-   РџРћР”Р РћР‘РќР«Р™ РџР РћР•РљРў (MODAL WINDOW)
-   в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ */
+/* ═══════════════════════════════════════════════════════════════════════════
+   ПОДРОБНЫЙ ПРОЕКТ (MODAL WINDOW)
+   ═══════════════════════════════════════════════════════════════════════════ */
 #project-modal {
   position: fixed;
   inset: 0;
@@ -940,18 +1261,13 @@ body.project-modal-open nav {
 }
 /* Draftt — вся модалка как главная страница, текст чёрный */
 #project-modal.project-modal--site {
-  background-color: #e0e0e0;
-  background-image: url('bg.jpg');
-  background-position: center center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  color: #191919;
+  background: #FCF6E4;
+  color: #393737;
 }
 body.project-modal-open:has(#project-modal.project-modal--site) .modal-close-btn--project,
 body.project-modal-open:has(#artist-modal.project-modal--site) .modal-close-btn--project,
 body.project-modal-open:has(#education-modal.project-modal--site) .modal-close-btn--project {
-  color: #191919;
+  color: #393737;
 }
 body.project-modal-open:has(#project-modal.project-modal--site) .modal-close-btn--project::after,
 body.project-modal-open:has(#artist-modal.project-modal--site) .modal-close-btn--project::after,
@@ -969,7 +1285,7 @@ body.project-modal-open:has(#education-modal.project-modal--site) .modal-close-b
 #artist-modal.project-modal--site .modal-title,
 #artist-modal.project-modal--site .artist-modal-intro,
 #artist-modal.project-modal--site .artist-section-title {
-  color: #191919;
+  color: #393737;
 }
 #project-modal.project-modal--site .modal-meta-label {
   color: #666;
@@ -984,7 +1300,7 @@ body.project-modal-open:has(#education-modal.project-modal--site) .modal-close-b
   background: none;
   border: none;
   color: inherit;
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Libre Baskerville', serif;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -1045,14 +1361,14 @@ body.project-modal-open .modal-close-btn--project::after {
   margin-bottom: 60px;
 }
 .modal-num {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Libre Baskerville', serif;
   font-size: 14px;
   color: inherit;
   font-weight: 700;
   margin-bottom: 12px;
 }
 .modal-title {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Libre Baskerville', serif;
   font-size: clamp(40px, 6vw, 80px);
   font-weight: 800;
   text-transform: uppercase;
@@ -1182,15 +1498,7 @@ body.project-modal-open .modal-close-btn--project::after {
   display: block;
 }
 .draftt-gallery-caption {
-  font-family: 'Overpass Mono', monospace;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #999;
-  margin-top: 14px;
-  text-align: center;
-  width: 100%;
+  display: none !important;
 }
 .draftt-gallery-item--logo-single .draftt-gallery-media {
   display: flex;
@@ -1202,18 +1510,6 @@ body.project-modal-open .modal-close-btn--project::after {
   grid-template-columns: 1fr 1fr;
   gap: 24px;
   align-items: end;
-}
-.modal-gallery--linea .draftt-gallery-caption,
-.modal-gallery--athena .draftt-gallery-caption,
-.modal-gallery--thisisme .draftt-gallery-caption,
-.modal-gallery--vitnastaivaet .draftt-gallery-caption,
-.modal-gallery--sapar .draftt-gallery-caption,
-.modal-gallery--sanaga .draftt-gallery-caption,
-.modal-gallery--kiko .draftt-gallery-caption,
-.modal-gallery--moleskine .draftt-gallery-caption,
-.modal-gallery--matchaverde .draftt-gallery-caption,
-.modal-gallery--fiora .draftt-gallery-caption {
-  color: #666;
 }
 .modal-gallery--matchaverde .draftt-gallery-item--logo-single .draftt-gallery-media img,
 .modal-gallery--matchaverde .draftt-gallery-row--1 .draftt-gallery-item--logo-single img {
@@ -1242,7 +1538,7 @@ body.project-modal-open .modal-close-btn--project::after {
   border-radius: 999px;
   background: rgba(10, 10, 10, 0.55);
   color: #fff;
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Libre Baskerville', serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -1373,19 +1669,14 @@ body.project-modal-open .modal-close-btn--project::after {
   display: none !important;
 }
 #artist-modal.project-modal--site {
-  background-color: #e0e0e0;
-  background-image: url('bg.jpg');
-  background-position: center center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  color: #191919;
+  background: #FCF6E4;
+  color: #393737;
 }
 #artist-modal .modal-header {
   margin-bottom: 8px;
 }
 .artist-modal-intro {
-  font-family: 'Overpass Mono', monospace;
+  font-family: 'Alice', serif;
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1401,7 +1692,7 @@ body.project-modal-open .modal-close-btn--project::after {
   opacity: 0;
 }
 .artist-section-title {
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Libre Baskerville', serif;
   font-size: clamp(20px, 2.5vw, 28px);
   font-weight: 700;
   text-transform: uppercase;
@@ -1459,7 +1750,7 @@ body.project-modal-open .modal-close-btn--project::after {
   border: 1px solid var(--rule);
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.35);
-  color: #191919;
+  color: #393737;
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
@@ -1497,7 +1788,7 @@ body.project-modal-open .modal-close-btn--project::after {
   margin: 10px 0 0;
   padding-right: 2px;
   text-align: right;
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Libre Baskerville', serif;
   font-size: 10px;
   font-weight: 400;
   letter-spacing: 0.2em;
@@ -1552,7 +1843,7 @@ body.project-modal-open .modal-close-btn--project::after {
   position: fixed;
   bottom: 28px;
   right: 48px;
-  font-family: 'Barlow Condensed', sans-serif;
+  font-family: 'Libre Baskerville', serif;
   font-size: 11px;
   letter-spacing: .16em;
   text-transform: uppercase;
@@ -1579,10 +1870,10 @@ body.project-modal-open .modal-close-btn--project::after {
 .contact-container {
   position: relative;
   padding: 80px 48px 24px 48px;
-  background: #e0e0e0;
+  background: #FCF6E4;
 }
 .contact-sup-circle {
-  font-family: "Overpass Mono", monospace;
+  font-family: "Alice", serif;
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1605,12 +1896,12 @@ body.project-modal-open .modal-close-btn--project::after {
   margin-bottom: 24px;
 }
 .contact-title {
-  font-family: "Barlow Condensed", sans-serif;
+  font-family: "Libre Baskerville", serif;
   font-size: 80px;
   font-weight: 700;
   text-transform: uppercase;
   line-height: 0.9;
-  color: #191919;
+  color: #393737;
   margin: 0;
 }
 .contact-right-col {
@@ -1620,16 +1911,16 @@ body.project-modal-open .modal-close-btn--project::after {
 }
 .contact-label {
   display: block;
-  font-family: "Overpass Mono", monospace;
+  font-family: "Alice", serif;
   font-size: 11px;
   letter-spacing: 0.1em;
   color: #555;
   margin-bottom: 16px;
 }
 .contact-link-val {
-  font-family: "Overpass Mono", monospace;
+  font-family: "Alice", serif;
   font-size: 16px;
-  color: #191919;
+  color: #393737;
   text-decoration: none;
   transition: opacity 0.3s;
 }
@@ -1641,7 +1932,7 @@ body.project-modal-open .modal-close-btn--project::after {
   gap: 16px;
 }
 .social-icon-link {
-  color: #191919;
+  color: #393737;
   transition: transform 0.3s, opacity 0.3s;
   display: flex;
   align-items: center;
@@ -1674,18 +1965,13 @@ body.project-modal-open .modal-close-btn--project::after {
   overflow-anchor: none;
   padding: 120px 48px 80px;
   opacity: 0;
-  color: #191919;
-  font-family: 'Overpass Mono', monospace;
+  color: #393737;
+  font-family: 'Alice', serif;
   font-size: 13px;
   line-height: 1.45;
 }
 #education-modal.project-modal--site {
-  background-color: #e0e0e0;
-  background-image: url('bg.jpg');
-  background-position: center center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  background: #FCF6E4;
 }
 .edu-modal-inner {
   max-width: 1080px;
@@ -1925,8 +2211,14 @@ body.project-modal-open .modal-close-btn--project::after {
   }
   #grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 28px 22px;
+    column-gap: 22px;
+    row-gap: 0;
     padding: 8px var(--page-gutter) 64px;
+  }
+  .section-cases {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 22px;
+    margin-top: 28px;
   }
   .about-container {
     grid-template-columns: 1fr;
@@ -1935,9 +2227,6 @@ body.project-modal-open .modal-close-btn--project::after {
   .about-img-wrap {
     max-width: 280px;
     margin: 0 auto;
-  }
-  #contact {
-    padding: 80px var(--page-gutter) 48px;
   }
   .contact-container {
     padding: 64px var(--page-gutter) 20px;
@@ -2025,7 +2314,7 @@ body.project-modal-open .modal-close-btn--project::after {
     background-attachment: scroll;
   }
   #main-wrapper {
-    padding-top: 72px;
+    padding-top: 0;
   }
   nav {
     padding: var(--nav-pad-y) var(--page-gutter);
@@ -2041,46 +2330,92 @@ body.project-modal-open .modal-close-btn--project::after {
     display: none !important;
   }
   #hero {
-    padding: 0 var(--page-gutter) 40px;
-    min-height: auto;
-    padding-top: 8px;
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding: 0 var(--page-gutter);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-inner {
+    width: 100%;
+    min-height: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+  }
+  .hero-text {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-title-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
   }
   .hero-title {
-    font-size: clamp(36px, 11vw, 56px);
+    font-size: clamp(32px, 9.5vw, 48px);
+    text-align: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .hero-title-lead,
+  .hero-rotate,
+  .hero-brand {
+    display: block;
+    width: 100%;
+  }
+  .hero-rotate {
+    display: inline-flex;
+    margin: 0;
+    width: auto;
+  }
+  .hero-subtitle-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: center;
   }
   .hero-subtitle {
-    font-size: 12px;
-    gap: 10px;
-  }
-  .hero-bird-img {
-    width: min(100%, 300px);
+    font-size: 11px;
+    gap: 8px;
+    justify-content: center;
+    text-align: center;
   }
   #about {
-    padding: 48px var(--page-gutter) 40px;
+    padding: 8px var(--page-gutter) 40px;
   }
   #about::after {
     margin-top: 40px;
   }
   .about-container {
     grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .about-img-wrap {
-    max-width: min(100%, 320px);
-    margin: 0 auto;
-    grid-column: auto;
-    grid-row: auto;
+    gap: 28px;
   }
   .about-info {
     grid-column: auto;
     min-width: 0;
   }
   .about-title {
-    font-size: clamp(32px, 8vw, 44px);
+    font-size: clamp(28px, 8vw, 40px);
     margin-bottom: 8px;
   }
   .about-subtitle {
-    font-size: 13px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
     margin-bottom: 20px;
   }
   .about-text-collapsible {
@@ -2099,7 +2434,7 @@ body.project-modal-open .modal-close-btn--project::after {
     right: 0;
     bottom: 0;
     height: 3em;
-    background: linear-gradient(to bottom, rgba(224, 224, 224, 0), rgba(224, 224, 224, 0.92));
+    background: linear-gradient(to bottom, rgba(252, 246, 228, 0), rgba(252, 246, 228, 0.95));
     pointer-events: none;
   }
   .about-text {
@@ -2110,8 +2445,8 @@ body.project-modal-open .modal-close-btn--project::after {
   .about-read-more {
     display: inline-block;
   }
-  .about-text-links {
-    margin-top: 4px;
+  .about-text-collapsible .about-text-links {
+    margin-top: 8px;
   }
   #loader {
     padding: 0 20px;
@@ -2136,14 +2471,102 @@ body.project-modal-open .modal-close-btn--project::after {
   }
   #grid {
     grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 4px var(--page-gutter) 48px;
+    column-gap: 0;
+    row-gap: 28px;
+    padding: 4px 0 48px;
+  }
+  .section-intro {
+    padding-left: var(--page-gutter);
+    padding-right: var(--page-gutter);
+  }
+  .section-cases {
+    display: flex;
+    grid-template-columns: none;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-gutter);
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding: 4px var(--page-gutter) 8px;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+    cursor: grab;
+  }
+  .section-cases::-webkit-scrollbar {
+    display: none;
+  }
+  .section-cases .project-card-wrapper {
+    flex: 0 0 min(78vw, 320px);
+    width: min(78vw, 320px);
+    max-width: 78vw;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    opacity: 1;
+    transform: none;
+    align-self: stretch;
+  }
+  .section-cases .project-card {
+    cursor: pointer;
+  }
+  .cases-carousel-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 14px var(--page-gutter) 4px;
+  }
+  .cases-carousel-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: rgba(57, 55, 55, 0.22);
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cases-carousel-dot.is-active {
+    background: #393737;
+    transform: scale(1.15);
+  }
+  .want-cta {
+    min-height: 0;
+    margin: 0;
+    padding: 12px var(--page-gutter) 18px;
+    justify-content: center;
+    align-items: center;
+  }
+  .want-cta-title {
+    font-size: clamp(16px, 5.2vw, 26px);
+    gap: 0.22em;
+    text-align: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #about {
+    padding: 8px var(--page-gutter) 40px;
+  }
+  .about-img-wrap {
+    max-width: min(100%, 360px);
+    margin: 0 auto;
+    border-radius: 16px;
+    grid-column: auto;
+    grid-row: auto;
   }
   .category-header {
     font-size: 20px;
     margin-top: 20px;
     margin-bottom: 2px;
     padding-bottom: 10px;
+  }
+  .section-intro-title {
+    font-size: 20px;
   }
   .category-header:first-of-type {
     margin-top: 12px;
@@ -2168,10 +2591,11 @@ body.project-modal-open .modal-close-btn--project::after {
     font-size: 15px;
     word-break: break-word;
   }
-  .main-footer {
-    flex-direction: column;
-    gap: 8px;
-    align-items: flex-start;
+  .brand-level {
+    padding: 64px var(--page-gutter) 56px;
+  }
+  .brand-level-title {
+    font-size: clamp(24px, 7vw, 36px);
   }
   #project-modal,
   #artist-modal {
@@ -2318,12 +2742,21 @@ body.project-modal-open .modal-close-btn--project::after {
   }
   #grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 26px 22px;
+    column-gap: 22px;
+    row-gap: 0;
     padding: 8px var(--page-gutter) 72px;
+  }
+  .section-cases {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px 22px;
+    margin-top: 26px;
   }
   .category-header {
     font-size: 22px;
     margin-top: 36px;
+  }
+  .section-intro-title {
+    font-size: 22px;
   }
   .category-header:first-of-type {
     margin-top: 20px;
@@ -2352,10 +2785,6 @@ body.project-modal-open .modal-close-btn--project::after {
   .contact-link-val {
     font-size: clamp(14px, 1.6vw, 16px);
     word-break: break-word;
-  }
-  .main-footer {
-    align-items: center;
-    padding-top: 32px;
   }
   .scroll-hint {
     right: max(var(--page-gutter), env(safe-area-inset-right, 0px));
@@ -2402,27 +2831,8 @@ body.project-modal-open .modal-close-btn--project::after {
   }
 }
 
-/* iPad landscape — hero в две колонки */
+/* iPad landscape */
 @media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) {
-  .hero-inner {
-    grid-template-columns: 1fr auto;
-    gap: 28px;
-    align-items: center;
-  }
-  .hero-text {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .hero-visual {
-    grid-column: 2;
-    grid-row: 1;
-    justify-content: center;
-    margin-right: 0;
-  }
-  .hero-bird-img {
-    width: min(40vw, 400px);
-    transform-origin: 42% 58%;
-  }
   .contact-grid-layout {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(28px, 4vw, 56px);
@@ -2447,32 +2857,8 @@ body.project-modal-open .modal-close-btn--project::after {
   }
 }
 
-/* iPad portrait — hero по центру */
+/* iPad portrait */
 @media (min-width: 768px) and (max-width: 1366px) and (orientation: portrait) {
-  .hero-inner {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    justify-items: center;
-  }
-  .hero-text {
-    grid-column: 1;
-    grid-row: 1;
-    width: 100%;
-    text-align: center;
-  }
-  .hero-visual {
-    grid-column: 1;
-    grid-row: 2;
-    justify-content: center;
-    margin-right: 0;
-  }
-  .hero-bird-img {
-    width: min(70%, 360px);
-    margin: 0 auto;
-  }
-  .hero-subtitle {
-    justify-content: center;
-  }
   .contact-grid-layout {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -2491,15 +2877,9 @@ body.project-modal-open .modal-close-btn--project::after {
     height: 48px;
     align-self: center;
   }
-  .main-footer {
-    width: 100%;
-  }
 }
 
 @media (max-width: 480px) {
-  .hero-visual {
-    margin-right: 0;
-  }
   .contact-social-links {
     flex-wrap: wrap;
     gap: 12px;
@@ -2565,19 +2945,13 @@ body.project-modal-open .modal-close-btn--project::after {
     <li class="nav-work-wrapper">
       <a href="#" id="work-nav-trigger">Work</a>
       <ul class="work-dropdown" id="work-dropdown">
-        <li class="work-dropdown-label">Graphic Designer</li>
+        <li class="work-dropdown-label">Branding</li>
         <li><a href="#" data-project-target="14">FIORA</a></li>
+        <li><a href="#" data-project-target="15">Shades of Bloom</a></li>
+        <li><a href="#" data-project-target="16">Fleur Ballet</a></li>
         <li><a href="#" data-project-target="13">Matcha Verde</a></li>
-        <li><a href="#" data-project-target="01">Draftt</a></li>
-        <li><a href="#" data-project-target="02">Linea</a></li>
         <li><a href="#" data-project-target="03">Athena</a></li>
-        <li><a href="#" data-project-target="08">Vit Nastaivaet</a></li>
-        <li><a href="#" data-project-target="09">Sapar</a></li>
-        <li class="work-dropdown-label">Ai creator</li>
-        <li><a href="#" data-project-target="11">Kiko Milano</a></li>
-        <li><a href="#" data-project-target="12">Moleskine</a></li>
-        <li class="work-dropdown-label">Illustrator</li>
-        <li><a href="#" data-project-target="10">Sanaga Yong Chimpanzee Rescue</a></li>
+        <li class="work-dropdown-label">Illustration</li>
         <li><a href="#" data-project-target="06">This Is Me</a></li>
       </ul>
     </li>
@@ -2589,8 +2963,6 @@ body.project-modal-open .modal-close-btn--project::after {
 <!-- Backdrop blur overlay for Work dropdown -->
 <div id="nav-backdrop"></div>
 
-<button type="button" class="scroll-hint" id="scroll-hint" aria-label="Scroll down">SCROLL DOWN</button>
-
 <!-- в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ
      РћРЎРќРћР’РќРћР™ РЎРљР РћР›Р›РР РЈР•РњР«Р™ РљРћРќРўР•РќРў (РњРћР–РќРћ РљР РЈРўРРўР¬!)
      в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ -->
@@ -2601,55 +2973,23 @@ body.project-modal-open .modal-close-btn--project::after {
     <div class="hero-inner">
       <div class="hero-text">
         <div class="hero-title-wrap">
-          <h1 class="hero-title">Portfolio</h1>
+          <h1 class="hero-title">
+            <span class="hero-title-lead">Let me elevate your</span>
+            <span class="hero-rotate" aria-live="polite">
+              <span class="hero-rotate-word">caffe</span>
+            </span>
+            <span class="hero-brand">brand.</span>
+          </h1>
         </div>
         <div class="hero-subtitle-wrap">
           <p class="hero-subtitle">
-            <button class="cat-link hero-cat-item" data-scroll-to="graphic-designer">Graphic Designer</button>
+            <button class="cat-link hero-cat-item" data-scroll-to="about">DANA</button>
             <span class="hero-cat-sep">|</span>
-            <button class="cat-link hero-cat-item" data-scroll-to="ai-creator">Ai creator</button>
+            <button class="cat-link hero-cat-item" data-scroll-to="graphic-designer">Graphic Designer</button>
             <span class="hero-cat-sep">|</span>
             <button class="cat-link hero-cat-item" data-scroll-to="illustrator">Illustrator</button>
           </p>
         </div>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <img class="hero-bird-img" src="hero-bird-flight.png" alt="" width="480" height="480" decoding="async"/>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT ME РЎР•РљР¦РРЇ (РћР±Рѕ РјРЅРµ РІ РЅР°С‡Р°Р»Рµ РїРѕСЂС‚С„РѕР»РёРѕ) -->
-  <section id="about">
-    <div class="about-container">
-      <!-- Р—Р°РіР»СѓС€РєР° С„РѕС‚РѕРіСЂР°С„РёРё -->
-      <!-- Фотография -->
-      <div class="about-img-wrap">
-        <img class="about-img"
-             src="mylove.webp"
-             alt="Dana Yeleuova"/>
-      </div>
-      <!-- Краткое био -->
-      <div class="about-info">
-        <h2 class="about-title">Dana</h2>
-        <h3 class="about-subtitle">Graphic Designer &amp; AI Creator</h3>
-        <div class="about-text-collapsible" id="about-text-collapsible">
-          <p class="about-text">
-            I am a Graphic Designer and AI creator based in Florence, working globally across brand identity, advertising campaigns, editorial design and bespoke digital experiences.
-          </p>
-          <p class="about-text">
-            I create visual systems that bring clarity, structure and emotional presence to a brand. My work is not only about aesthetics, but about building experiences that stay in people&rsquo;s minds: through identity, layout, storytelling, art direction and campaign visuals.
-          </p>
-          <p class="about-text">
-            With a multicultural background and experience across international creative environments, I approach each project with a wide visual perspective and a strong sense of context. My approach combines graphic design, art direction and AI-assisted visual production to create distinctive identities, campaign concepts and digital content for brands that want to stand out with intention.
-          </p>
-        </div>
-        <button type="button" class="about-read-more" id="about-read-more" aria-expanded="false" aria-controls="about-text-collapsible">
-          <span class="about-read-more-label">Read more</span>
-        </button>
-        <p class="about-text about-text-links">
-          Explore my <a href="#" id="education-trigger" class="about-edu-link">education</a> &amp; <a href="#" id="artist-trigger" class="about-edu-link">artist</a> background.
-        </p>
       </div>
     </div>
   </section>
@@ -2658,7 +2998,11 @@ body.project-modal-open .modal-close-btn--project::after {
        РЎР•РўРљРђ РџР РћР•РљРўРћР’ (РљР»РёРє РѕС‚РєСЂС‹РІР°РµС‚ РїСЂРѕРµРєС‚)
        в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ -->
   <main id="grid">
-    <h2 class="category-header" id="cat-graphic-designer">Graphic Designer</h2>
+    <header class="section-intro" id="cat-graphic-designer">
+      <h2 class="section-intro-title">Branding</h2>
+      <p class="section-intro-text"><span class="section-intro-line">Explore a selection of my branding projects: from logo systems and visual identities to packaging, print materials, social media design.</span><br/>All created to help businesses communicate clearly and build a consistent visual presence :)</p>
+    </header>
+    <div class="section-cases" id="branding-cases">
     <!-- ══ КАРТОЧКА 1 — FIORA ══ -->
     <div class="project-card-wrapper">
       <article class="project-card project-card--color proj-ar-4-5" data-project="14"
@@ -2673,20 +3017,65 @@ body.project-modal-open .modal-close-btn--project::after {
         <img class="project-img"
              src="FIORA/6.webp"
              alt="FIORA — flower shop brand identity"/>
-        <div class="project-highlight-outline"></div>
-        <div class="project-highlight-scan"></div>
-        <div class="project-highlight-flash"></div>
       </article>
       <div class="project-card-footer">
         <div>
           <h2 class="project-card-title">FIORA</h2>
-          <p class="project-card-meta">Brand Identity · 2026</p>
+          <p class="project-card-meta">Flower shop</p>
         </div>
         <span class="project-card-num">01</span>
       </div>
     </div>
 
-    <!-- ══ КАРТОЧКА 2 — Matcha Verde ══ -->
+    <!-- ══ КАРТОЧКА 2 — Shades of Bloom ══ -->
+    <div class="project-card-wrapper">
+      <article class="project-card project-card--color proj-ar-4-5" data-project="15"
+               data-title="Shades of Bloom"
+               data-client="Shades of Bloom"
+               data-role="Brand Identity, Illustrations, Print designs"
+               data-software="Procreate, Figma, InDesign"
+               data-year="2026"
+               data-img="Bloom/post-14.webp"
+               data-gallery="portfolio"
+               data-desc="A small branding project for Shades of Bloom — a beautiful farm-grown flower brand specialising in seasonal blooms and dahlias. I discovered the founder’s bouquets through Reels and immediately felt inspired to create a visual identity that would reflect their softness, charm and handmade character. As a brand owner didn't have any designer from the start, it was created practically from the scratch through a collaborative briefing and with love &lt;3">
+        <img class="project-img"
+             src="Bloom/post-14.webp"
+             alt="Shades of Bloom — flower brand identity"/>
+      </article>
+      <div class="project-card-footer">
+        <div>
+          <h2 class="project-card-title">Shades of Bloom</h2>
+          <p class="project-card-meta">Flower farm</p>
+        </div>
+        <span class="project-card-num">02</span>
+      </div>
+    </div>
+
+    <!-- ══ КАРТОЧКА 3 — Fleur Ballet ══ -->
+    <div class="project-card-wrapper">
+      <article class="project-card project-card--color proj-ar-4-5" data-project="16"
+               data-title="Fleur Ballet"
+               data-client="FLEUR BALLET"
+               data-role="Brand Identity, Print &amp; Social Media Design"
+               data-software="Illustrator, Figma, InDesign"
+               data-year="2026"
+               data-img="Fleur Ballet/post-09.webp"
+               data-gallery="portfolio"
+               data-desc="FLEUR BALLET is a visual identity created for an adult ballet studio. The goal was to challenge the idea that ballet belongs only to childhood and present it as an elegant and welcoming practice that can be started at any age. Inspired by softness, movement and grace, the identity combines a delicate monogram, expressive floral imagery and refined typography. The system extends across printed materials, membership and gift cards, merchandise and social media, creating a graceful yet distinctive experience at every touchpoint.">
+        <img class="project-img"
+             src="Fleur Ballet/post-09.webp"
+             alt="Fleur Ballet — brand identity"/>
+      </article>
+      <div class="project-card-footer">
+        <div>
+          <h2 class="project-card-title">Fleur Ballet</h2>
+          <p class="project-card-meta">Ballet studio</p>
+        </div>
+        <span class="project-card-num">03</span>
+      </div>
+    </div>
+
+    <!-- ══ КАРТОЧКА 4 — Matcha Verde ══ -->
     <div class="project-card-wrapper">
       <article class="project-card project-card--color proj-ar-4-5" data-project="13"
                data-title="Matcha Verde"
@@ -2700,68 +3089,11 @@ body.project-modal-open .modal-close-btn--project::after {
         <img class="project-img"
              src="Matcha verde/matchacup.webp"
              alt="Matcha Verde — café brand identity"/>
-        <div class="project-highlight-outline"></div>
-        <div class="project-highlight-scan"></div>
-        <div class="project-highlight-flash"></div>
       </article>
       <div class="project-card-footer">
         <div>
           <h2 class="project-card-title">Matcha Verde</h2>
-          <p class="project-card-meta">Brand Identity · 2026</p>
-        </div>
-        <span class="project-card-num">02</span>
-      </div>
-    </div>
-
-    <!-- ══ КАРТОЧКА 3 — Draftt ══ -->
-    <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="01"
-               data-title="Draftt"
-               data-client="draftt. Eyewear"
-               data-role="Brand identity, Social Media design, Packaging design"
-               data-software="Photoshop, InDesign, Figma"
-               data-year="2025"
-               data-img="draftt/instpost2.webp"
-               data-gallery="portfolio"
-               data-desc="draftt. is an item-brand of young Kazakhstani entrepreneurs who produce sports glasses, caps, bottles, notebooks, T-shirts, hoodies, and more. The brand connects young, active people who value movement and togetherness over perfection. For this project, I was tasked with creating a brand identity that reflects courage, forward movement, and motivation for young people around the world.">
-        <img class="project-img"
-             src="draftt/instpost2.webp"
-             alt="Draftt — brand identity and packaging"/>
-        <div class="project-highlight-outline"></div>
-        <div class="project-highlight-scan"></div>
-        <div class="project-highlight-flash"></div>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">Draftt</h2>
-          <p class="project-card-meta">Brand Identity · 2025</p>
-        </div>
-        <span class="project-card-num">03</span>
-      </div>
-    </div>
-
-    <!-- ══ КАРТОЧКА 4 — Linea ══ -->
-    <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="02"
-               data-title="Linea"
-               data-client="LINEA coffee (study-case)"
-               data-role="Logotype, Packaging design"
-               data-software="Figma, Illustrator, InDesign"
-               data-year="2025"
-               data-img="line a/cup.webp"
-               data-gallery="portfolio"
-               data-desc="LINEA Coffee is a conceptual coffee shop brand inspired by the idea of fast life, big city and a coffee as a part of daily rituals. “Coffee as a part of the route” is a main conception of this brand, created for hardworking young-adults, grabbing their coffee on the way to their job.">
-        <img class="project-img"
-             src="line a/cup.webp"
-             alt="Linea — brand identity"/>
-        <div class="project-highlight-outline"></div>
-        <div class="project-highlight-scan"></div>
-        <div class="project-highlight-flash"></div>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">Linea</h2>
-          <p class="project-card-meta">Brand Identity · 2025</p>
+          <p class="project-card-meta">Matcha café</p>
         </div>
         <span class="project-card-num">04</span>
       </div>
@@ -2781,156 +3113,22 @@ body.project-modal-open .modal-close-btn--project::after {
         <img class="project-img"
              src="athena/instpost.webp"
              alt="Athena — brand identity"/>
-        <div class="project-highlight-outline"></div>
-        <div class="project-highlight-scan"></div>
-        <div class="project-highlight-flash"></div>
       </article>
       <div class="project-card-footer">
         <div>
           <h2 class="project-card-title">Athena</h2>
-          <p class="project-card-meta">Brand Identity · 2025</p>
+          <p class="project-card-meta">Fitness studio</p>
         </div>
         <span class="project-card-num">05</span>
       </div>
     </div>
-
-    <!-- ══ КАРТОЧКА 6 — Vit Nastaivaet ══ -->
-    <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="08"
-               data-title="Vit Nastaivaet"
-               data-client="Vitaliy Gasukha"
-               data-role="Logotype, Illustration, Packaging design"
-               data-software="Procreate, InDesign"
-               data-year="2025"
-               data-img="vitnastaivaet/mockup1.webp"
-               data-gallery="portfolio"
-               data-desc="Vit Nastaivaet (eng: Vit insists) is a design project for a private client — an oil engineer based in seaside town in Vietnam, who crafts his own infusions and shares them among colleagues at a Russian-speaking enterprise, as well as back home in Russia, Moscow. The task was to create a distinctive packaging design that is highlighting the homemade yet refined nature of the product, referring to client’s job duty, seaside vibe and client’s cultural roots.">
-        <img class="project-img"
-             src="vitnastaivaet/mockup1.webp"
-             alt="Vit Nastaivaet — branding and packaging"/>
-        <div class="project-highlight-outline"></div>
-        <div class="project-highlight-scan"></div>
-        <div class="project-highlight-flash"></div>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">Vit Nastaivaet</h2>
-          <p class="project-card-meta">Branding &amp; Packaging · 2025</p>
-        </div>
-        <span class="project-card-num">06</span>
-      </div>
     </div>
 
-    <!-- ══ КАРТОЧКА 7 — Sapar ══ -->
-    <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="09"
-               data-title="Sapar"
-               data-client="Sapar Magazine (study case)"
-               data-role="Magazine layout design, Print design"
-               data-software="InDesign"
-               data-year="2024"
-               data-img="sapar/floor.webp"
-               data-gallery="portfolio"
-               data-desc="Sapar Magazine is a luxury travel magazine designed to showcase various locations, hotels, programs, and other things that make travel easier. I was responsible for the magazine’s layout and content organization in Adobe InDesign.">
-        <img class="project-img"
-             src="sapar/floor.webp"
-             alt="Sapar — brand identity"/>
-        <div class="project-highlight-outline"></div>
-        <div class="project-highlight-scan"></div>
-        <div class="project-highlight-flash"></div>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">Sapar</h2>
-          <p class="project-card-meta">Editorial · 2024</p>
-        </div>
-        <span class="project-card-num">07</span>
-      </div>
-    </div>
-
-    <h2 class="category-header" id="cat-ai-creator">Ai creator</h2>
-    <!-- ══ КАРТОЧКА — Kiko Milano ══ -->
-    <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="11"
-               data-title="Kiko Milano"
-               data-client="KIKO (unofficial)"
-               data-role="Prompt architecture, models generation, Video Generation, Video Editing"
-               data-software="Nano Banana Pro, GPT Image, Kling Pro, Runway"
-               data-year="2026"
-               data-img="Kiko milano/mockupblue.webp"
-               data-gallery="portfolio"
-               data-desc="This project marks the beginning of my experiments in AI production. I used KIKO’s recently released “KISSABLE” line as a basis, created the models, and mastered the prompt architecture for video generation. I did all the post-production photography, graphic design, poster design, and video editing by hand.">
-        <img class="project-img"
-             src="Kiko milano/mockupblue.webp"
-             alt="Kiko Milano — AI visuals"/>
-        <div class="project-highlight-outline"></div>
-        <div class="project-highlight-scan"></div>
-        <div class="project-highlight-flash"></div>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">Kiko Milano</h2>
-          <p class="project-card-meta">AI Visual · 2026</p>
-        </div>
-        <span class="project-card-num">08</span>
-      </div>
-    </div>
-
-    <!-- ══ КАРТОЧКА — Moleskine ══ -->
-    <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="12"
-               data-title="Moleskine"
-               data-client="Moleskine (unofficial)"
-               data-role="Prompt architecture, model generation, Video Generation, Video Editing"
-               data-software="Midjourney, Nano Banana Pro, Procreate, Photoshop, Kling Pro, Runway"
-               data-year="2026"
-               data-img="MOLESKINE/hero.webp"
-               data-gallery="portfolio"
-               data-desc="In this project, I created a promotional video for the new Moleskine line, Sakura. Not only was the model created from scratch, but also abstract key visuals were generated as part of the storytelling. In this concept, I focused on generating location, culture, and atmosphere. Partially I was re-touching key visuals manually in Procreate and then post product graphically in Photoshop. This project is a hybrid work of AI generated visuals post-produced by designer.">
-        <img class="project-img"
-             src="MOLESKINE/hero.webp"
-             alt="Moleskine — AI visuals"/>
-        <div class="project-highlight-outline"></div>
-        <div class="project-highlight-scan"></div>
-        <div class="project-highlight-flash"></div>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">Moleskine</h2>
-          <p class="project-card-meta">AI Visual · 2026</p>
-        </div>
-        <span class="project-card-num">09</span>
-      </div>
-    </div>
-
-    <h2 class="category-header" id="cat-illustrator">Illustrator</h2>
-    <!-- ══ КАРТОЧКА — Sanaga Yong Chimpanzee Rescue ══ -->
-    <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="10"
-               data-title="Sanaga Yong Chimpanzee Rescue"
-               data-client="Sanaga Yong Chimpanzee Sanctuary (contest)"
-               data-role="Illustrator, Character designer"
-               data-software="Procreate, InDesign"
-               data-year="2025"
-               data-img="Sanaga Yong Chimpsnzee rescue/heromockup.webp"
-               data-gallery="portfolio"
-               data-desc="In this project, I illustrated the annual report for the Sanaga Yong Chimpanzee Sanctuary as part of a competition. Even though my work wasn’t selected, I still proudly display it because I poured my heart and soul into each illustration, infographics and was deeply touched by the stories of these sweet chimpanzees!">
-        <img class="project-img"
-             src="Sanaga Yong Chimpsnzee rescue/heromockup.webp"
-             alt="Sanaga Yong Chimpanzee Rescue — illustration"/>
-        <div class="project-highlight-outline"></div>
-        <div class="project-highlight-scan"></div>
-        <div class="project-highlight-flash"></div>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">Sanaga Yong Chimpanzee Rescue</h2>
-          <p class="project-card-meta">Illustration · 2025</p>
-        </div>
-        <span class="project-card-num">10</span>
-      </div>
-    </div>
-
+    <header class="section-intro" id="cat-illustrator">
+      <h2 class="section-intro-title">Illustration</h2>
+      <p class="section-intro-text"><span class="section-intro-line">Explore a selection of my illustration projects — from book illustrations to character designs, custom artworks and visual storytelling for brands.</span></p>
+    </header>
+    <div class="section-cases" id="illustration-cases">
     <!-- ══ КАРТОЧКА — This Is Me ══ -->
     <div class="project-card-wrapper">
       <article class="project-card project-card--color proj-ar-4-5" data-project="06"
@@ -2945,70 +3143,88 @@ body.project-modal-open .modal-close-btn--project::after {
         <img class="project-img"
              src="thisisme/main.webp"
              alt="This Is Me — illustration"/>
-        <div class="project-highlight-outline"></div>
-        <div class="project-highlight-scan"></div>
-        <div class="project-highlight-flash"></div>
       </article>
       <div class="project-card-footer">
         <div>
           <h2 class="project-card-title">This Is Me</h2>
-          <p class="project-card-meta">Illustration · 2024</p>
+          <p class="project-card-meta">Illustrated book</p>
         </div>
-        <span class="project-card-num">11</span>
+        <span class="project-card-num">06</span>
       </div>
+    </div>
     </div>
 
   </main>
 
-  <!-- РљРћРќРўРђРљРўР« РЎРќРР—РЈ -->
-  <section id="contact">
-    <div class="contact-container">
-      <div class="contact-sup-circle">GET IN TOUCH</div>
-      <div class="contact-grid-layout">
-        
-        <!-- Left Side: Title -->
-        <div class="contact-left-col">
-          <h2 class="contact-title">LET'S BUILD<br/>SOMETHING RAW.</h2>
-        </div>
-        
-        <!-- Right Side: Info -->
-        <div class="contact-right-col">
-          
-          <!-- Direct (Email) -->
-          <div class="contact-direct-block">
-            <span class="contact-label">DIRECT</span>
-            <a href="mailto:danayel97@gmail.com" class="contact-link-val">danayel97@gmail.com</a>
-          </div>
-          
-          <div class="contact-col-divider"></div>
-          
-          <!-- Socials -->
-          <div class="contact-socials-block">
-            <span class="contact-label">SOCIALS</span>
-            <div class="contact-social-links">
-              <a href="https://www.instagram.com/dd.ddesigns/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg>
-              </a>
-              <a href="https://www.behance.net/ps_seed79st" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Behance">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-behance" viewBox="0 0 16 16"><path d="M4.654 3c.461 0 .887.035 1.278.14.39.07.711.216.996.391s.497.426.641.747c.14.32.216.711.216 1.137 0 .496-.106.922-.356 1.242-.215.32-.566.606-.997.817.606.176 1.067.496 1.348.922s.461.957.461 1.563c0 .496-.105.922-.285 1.278a2.3 2.3 0 0 1-.782.887c-.32.215-.711.39-1.137.496a5.3 5.3 0 0 1-1.278.176L0 12.803V3zm-.285 3.978c.39 0 .71-.105.957-.285.246-.18.355-.497.355-.887 0-.216-.035-.426-.105-.567a1 1 0 0 0-.32-.355 1.8 1.8 0 0 0-.461-.176c-.176-.035-.356-.035-.567-.035H2.17v2.31c0-.005 2.2-.005 2.2-.005zm.105 4.193c.215 0 .426-.035.606-.07.176-.035.356-.106.496-.216s.25-.215.356-.39c.07-.176.14-.391.14-.641 0-.496-.14-.852-.426-1.102-.285-.215-.676-.32-1.137-.32H2.17v2.734h2.305zm6.858-.035q.428.427 1.278.426c.39 0 .746-.106 1.032-.286q.426-.32.53-.64h1.74c-.286.851-.712 1.457-1.278 1.848-.566.355-1.243.566-2.06.566a4.1 4.1 0 0 1-1.527-.285 2.8 2.8 0 0 1-1.137-.782 2.85 2.85 0 0 1-.712-1.172c-.175-.461-.25-.957-.25-1.528 0-.531.07-1.032.25-1.493.18-.46.426-.852.747-1.207.32-.32.711-.606 1.137-.782a4 4 0 0 1 1.493-.285c.606 0 1.137.105 1.598.355.46.25.817.532 1.102.958.285.39.496.851.641 1.348.07.496.105.996.07 1.563h-5.15c0 .58.21 1.11.496 1.396m2.24-3.732c-.25-.25-.642-.391-1.103-.391-.32 0-.566.07-.781.176s-.356.25-.496.39a.96.96 0 0 0-.25.497c-.036.175-.07.32-.07.46h3.196c-.07-.526-.25-.882-.497-1.132zm-3.127-3.728h3.978v.957h-3.978z"/></svg>
-              </a>
-              <a href="https://www.linkedin.com/in/dana-yeleuova-60a7b1379" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-linkedin" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>
-              </a>
-              <a href="https://t.me/yoitsdana" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Telegram">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-telegram" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8.287 5.906q-1.168.486-4.666 2.01-.567.225-.595.442c-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294q.39.01.868-.32 3.269-2.206 3.374-2.23c.05-.012.12-.026.166.016s.042.12.037.141c-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8 8 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629q.14.092.27.187c.331.236.63.448.997.414.214-.02.435-.22.547-.82.265-1.417.786-4.486.906-5.751a1.4 1.4 0 0 0-.013-.315.34.34 0 0 0-.114-.217.53.53 0 0 0-.31-.093c-.3.005-.763.166-2.984 1.09"/></svg>
-              </a>
-            </div>
-          </div>
-          
-        </div>
+
+  <!-- WANT TO CTA -->
+  <section id="want-cta" class="want-cta">
+    <h2 class="want-cta-title">
+      <span class="want-cta-static">Want to</span>
+      <span class="want-cta-rotate" aria-live="polite">
+        <span class="want-cta-rotate-word">get in touch?</span>
+      </span>
+    </h2>
+  </section>
+
+  <!-- ABOUT ME -->
+  <section id="about">
+    <div class="about-container">
+      <div class="about-img-wrap">
+        <img class="about-img"
+             src="mylove.webp"
+             alt="Dana Yeleuova"/>
       </div>
-      
-      <footer class="main-footer">
-        <div class="footer-left">DANA &copy; 2026</div>
-      </footer>
+      <div class="about-info">
+        <h2 class="about-title">Dana Yeleuova</h2>
+        <h3 class="about-subtitle">Graphic Designer &amp; Illustrator</h3>
+        <div class="about-text-collapsible" id="about-text-collapsible">
+          <p class="about-text">
+            I am an independent graphic designer working with brands worldwide. I create strong, thoughtful and visually compelling design systems that help brands communicate with empathy and connect with their audiences.
+          </p>
+          <p class="about-text">
+            My educational background combines fine arts and graphic design. That is why the trendy phrase &ldquo;Design is not about a pretty picture&rdquo; had never make sense to me. Good design is both strategic and aesthetically powerful: it creates a clear, functional structure while making the brand memorable and desirable.
+          </p>
+          <p class="about-text">
+            That balance is the core of my work.
+          </p>
+          <div class="about-text about-text-links">
+            <p class="about-link-line">Take a look at my <a href="#" id="education-trigger" class="about-edu-link">Education, Skills &amp; Experience</a></p>
+            <p class="about-link-line">Take a look at my <a href="#" id="artist-trigger" class="about-edu-link">Drawings, Paintings &amp; Digital artworks</a></p>
+          </div>
+        </div>
+        <button type="button" class="about-read-more" id="about-read-more" aria-expanded="false" aria-controls="about-text-collapsible">
+          <span class="about-read-more-label">Read more</span>
+        </button>
+      </div>
     </div>
   </section>
+
+  <!-- BRAND LEVEL CTA -->
+  <section id="contact" class="brand-level">
+    <p class="brand-level-steps">Book a call → Tell your story → Make a brief</p>
+    <h2 class="brand-level-title">Bring your brand to another level</h2>
+    <button type="button" class="start-project-btn" id="start-project-btn" data-email="danayel97@gmail.com" aria-label="Copy email danayel97@gmail.com">
+      <span class="start-project-btn-track">
+        <span class="start-project-label start-project-label--default">Start a project</span>
+        <span class="start-project-label start-project-label--hover">danayel97@gmail.com</span>
+        <span class="start-project-label start-project-label--copied">Copied!</span>
+      </span>
+    </button>
+    <div class="brand-level-socials">
+      <a href="https://www.instagram.com/dd.ddesigns/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg>
+      </a>
+      <a href="https://www.behance.net/ps_seed79st" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Behance">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-behance" viewBox="0 0 16 16"><path d="M4.654 3c.461 0 .887.035 1.278.14.39.07.711.216.996.391s.497.426.641.747c.14.32.216.711.216 1.137 0 .496-.106.922-.356 1.242-.215.32-.566.606-.997.817.606.176 1.067.496 1.348.922s.461.957.461 1.563c0 .496-.105.922-.285 1.278a2.3 2.3 0 0 1-.782.887c-.32.215-.711.39-1.137.496a5.3 5.3 0 0 1-1.278.176L0 12.803V3zm-.285 3.978c.39 0 .71-.105.957-.285.246-.18.355-.497.355-.887 0-.216-.035-.426-.105-.567a1 1 0 0 0-.32-.355 1.8 1.8 0 0 0-.461-.176c-.176-.035-.356-.035-.567-.035H2.17v2.31c0-.005 2.2-.005 2.2-.005zm.105 4.193c.215 0 .426-.035.606-.07.176-.035.356-.106.496-.216s.25-.215.356-.39c.07-.176.14-.391.14-.641 0-.496-.14-.852-.426-1.102-.285-.215-.676-.32-1.137-.32H2.17v2.734h2.305zm6.858-.035q.428.427 1.278.426c.39 0 .746-.106 1.032-.286q.426-.32.53-.64h1.74c-.286.851-.712 1.457-1.278 1.848-.566.355-1.243.566-2.06.566a4.1 4.1 0 0 1-1.527-.285 2.8 2.8 0 0 1-1.137-.782 2.85 2.85 0 0 1-.712-1.172c-.175-.461-.25-.957-.25-1.528 0-.531.07-1.032.25-1.493.18-.46.426-.852.747-1.207.32-.32.711-.606 1.137-.782a4 4 0 0 1 1.493-.285c.606 0 1.137.105 1.598.355.46.25.817.532 1.102.958.285.39.496.851.641 1.348.07.496.105.996.07 1.563h-5.15c0 .58.21 1.11.496 1.396m2.24-3.732c-.25-.25-.642-.391-1.103-.391-.32 0-.566.07-.781.176s-.356.25-.496.39a.96.96 0 0 0-.25.497c-.036.175-.07.32-.07.46h3.196c-.07-.526-.25-.882-.497-1.132zm-3.127-3.728h3.978v.957h-3.978z"/></svg>
+      </a>
+      <a href="https://t.me/yoitsdana" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Telegram">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-telegram" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8.287 5.906q-1.168.486-4.666 2.01-.567.225-.595.442c-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294q.39.01.868-.32 3.269-2.206 3.374-2.23c.05-.012.12-.026.166.016s.042.12.037.141c-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8 8 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629q.14.092.27.187c.331.236.63.448.997.414.214-.02.435-.22.547-.82.265-1.417.786-4.486.906-5.751a1.4 1.4 0 0 0-.013-.315.34.34 0 0 0-.114-.217.53.53 0 0 0-.31-.093c-.3.005-.763.166-2.984 1.09"/></svg>
+      </a>
+    </div>
+  </section>
+
+
 
 </div>
 
@@ -3238,7 +3454,6 @@ body.project-modal-open .modal-close-btn--project::after {
 <div id="artist-modal" hidden>
   <div class="modal-container">
     <header class="modal-header">
-      <div class="modal-num">Art</div>
       <h1 class="modal-title">Artist</h1>
     </header>
     <p class="artist-modal-intro">Sketches · Digital arts · Paintings</p>
@@ -3286,6 +3501,7 @@ function runWithoutGsap() {
   document.querySelectorAll('.project-card').forEach((card) => {
     card.addEventListener('click', () => {
       if (!projectModal) return;
+      if (PHONE_MQ.matches && casesSwipeMoved) return;
       const set = (id, attr) => {
         const node = document.getElementById(id);
         if (node) node.textContent = card.getAttribute(attr) || '—';
@@ -3319,8 +3535,8 @@ function runWithoutGsap() {
   document.querySelectorAll('.cat-link[data-scroll-to]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const map = {
+        'about': '#about',
         'graphic-designer': '#cat-graphic-designer',
-        'ai-creator': '#cat-ai-creator',
         'illustrator': '#cat-illustrator'
       };
       const sel = map[btn.getAttribute('data-scroll-to')];
@@ -3424,28 +3640,6 @@ function smoothScrollTo(target, duration = 1.0, offsetY = 0, onComplete) {
 
 CustomEase.create("reveal",   "M0,0 C0.08,0.82 0.17,1 1,1");
 CustomEase.create("magnetic", "M0,0 C0.25,0.46 0.45,0.94 1,1");
-CustomEase.create("flightIn", "M0,0 C0.14,0.58 0.32,0.96 1,1");
-
-function heroBirdRest() {
-  return window.matchMedia('(max-width: 900px)').matches
-    ? { xPercent: 0, yPercent: 0 }
-    : { xPercent: -6, yPercent: 4 };
-}
-
-let heroBirdFloatTween = null;
-function startHeroBirdFloat() {
-  const bird = document.querySelector('.hero-bird-img');
-  if (!bird || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (heroBirdFloatTween) heroBirdFloatTween.kill();
-  const rest = heroBirdRest();
-  heroBirdFloatTween = gsap.to(bird, {
-    yPercent: rest.yPercent + 3.5,
-    duration: 3.4,
-    ease: 'sine.inOut',
-    yoyo: true,
-    repeat: -1
-  });
-}
 
 /* в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
    2. РњРђР“РќРРўРќР«Р™ РљРЈР РЎРћР 
@@ -3481,20 +3675,8 @@ function cursorLoop() {
     return;
   }
 
-  if (isMagnetic && hoveredCard) {
-    const r = hoveredCard.getBoundingClientRect();
-    magnetTarget = { x: r.left + r.width/2, y: r.top + r.height/2 };
-    ring.style.setProperty('--frame-w', `${r.width + 12}px`);
-    ring.style.setProperty('--frame-h', `${r.height + 12}px`);
-  }
-
-  if (isMagnetic) {
-    rx += (magnetTarget.x - rx) * 0.4;
-    ry += (magnetTarget.y - ry) * 0.4;
-  } else {
-    rx += (mx - rx) * (1 - RING_LAG);
-    ry += (my - ry) * (1 - RING_LAG);
-  }
+  rx += (mx - rx) * (1 - RING_LAG);
+  ry += (my - ry) * (1 - RING_LAG);
 
   dot.style.transform  = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
   ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
@@ -3520,167 +3702,137 @@ function resetDesktopCursorState() {
   ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
 }
 
-/* в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
-   3. HOVER Р­Р¤Р¤Р•РљРўР« Р”Р›РЇ РљРђР РўРћР§Р•Рљ РџР РћР•РљРўРћР’ + РњР«РЁР¬-РџРђР РђР›Р›РђРљРЎ
-в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ */
+/* ───────────────────────────────────────────────────────────────────────────
+   3. PROJECT CARDS — Kenes hover (blur + details) + 3D tilt
+─────────────────────────────────────────────────────────────────────────── */
 const cards = document.querySelectorAll('.project-card');
-const CARD_IDLE = { scale: 1.12, filter: 'grayscale(100%)', x: 0, y: 0 };
-const CARD_HOVER = { scale: 1.12, filter: 'grayscale(0%)' };
 const PHONE_MQ = window.matchMedia('(max-width: 767px)');
 const IPAD_MQ = window.matchMedia('(min-width: 768px) and (max-width: 1366px)');
 const TABLET_MQ = window.matchMedia('(max-width: 1366px)');
-const mobileCardColorTriggers = [];
-let modalOpenProjectCard = null;
+const FINE_CARD_MQ = window.matchMedia('(hover: hover) and (pointer: fine)');
+const CARD_REDUCED_MQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+let casesSwipeMoved = false;
+let casesSwipeStartX = 0;
 
 function isTabletCardColorMode() {
   return PHONE_MQ.matches || IPAD_MQ.matches;
 }
 
-function resetProjectCard(card) {
-  const img = card.querySelector('.project-img');
-  if (!img) return;
-  gsap.killTweensOf(img);
-  if (isTabletCardColorMode() && (card.classList.contains('is-in-view') || card === modalOpenProjectCard)) {
-    card.classList.remove('is-hovered');
-    return;
-  }
-  gsap.set(img, CARD_IDLE);
-  card.classList.remove('is-hovered');
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
 
-function activateProjectCard(card) {
+/* Build Kenes-style overlays inside each card from existing data */
+cards.forEach((card) => {
+  if (card.querySelector('.project-card-tilt')) return;
+
   const img = card.querySelector('.project-img');
   if (!img) return;
-  gsap.killTweensOf(img);
-  gsap.to(img, { ...CARD_HOVER, duration: 0.28, ease: 'power2.out' });
-  card.classList.add('is-hovered');
-}
 
-cards.forEach(card => {
-  const img = card.querySelector('.project-img');
-  if (!img) return;
-  gsap.set(img, CARD_IDLE);
+  const title = card.getAttribute('data-title') || '';
+  const year = card.getAttribute('data-year') || '';
+  const role = card.getAttribute('data-role') || '';
+  const metaEl = card.closest('.project-card-wrapper')?.querySelector('.project-card-meta');
+  const category = (metaEl?.textContent || '').split('·')[0].trim() || 'Project';
+  const services = role.split(',').map((s) => s.trim()).filter(Boolean);
 
-  card.addEventListener('mouseenter', () => {
-    if (PHONE_MQ.matches) return;
-    if (hoveredCard && hoveredCard !== card) resetProjectCard(hoveredCard);
+  const tilt = document.createElement('div');
+  tilt.className = 'project-card-tilt';
 
-    if (dot) dot.style.opacity = '0';
-    ring.classList.add('is-frame');
-    hoveredCard = card;
-    activateProjectCard(card);
-    isMagnetic = true;
-  });
+  img.replaceWith(tilt);
+  tilt.appendChild(img);
 
-  card.addEventListener('mouseleave', () => {
-    if (PHONE_MQ.matches) return;
-    if (dot) dot.style.opacity = '1';
-    ring.classList.remove('is-frame');
-    isMagnetic = false;
-    hoveredCard = null;
-    resetProjectCard(card);
-  });
+  const shade = document.createElement('div');
+  shade.className = 'project-card-shade';
+  shade.setAttribute('aria-hidden', 'true');
+  tilt.appendChild(shade);
 
-  card.addEventListener('mousemove', e => {
-    if (PHONE_MQ.matches) return;
-    const r  = card.getBoundingClientRect();
-    const cx = (e.clientX - r.left - r.width/2)  / r.width;
-    const cy = (e.clientY - r.top  - r.height/2) / r.height;
+  const rest = document.createElement('div');
+  rest.className = 'project-card-rest';
+  rest.innerHTML =
+    `<h3 class="project-card-overlay-title">${escapeHtml(title)}</h3>` +
+    `<span class="project-card-overlay-year">/${escapeHtml(year)}</span>`;
+  tilt.appendChild(rest);
 
-    gsap.to(img, {
-      x: cx * 15,
-      y: cy * 15,
-      duration: 0.6,
-      ease: 'magnetic'
-    });
-  });
+  const hover = document.createElement('div');
+  hover.className = 'project-card-hover';
+  hover.innerHTML =
+    `<p class="project-card-overlay-cat">${escapeHtml(category)}</p>` +
+    `<h3 class="project-card-overlay-title">${escapeHtml(title)}</h3>` +
+    `<ul class="project-card-overlay-services">${services.map((s) =>
+      `<li>${escapeHtml(s)}</li>`
+    ).join('')}</ul>`;
+  tilt.appendChild(hover);
 });
 
-/* Mobile: color when project is in view */
-function setMobileCardColor(card, active) {
-  const img = card.querySelector('.project-img');
-  if (!img) return;
-  gsap.to(img, {
-    filter: active ? 'grayscale(0%)' : 'grayscale(100%)',
-    duration: 0.35,
-    ease: 'power2.out',
-    overwrite: 'auto'
-  });
-  card.classList.toggle('is-in-view', active);
-}
-
-function cardColorInViewBounds() {
-  if (IPAD_MQ.matches && !PHONE_MQ.matches) {
-    return { start: 'top 72%', end: 'bottom 28%' };
-  }
-  return { start: 'top 68%', end: 'bottom 32%' };
-}
-
-function initCardColorInView() {
-  mobileCardColorTriggers.forEach((st) => st.kill());
-  mobileCardColorTriggers.length = 0;
-
-  const useInView = PHONE_MQ.matches || IPAD_MQ.matches;
-  if (!useInView) {
-    cards.forEach((card) => {
-      card.classList.remove('is-in-view');
-      resetProjectCard(card);
-    });
-    return;
-  }
-
-  const bounds = cardColorInViewBounds();
-
+/* Kenes 3D tilt — gsap.quickTo, desktop only */
+function initProjectCardTilt() {
+  const enableTilt = FINE_CARD_MQ.matches && !CARD_REDUCED_MQ.matches && !PHONE_MQ.matches;
   cards.forEach((card) => {
-    const wrapper = card.closest('.project-card-wrapper') || card;
-    const img = card.querySelector('.project-img');
-    if (img && !card.classList.contains('is-in-view')) {
-      gsap.set(img, CARD_IDLE);
+    const tilt = card.querySelector('.project-card-tilt');
+    if (!tilt) return;
+
+    if (card._tiltCleanup) {
+      card._tiltCleanup();
+      card._tiltCleanup = null;
     }
+    tilt.style.transform = '';
 
-    const st = ScrollTrigger.create({
-      trigger: wrapper,
-      start: bounds.start,
-      end: bounds.end,
-      invalidateOnRefresh: true,
-      onEnter: () => setMobileCardColor(card, true),
-      onEnterBack: () => setMobileCardColor(card, true),
-      onLeave: () => {
-        if (card === modalOpenProjectCard) return;
-        setMobileCardColor(card, false);
-      },
-      onLeaveBack: () => {
-        if (card === modalOpenProjectCard) return;
-        setMobileCardColor(card, false);
-      }
+    if (!enableTilt) return;
+
+    const state = { rotateX: 0, rotateY: 0 };
+    const maxTilt = 20;
+
+    const applyTransform = () => {
+      tilt.style.transform =
+        `perspective(800px) rotateX(${state.rotateX}deg) rotateY(${state.rotateY}deg)`;
+    };
+
+    const rotationXTo = gsap.quickTo(state, 'rotateX', {
+      duration: 0.45,
+      ease: 'power2.out',
+      onUpdate: applyTransform
     });
-    mobileCardColorTriggers.push(st);
-  });
+    const rotationYTo = gsap.quickTo(state, 'rotateY', {
+      duration: 0.45,
+      ease: 'power2.out',
+      onUpdate: applyTransform
+    });
 
-  ScrollTrigger.refresh();
-  cards.forEach((card, index) => {
-    const st = mobileCardColorTriggers[index];
-    if (st?.isActive) setMobileCardColor(card, true);
+    const handleMove = (event) => {
+      const rect = card.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width - 0.5;
+      const py = (event.clientY - rect.top) / rect.height - 0.5;
+      rotationYTo(px * maxTilt);
+      rotationXTo(-py * maxTilt);
+    };
+
+    const handleLeave = () => {
+      rotationXTo(0);
+      rotationYTo(0);
+    };
+
+    applyTransform();
+    card.addEventListener('mousemove', handleMove);
+    card.addEventListener('mouseleave', handleLeave);
+
+    card._tiltCleanup = () => {
+      card.removeEventListener('mousemove', handleMove);
+      card.removeEventListener('mouseleave', handleLeave);
+      gsap.killTweensOf(state);
+      tilt.style.transform = '';
+    };
   });
 }
 
-PHONE_MQ.addEventListener('change', initCardColorInView);
-IPAD_MQ.addEventListener('change', initCardColorInView);
-
-/* Сброс «залипшего» hover, если курсор уже не над карточкой */
-document.addEventListener('mousemove', () => {
-  if (!hoveredCard) return;
-  const under = document.elementFromPoint(mx, my);
-  const active = under && under.closest('.project-card');
-  if (active !== hoveredCard) {
-    const stale = hoveredCard;
-    hoveredCard = null;
-    isMagnetic = false;
-    if (dot) dot.style.opacity = '1';
-    ring.classList.remove('is-frame');
-    resetProjectCard(stale);
-  }
-});
+initProjectCardTilt();
+FINE_CARD_MQ.addEventListener('change', initProjectCardTilt);
+CARD_REDUCED_MQ.addEventListener('change', initProjectCardTilt);
+PHONE_MQ.addEventListener('change', initProjectCardTilt);
 
 /* Ховер для всех кнопок и ссылок */
 if (ring) {
@@ -3829,6 +3981,48 @@ const FIORA_GALLERY_ROWS = [
   { cols: 1, items: [{ src: `${FIORA_FOLDER}/4.webp`, label: 'Visual' }] }
 ];
 
+const BLOOM_FOLDER = 'Bloom';
+
+const BLOOM_GALLERY_ROWS = [
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: `${BLOOM_FOLDER}/post-14.webp`, label: 'Instagram post' },
+    { src: `${BLOOM_FOLDER}/post-09.webp`, label: 'Instagram post' }
+  ]},
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: `${BLOOM_FOLDER}/post-10.webp`, label: 'Instagram post' },
+    { src: `${BLOOM_FOLDER}/post-11.webp`, label: 'Instagram post' }
+  ]},
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: `${BLOOM_FOLDER}/post-12.webp`, label: 'Instagram post' },
+    { src: `${BLOOM_FOLDER}/post-15.webp`, label: 'Instagram post' }
+  ]}
+];
+
+const FLEUR_BALLET_FOLDER = 'Fleur Ballet';
+
+const FLEUR_BALLET_GALLERY_ROWS = [
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: `${FLEUR_BALLET_FOLDER}/post-09.webp` },
+    { src: `${FLEUR_BALLET_FOLDER}/post-04.webp` }
+  ]},
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: `${FLEUR_BALLET_FOLDER}/post-06.webp` },
+    { src: `${FLEUR_BALLET_FOLDER}/post-30.webp` }
+  ]},
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: `${FLEUR_BALLET_FOLDER}/post-31.webp` },
+    { src: `${FLEUR_BALLET_FOLDER}/post-13.webp` }
+  ]},
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: `${FLEUR_BALLET_FOLDER}/post-10.webp` },
+    { src: `${FLEUR_BALLET_FOLDER}/post-11.webp` }
+  ]},
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: `${FLEUR_BALLET_FOLDER}/post-33.webp` },
+    { src: `${FLEUR_BALLET_FOLDER}/post-34.webp` }
+  ]}
+];
+
 const SAPAR_GALLERY_ROWS = [
   { cols: 1, items: [{ src: 'sapar/floor.webp', label: 'Visual' }] },
   { cols: 2, items: [
@@ -3838,22 +4032,6 @@ const SAPAR_GALLERY_ROWS = [
   { cols: 1, items: [{ src: 'sapar/dana.webp', label: 'Visual' }] },
   { cols: 1, items: [{ src: 'sapar/openbook.webp', label: 'Mockup' }] },
   { cols: 1, items: [{ src: 'sapar/openbook2.webp', label: 'Mockup' }] }
-];
-
-const SANAGA_FOLDER = 'Sanaga Yong Chimpsnzee rescue';
-
-const SANAGA_GALLERY_ROWS = [
-  { cols: 1, items: [{ src: `${SANAGA_FOLDER}/heromockup.webp`, label: 'Hero mockup' }] },
-  { cols: 2, items: [
-    { src: `${SANAGA_FOLDER}/page.webp`, label: 'Layout' },
-    { src: `${SANAGA_FOLDER}/page2.webp`, label: 'Layout' }
-  ]},
-  { cols: 1, items: [{ src: `${SANAGA_FOLDER}/twopagesmockup.webp`, label: 'Mockup' }] },
-  { cols: 2, items: [
-    { src: `${SANAGA_FOLDER}/pagemockup.webp`, label: 'Mockup' },
-    { src: `${SANAGA_FOLDER}/inst.webp`, label: 'Instagram' }
-  ]},
-  { cols: 1, items: [{ src: `${SANAGA_FOLDER}/back.webp`, label: 'Visual' }] }
 ];
 
 const KIKO_FOLDER = 'Kiko milano';
@@ -3927,11 +4105,12 @@ const PORTFOLIO_GALLERIES = {
   '06': THISISME_GALLERY_ROWS,
   '08': VITNASTAIVAET_GALLERY_ROWS,
   '09': SAPAR_GALLERY_ROWS,
-  '10': SANAGA_GALLERY_ROWS,
   '11': KIKO_GALLERY_ROWS,
   '12': MOLESKINE_GALLERY_ROWS,
   '13': MATCHA_VERDE_GALLERY_ROWS,
-  '14': FIORA_GALLERY_ROWS
+  '14': FIORA_GALLERY_ROWS,
+  '15': BLOOM_GALLERY_ROWS,
+  '16': FLEUR_BALLET_GALLERY_ROWS
 };
 
 function isPortfolioProject(projectId) {
@@ -4094,18 +4273,12 @@ function buildPortfolioGallery(projectId, title) {
         sources.forEach((im, j) => {
           const img = document.createElement('img');
           img.src = portfolioSrc(im.src);
-          img.alt = `${title} — ${item.label || 'Logo'}`;
+          img.alt = title;
           img.loading = rowIndex === 0 && i === 0 && j === 0 ? 'eager' : 'lazy';
           media.appendChild(img);
         });
       }
       fig.appendChild(media);
-      if (item.label) {
-        const cap = document.createElement('figcaption');
-        cap.className = 'draftt-gallery-caption';
-        cap.textContent = item.label;
-        fig.appendChild(cap);
-      }
       rowEl.appendChild(fig);
     });
     mGallery.appendChild(rowEl);
@@ -4129,11 +4302,12 @@ function setModalGallery(card, title) {
     (projectId === '06' ? ' modal-gallery--thisisme' : '') +
     (projectId === '08' ? ' modal-gallery--vitnastaivaet' : '') +
     (projectId === '09' ? ' modal-gallery--sapar' : '') +
-    (projectId === '10' ? ' modal-gallery--sanaga' : '') +
     (projectId === '11' ? ' modal-gallery--kiko' : '') +
     (projectId === '12' ? ' modal-gallery--moleskine' : '') +
     (projectId === '13' ? ' modal-gallery--matchaverde' : '') +
-    (projectId === '14' ? ' modal-gallery--fiora' : '');
+    (projectId === '14' ? ' modal-gallery--fiora' : '') +
+    (projectId === '15' ? ' modal-gallery--bloom' : '') +
+    (projectId === '16' ? ' modal-gallery--fleurballet' : '');
   purgeDisconnectedMatchSizeRows();
   mGallery.innerHTML = '';
 
@@ -4163,10 +4337,9 @@ function setModalGallery(card, title) {
 // РћС‚РєСЂС‹С‚РёРµ РјРѕРґР°Р»СЊРЅРѕРіРѕ РѕРєРЅР°
 cards.forEach(card => {
   card.addEventListener('click', () => {
+    if (PHONE_MQ.matches && casesSwipeMoved) return;
     resetDesktopCursorState();
-    modalOpenProjectCard = card;
-    if (isTabletCardColorMode()) setMobileCardColor(card, true);
-    
+
     const projectId = card.getAttribute('data-project');
     const displayNum = card.closest('.project-card-wrapper')
       ?.querySelector('.project-card-num')?.textContent?.trim();
@@ -4325,19 +4498,6 @@ function stopModalVideos() {
   });
 }
 
-function restoreTabletCardColorsAfterModal() {
-  const cardToRestore = modalOpenProjectCard;
-  modalOpenProjectCard = null;
-  if (!isTabletCardColorMode()) return;
-  requestAnimationFrame(() => {
-    ScrollTrigger.refresh();
-    if (cardToRestore) setMobileCardColor(cardToRestore, true);
-    cards.forEach((card, index) => {
-      const st = mobileCardColorTriggers[index];
-      if (st?.isActive) setMobileCardColor(card, true);
-    });
-  });
-}
 
 function finishCloseModal() {
   stopModalVideos();
@@ -4353,7 +4513,6 @@ function finishCloseModal() {
   }
   document.body.classList.remove('no-cursor-fx');
   resetDesktopCursorState();
-  restoreTabletCardColorsAfterModal();
 }
 
 function closeModal() {
@@ -4418,7 +4577,6 @@ tl.to('#loader-name', {
     const loader = document.getElementById('loader');
     if (loader) loader.style.display = 'none';
     ScrollTrigger.refresh();
-    initCardColorInView();
   }
 })
 
@@ -4430,51 +4588,386 @@ tl.to('#loader-name', {
   stagger: d(0.08), duration: d(0.5), ease: 'expo.out'
 }, `-=${d(0.45)}`)
 .to('.hero-title', {
-  y: '0%', duration: d(1.0), ease: 'reveal'
-}, `-=${d(0.5)}`)
-.add(() => {
-  const bird = document.querySelector('.hero-bird-img');
-  if (!bird) return;
-  const reduced = prefersReducedMotion;
-  const rest = heroBirdRest();
-  if (reduced) {
-    gsap.to(bird, { opacity: 1, ...rest, duration: 0.45, ease: 'power2.out' });
-    return;
+  y: '0%', duration: d(1.0), ease: 'reveal',
+  onComplete: () => {
+    const wrap = document.querySelector('.hero-title-wrap');
+    if (wrap) wrap.style.overflow = 'visible';
+    startHeroWordRotate();
   }
-  gsap.fromTo(bird, {
-    opacity: 0,
-    xPercent: rest.xPercent + 34,
-    yPercent: rest.yPercent - 26,
-    scale: 0.74,
-    rotation: 11,
-    rotationY: -14,
-    filter: 'blur(16px) brightness(1.06)'
-  }, {
-    opacity: 1,
-    ...rest,
-    scale: 1,
-    rotation: 0,
-    rotationY: 0,
-    filter: 'blur(0px) brightness(1)',
-    duration: 1.45,
-    ease: 'flightIn',
-    onComplete: startHeroBirdFloat
-  });
-}, `-=${d(0.85)}`)
+}, `-=${d(0.5)}`)
 .to('.hero-cat-item, .hero-cat-sep', {
   opacity: 1, y: 0, duration: d(0.6), stagger: d(0.1), ease: 'expo.out'
 }, `-=${d(0.45)}`)
-.to('.scroll-hint', {
-  opacity: 1, y: 0, duration: d(0.5), ease: 'expo.out',
-  onComplete: () => {
-    initScrollHint();
-    ScrollTrigger.refresh();
-  }
-}, `-=${d(0.35)}`);
+.add(() => {
+  ScrollTrigger.refresh();
+});
 
-/* в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
-   6. РџР›РђР’РќРђРЇ РђРќРРњРђР¦РРЇ РџРћРЇР’Р›Р•РќРРЇ РљРђР РўРћР§Р•Рљ Р Р РђР—Р”Р•Р›РћР’ РџР Р РЎРљР РћР›Р›Р•
-в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ */
+/* Hero rotating niche word — only the middle word changes */
+const HERO_ROTATE_WORDS = [
+  'caffe',
+  'beauty',
+  'bakery',
+  'fitness',
+  'flowers',
+  'lifestyle',
+  'skincare',
+  'real-estate',
+  'wellness',
+  'any'
+];
+let heroRotateIndex = 0;
+let heroRotateTimer = null;
+
+function measureHeroRotateWidth(text) {
+  const slot = document.querySelector('.hero-rotate');
+  const word = document.querySelector('.hero-rotate-word');
+  if (!slot || !word) return 0;
+  const probe = word.cloneNode(true);
+  probe.textContent = text;
+  probe.style.position = 'absolute';
+  probe.style.visibility = 'hidden';
+  probe.style.pointerEvents = 'none';
+  slot.appendChild(probe);
+  const w = probe.getBoundingClientRect().width;
+  probe.remove();
+  return w;
+}
+
+function startHeroWordRotate() {
+  const slot = document.querySelector('.hero-rotate');
+  const word = document.querySelector('.hero-rotate-word');
+  if (!slot || !word || prefersReducedMotion) return;
+  if (heroRotateTimer) return;
+
+  gsap.set(slot, { width: Math.ceil(measureHeroRotateWidth(HERO_ROTATE_WORDS[0])) + 2 });
+  gsap.set(word, { xPercent: 0, yPercent: 0, opacity: 1 });
+
+  const tick = () => {
+    const next = (heroRotateIndex + 1) % HERO_ROTATE_WORDS.length;
+    const nextText = HERO_ROTATE_WORDS[next];
+    const nextWidth = Math.ceil(measureHeroRotateWidth(nextText)) + 2;
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        heroRotateIndex = next;
+        heroRotateTimer = window.setTimeout(tick, 1100);
+      }
+    });
+
+    // Old word slides out to the left, then width + new word from the right
+    tl.to(word, {
+      xPercent: -110,
+      opacity: 0,
+      duration: 0.28,
+      ease: 'power2.in'
+    })
+    .add(() => {
+      word.textContent = nextText;
+      gsap.set(word, { xPercent: 110, yPercent: 0, opacity: 0 });
+    })
+    .to(slot, {
+      width: nextWidth,
+      duration: 0.25,
+      ease: 'power2.inOut'
+    }, '<')
+    .to(word, {
+      xPercent: 0,
+      opacity: 1,
+      duration: 0.32,
+      ease: 'power2.out'
+    });
+  };
+
+  heroRotateTimer = window.setTimeout(tick, 900);
+}
+
+/* Want to CTA — rotating phrases after "Want to" */
+const WANT_CTA_PHRASES = [
+  'get in touch?',
+  'raise your sells?',
+  'put your social media in order?',
+  'create unforgettable?'
+];
+let wantCtaIndex = 0;
+let wantCtaTimer = null;
+
+function measureWantCtaWidth(text) {
+  const slot = document.querySelector('.want-cta-rotate');
+  const word = document.querySelector('.want-cta-rotate-word');
+  if (!slot || !word) return 0;
+  const probe = word.cloneNode(true);
+  probe.textContent = text;
+  probe.style.position = 'absolute';
+  probe.style.visibility = 'hidden';
+  probe.style.pointerEvents = 'none';
+  probe.style.whiteSpace = 'nowrap';
+  slot.appendChild(probe);
+  const w = probe.getBoundingClientRect().width;
+  probe.remove();
+  return w;
+}
+
+function fitWantCtaToOneLine() {
+  const section = document.getElementById('want-cta');
+  const title = section && section.querySelector('.want-cta-title');
+  const staticEl = section && section.querySelector('.want-cta-static');
+  const slot = section && section.querySelector('.want-cta-rotate');
+  const word = section && section.querySelector('.want-cta-rotate-word');
+  if (!section || !title || !staticEl || !slot || !word) return;
+
+  const maxW = section.clientWidth;
+  if (maxW <= 0) return;
+
+  const longest = WANT_CTA_PHRASES.reduce((a, b) => (a.length >= b.length ? a : b));
+  let size = Math.min(56, Math.floor(maxW * 0.048));
+  const minSize = 12;
+
+  title.style.fontSize = size + 'px';
+  word.textContent = longest;
+  gsap.set(slot, { width: 'auto' });
+
+  while (size > minSize) {
+    title.style.fontSize = size + 'px';
+    const total = staticEl.getBoundingClientRect().width
+      + parseFloat(getComputedStyle(title).gap || '0')
+      + measureWantCtaWidth(longest);
+    if (total <= maxW - 2) break;
+    size -= 1;
+  }
+
+  title.style.fontSize = size + 'px';
+  word.textContent = WANT_CTA_PHRASES[wantCtaIndex];
+  gsap.set(slot, { width: Math.ceil(measureWantCtaWidth(WANT_CTA_PHRASES[wantCtaIndex])) + 4 });
+}
+
+function startWantCtaRotate() {
+  const slot = document.querySelector('.want-cta-rotate');
+  const word = document.querySelector('.want-cta-rotate-word');
+  if (!slot || !word || prefersReducedMotion) return;
+  if (wantCtaTimer) return;
+
+  fitWantCtaToOneLine();
+  gsap.set(word, { yPercent: 0, opacity: 1 });
+
+  const tick = () => {
+    const next = (wantCtaIndex + 1) % WANT_CTA_PHRASES.length;
+    const nextText = WANT_CTA_PHRASES[next];
+    const nextWidth = Math.ceil(measureWantCtaWidth(nextText)) + 4;
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        wantCtaIndex = next;
+        wantCtaTimer = window.setTimeout(tick, 1200);
+      }
+    });
+
+    // Current phrase slides up and out; next rises from below
+    tl.to(word, {
+      yPercent: -110,
+      opacity: 0,
+      duration: 0.28,
+      ease: 'power2.in'
+    })
+    .add(() => {
+      word.textContent = nextText;
+      gsap.set(word, { yPercent: 110, opacity: 0 });
+    })
+    .to(slot, {
+      width: nextWidth,
+      duration: 0.28,
+      ease: 'power2.inOut'
+    }, '<')
+    .to(word, {
+      yPercent: 0,
+      opacity: 1,
+      duration: 0.32,
+      ease: 'power2.out'
+    });
+  };
+
+  wantCtaTimer = window.setTimeout(tick, 900);
+}
+
+window.addEventListener('resize', () => {
+  if (document.getElementById('want-cta')) fitWantCtaToOneLine();
+});
+
+/* ───────────────────────────────────────────────────────────────────────────
+   6. ПЛАВНАЯ АНИМАЦИЯ ПОЯВЛЕНИЯ КАРТОЧЕК И РАЗДЕЛОВ ПРИ СКРОЛЛЕ
+─────────────────────────────────────────────────────────────────────────── */
+
+// Hero → Branding: smooth handoff on scroll
+const brandingIntro = document.getElementById('cat-graphic-designer');
+const illustrationIntro = document.getElementById('cat-illustrator');
+const brandingCards = [];
+const illustrationCards = [];
+
+if (brandingIntro && illustrationIntro) {
+  const brandingCasesEl = document.getElementById('branding-cases');
+  if (brandingCasesEl) {
+    brandingCards.push(...brandingCasesEl.querySelectorAll('.project-card-wrapper'));
+  } else {
+    let node = brandingIntro.nextElementSibling;
+    while (node && node !== illustrationIntro) {
+      if (node.classList.contains('project-card-wrapper')) brandingCards.push(node);
+      node = node.nextElementSibling;
+    }
+  }
+  const illustrationCasesEl = document.getElementById('illustration-cases');
+  if (illustrationCasesEl) {
+    illustrationCards.push(...illustrationCasesEl.querySelectorAll('.project-card-wrapper'));
+  } else {
+    let node = illustrationIntro.nextElementSibling;
+    while (node && node.classList.contains('project-card-wrapper')) {
+      illustrationCards.push(node);
+      node = node.nextElementSibling;
+    }
+  }
+}
+
+if (!prefersReducedMotion) {
+  gsap.timeline({
+    scrollTrigger: {
+      trigger: '#hero',
+      start: 'top top',
+      end: 'bottom 35%',
+      scrub: 1.1
+    }
+  })
+  .fromTo('.hero-inner',
+    { opacity: 1, y: 0 },
+    { opacity: 0.12, y: -80, ease: 'none' },
+    0
+  );
+
+  // Branding intro appear after hero
+  if (brandingIntro) {
+    const title = brandingIntro.querySelector('.section-intro-title');
+    const text = brandingIntro.querySelector('.section-intro-text');
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: brandingIntro,
+        start: 'top 88%',
+        end: 'top 52%',
+        scrub: 1
+      }
+    });
+    if (title) {
+      tl.fromTo(title,
+        { opacity: 0, y: 36 },
+        { opacity: 1, y: 0, ease: 'none' },
+        0
+      );
+    }
+    if (text) {
+      tl.fromTo(text,
+        { opacity: 0, y: 28 },
+        { opacity: 1, y: 0, ease: 'none' },
+        0.12
+      );
+    }
+    tl.fromTo(brandingIntro,
+      { borderBottomColor: 'rgba(57, 55, 55, 0)' },
+      { borderBottomColor: 'rgba(57, 55, 55, 0.28)', ease: 'none' },
+      0.2
+    );
+  }
+
+  // End of Branding section exits like hero, then Illustration enters
+  if (brandingIntro && illustrationIntro) {
+    const brandingCases = document.getElementById('branding-cases');
+    const illustrationCases = document.getElementById('illustration-cases');
+    const illustrationTextEls = [
+      ...illustrationIntro.querySelectorAll('.section-intro-title, .section-intro-text')
+    ];
+
+    if (brandingCases) {
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: brandingCases,
+          start: 'bottom 75%',
+          end: 'bottom 15%',
+          scrub: 1.1
+        }
+      })
+      .fromTo(brandingCases,
+        { opacity: 1, y: 0 },
+        { opacity: 0.12, y: -80, ease: 'none' },
+        0
+      );
+    }
+
+    // Keep y:0 inline — clearProps would restore CSS translateY(40px) and inflate the gap under the rule
+    if (illustrationCards.length) {
+      gsap.set(illustrationCards, { opacity: 1, y: 0 });
+    }
+    gsap.set(illustrationTextEls, { opacity: 0, y: 64 });
+    if (illustrationCases) {
+      gsap.set(illustrationCases, { opacity: 0, y: 0 });
+    }
+    gsap.set(illustrationIntro, { borderBottomColor: 'rgba(57, 55, 55, 0)' });
+
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: illustrationIntro,
+        start: 'top 85%',
+        end: 'top 25%',
+        scrub: 1.25
+      }
+    })
+    .to(illustrationTextEls, {
+      opacity: 1,
+      y: 0,
+      ease: 'none',
+      stagger: 0.08
+    }, 0)
+    .to(illustrationCases, {
+      opacity: 1,
+      ease: 'none'
+    }, 0.12)
+    .to(illustrationIntro, {
+      borderBottomColor: 'rgba(57, 55, 55, 0.28)',
+      ease: 'none'
+    }, 0.15);
+  }
+
+  // End of Illustration → Want to CTA
+  const wantCta = document.getElementById('want-cta');
+  const illustrationCasesBlock = document.getElementById('illustration-cases');
+  if (illustrationCasesBlock && wantCta) {
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: illustrationCasesBlock,
+        start: 'bottom 75%',
+        end: 'bottom 15%',
+        scrub: 1.1
+      }
+    })
+    .fromTo(illustrationCasesBlock,
+      { opacity: 1, y: 0 },
+      { opacity: 0.12, y: -80, ease: 'none' },
+      0
+    );
+
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: wantCta,
+        start: 'top 85%',
+        end: 'top 40%',
+        scrub: 1.2,
+        onEnter: () => startWantCtaRotate(),
+        onEnterBack: () => startWantCtaRotate()
+      }
+    })
+    .fromTo(wantCta.querySelector('.want-cta-title'),
+      { opacity: 0, y: 48 },
+      { opacity: 1, y: 0, ease: 'none' },
+      0
+    );
+  }
+} else {
+  gsap.set('.section-intro-title, .section-intro-text, .want-cta-title', { opacity: 1, clearProps: 'transform' });
+}
 
 // About / bio — scroll-scrubbed reveal (photo + text)
 const aboutBioTl = gsap.timeline({
@@ -4487,13 +4980,13 @@ const aboutBioTl = gsap.timeline({
 });
 aboutBioTl
   .fromTo('.about-img-wrap',
-    { clipPath: 'inset(100% 0 0 0)' },
-    { clipPath: 'inset(0% 0 0 0)', ease: 'none' },
+    { opacity: 0, y: 36 },
+    { opacity: 1, y: 0, ease: 'none' },
     0
   )
   .fromTo('.about-img',
-    { scale: 1.18, filter: 'grayscale(100%)' },
-    { scale: 1, filter: 'grayscale(0%)', ease: 'none' },
+    { scale: 1.08 },
+    { scale: 1, ease: 'none' },
     0
   )
   .fromTo('.about-title',
@@ -4512,133 +5005,178 @@ aboutBioTl
     0.32
   );
 
-
-// РЎРєСЂРѕР»Р» С‚СЂРёРіРіРµСЂС‹ РґР»СЏ РєР°СЂС‚РѕС‡РµРє вЂ” РёРЅС‚РµСЂР°РєС‚РёРІРЅС‹Рµ РјРЅРѕРіРѕСЃР»РѕР№РЅС‹Рµ Р°РЅРёРјР°С†РёРё
-const allCards = document.querySelectorAll('.project-card-wrapper');
-const MOBILE_GRID_MQ = window.matchMedia('(max-width: 767px)');
-
-function cardRevealScrollConfig() {
-  if (MOBILE_GRID_MQ.matches) {
-    return {
-      wrapper: { start: 'top 98%', end: 'top 82%', scrub: 0.35 },
-      card: { start: 'top 96%', end: 'top 82%', scrub: 0.35 },
-      footer: { start: 'top 94%', end: 'top 82%', scrub: 0.3 }
-    };
-  }
-  if (IPAD_MQ.matches) {
-    return {
-      wrapper: { start: 'top 93%', end: 'top 62%', scrub: 0.55 },
-      card: { start: 'top 91%', end: 'top 62%', scrub: 0.6 },
-      footer: { start: 'top 89%', end: 'top 65%', scrub: 0.5 }
-    };
-  }
-  return {
-    wrapper: { start: 'top 95%', end: 'top 40%', scrub: 1.2 },
-    card: { start: 'top 90%', end: 'top 42%', scrub: 1.4 },
-    footer: { start: 'top 85%', end: 'top 55%', scrub: 1 }
-  };
+// Brand level CTA reveal
+if (!prefersReducedMotion) {
+  gsap.timeline({
+    scrollTrigger: {
+      trigger: '#contact',
+      start: 'top 85%',
+      end: 'top 45%',
+      scrub: 1.1
+    }
+  })
+  .fromTo('.brand-level-steps',
+    { opacity: 0, y: 28 },
+    { opacity: 1, y: 0, ease: 'none' },
+    0
+  )
+  .fromTo('.brand-level-title',
+    { opacity: 0, y: 36 },
+    { opacity: 1, y: 0, ease: 'none' },
+    0.12
+  )
+  .fromTo('.start-project-btn',
+    { opacity: 0, y: 28 },
+    { opacity: 1, y: 0, ease: 'none' },
+    0.22
+  )
+  .fromTo('.brand-level-socials',
+    { opacity: 0, y: 20 },
+    { opacity: 1, y: 0, ease: 'none' },
+    0.3
+  );
+} else {
+  gsap.set('.brand-level-steps, .brand-level-title, .start-project-btn, .brand-level-socials', { opacity: 1, clearProps: 'transform' });
 }
 
-allCards.forEach((wrapper, i) => {
-  const card = wrapper.querySelector('.project-card');
-  const footer = wrapper.querySelector('.project-card-footer');
-  const reveal = cardRevealScrollConfig();
 
-  // Alternating: odd cards slide from left, even from right
-  const xFrom = (MOBILE_GRID_MQ.matches || IPAD_MQ.matches) ? 0 : ((i % 3 === 0) ? -60 : (i % 3 === 2) ? 60 : 0);
-  const rotFrom = (MOBILE_GRID_MQ.matches || IPAD_MQ.matches) ? 0 : ((i % 3 === 0) ? -3 : (i % 3 === 2) ? 3 : 0);
+// Kenes-style card reveal: fade + rise for branding cards only
+// (illustration cards are revealed by the Branding → Illustration handoff above)
+const allCards = brandingCards.length
+  ? brandingCards
+  : Array.from(document.querySelectorAll('.project-card-wrapper'));
+const cardRevealY = FINE_CARD_MQ.matches ? 40 : 0;
+const cardRevealDuration = FINE_CARD_MQ.matches ? 1 : 1.55;
+const cardRevealStagger = FINE_CARD_MQ.matches ? 0.08 : 0.14;
+const cardRevealEase = FINE_CARD_MQ.matches ? 'power3.out' : 'power2.out';
+const cardRevealStart = FINE_CARD_MQ.matches ? 'top 85%' : 'top 92%';
 
-  // 1. Card body: translate + slight tilt + blur + clip-path reveal
-  gsap.fromTo(wrapper, 
-    { 
-      x: xFrom, 
-      rotateZ: rotFrom, 
-      opacity: 0,
-      filter: (MOBILE_GRID_MQ.matches || IPAD_MQ.matches) ? 'blur(0px)' : 'blur(12px)',
-      transformOrigin: 'center bottom'
-    },
-    {
-      x: 0,
-      rotateZ: 0,
-      opacity: 1,
-      filter: 'blur(0px)',
-      ease: "none",
-      scrollTrigger: {
-        trigger: wrapper,
-        start: reveal.wrapper.start,
-        end: reveal.wrapper.end,
-        scrub: reveal.wrapper.scrub
-      }
-    }
-  );
-
-  // 2. Inner image: clip-path wipe upward, synced with wrapper
-  gsap.fromTo(card, 
-    { clipPath: 'inset(100% 0 0 0)', scale: (MOBILE_GRID_MQ.matches || IPAD_MQ.matches) ? 1 : 1.08 },
-    {
-      clipPath: 'inset(0% 0 0 0)',
-      scale: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: wrapper,
-        start: reveal.card.start,
-        end: reveal.card.end,
-        scrub: reveal.card.scrub
-      }
-    }
-  );
-
-  // 3. Footer: slide up with slight delay offset
-  if (footer) {
-    gsap.fromTo(footer, 
-      { opacity: 0, y: MOBILE_GRID_MQ.matches ? 16 : (IPAD_MQ.matches ? 24 : 40), letterSpacing: MOBILE_GRID_MQ.matches ? '0.06em' : '0.4em' },
-      {
+if (prefersReducedMotion) {
+  gsap.set(document.querySelectorAll('.project-card-wrapper'), { opacity: 1, clearProps: 'transform' });
+} else {
+  gsap.set(allCards, cardRevealY ? { opacity: 0, y: cardRevealY } : { opacity: 0, clearProps: 'transform' });
+  ScrollTrigger.batch(allCards, {
+    start: cardRevealStart,
+    once: true,
+    onEnter: (batch) => {
+      gsap.to(batch, {
         opacity: 1,
-        y: 0,
-        letterSpacing: '0.06em',
-        ease: "none",
-        scrollTrigger: {
-          trigger: wrapper,
-          start: reveal.footer.start,
-          end: reveal.footer.end,
-          scrub: reveal.footer.scrub
+        ...(cardRevealY ? { y: 0 } : {}),
+        duration: cardRevealDuration,
+        stagger: cardRevealStagger,
+        ease: cardRevealEase,
+        force3D: !!cardRevealY,
+        overwrite: 'auto',
+        onComplete: () => {
+          // Keep transforms on branding cards so section-end exit scrub can run like hero
         }
-      }
-    );
-  }
-});
-
-initCardColorInView();
-
-/* в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
-   7. РњРЇР“РљРР™ РЎРљР РћР›Р›-РџРђР РђР›Р›РђРљРЎ Р”Р›РЇ РљРђР РўРћР§Р•Рљ + РРЎР§Р•Р—РќРћР’Р•РќРР• РЎРўРђРўРЈРЎРђ
-в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ */
-allCards.forEach((wrapper) => {
-  if (MOBILE_GRID_MQ.matches || IPAD_MQ.matches) return;
-  const img = wrapper.querySelector('.project-img');
-  if (!img) return;
-  gsap.to(img, {
-    yPercent: -10,
-    ease: "none",
-    scrollTrigger: {
-      trigger: wrapper,
-      start: "top bottom",
-      end: "bottom top",
-      scrub: 1.5
+      });
     }
   });
-});
+}
 
 function refreshScrollLayout() {
   ScrollTrigger.refresh();
-  initCardColorInView();
 }
 
-MOBILE_GRID_MQ.addEventListener('change', refreshScrollLayout);
 IPAD_MQ.addEventListener('change', refreshScrollLayout);
 window.addEventListener('orientationchange', () => {
   setTimeout(refreshScrollLayout, 280);
 });
+
+/* Mobile cases — horizontal swipe carousel */
+function destroyCasesCarousels() {
+  document.querySelectorAll('.cases-carousel-dots').forEach((el) => el.remove());
+  document.querySelectorAll('.section-cases').forEach((track) => {
+    track.classList.remove('is-carousel');
+    if (track._casesCarouselCleanup) {
+      track._casesCarouselCleanup();
+      track._casesCarouselCleanup = null;
+    }
+  });
+}
+
+function initCasesCarousels() {
+  destroyCasesCarousels();
+  if (!PHONE_MQ.matches) return;
+
+  document.querySelectorAll('.section-cases').forEach((track) => {
+    const cards = [...track.querySelectorAll('.project-card-wrapper')];
+    if (cards.length < 2) return;
+
+    track.classList.add('is-carousel');
+    gsap.set(cards, { opacity: 1, clearProps: 'transform' });
+
+    const dots = document.createElement('div');
+    dots.className = 'cases-carousel-dots';
+    dots.setAttribute('role', 'tablist');
+    dots.setAttribute('aria-label', 'Projects');
+
+    cards.forEach((card, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'cases-carousel-dot' + (i === 0 ? ' is-active' : '');
+      dot.setAttribute('aria-label', `Go to project ${i + 1}`);
+      dot.addEventListener('click', () => {
+        card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      });
+      dots.appendChild(dot);
+    });
+
+    track.insertAdjacentElement('afterend', dots);
+
+    const syncDots = () => {
+      const trackRect = track.getBoundingClientRect();
+      const centerX = trackRect.left + trackRect.width / 2;
+      let best = 0;
+      let bestDist = Infinity;
+      cards.forEach((card, i) => {
+        const r = card.getBoundingClientRect();
+        const dist = Math.abs(r.left + r.width / 2 - centerX);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      });
+      dots.querySelectorAll('.cases-carousel-dot').forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === best);
+      });
+    };
+
+    const onScroll = () => {
+      window.requestAnimationFrame(syncDots);
+    };
+
+    const onPointerDown = (e) => {
+      casesSwipeMoved = false;
+      casesSwipeStartX = e.clientX;
+    };
+    const onPointerMove = (e) => {
+      if (Math.abs(e.clientX - casesSwipeStartX) > 12) casesSwipeMoved = true;
+    };
+
+    track.addEventListener('scroll', onScroll, { passive: true });
+    track.addEventListener('pointerdown', onPointerDown, { passive: true });
+    track.addEventListener('pointermove', onPointerMove, { passive: true });
+    track._casesCarouselCleanup = () => {
+      track.removeEventListener('scroll', onScroll);
+      track.removeEventListener('pointerdown', onPointerDown);
+      track.removeEventListener('pointermove', onPointerMove);
+    };
+
+    syncDots();
+  });
+}
+
+initCasesCarousels();
+PHONE_MQ.addEventListener('change', () => {
+  initCasesCarousels();
+  refreshScrollLayout();
+});
+window.addEventListener('orientationchange', () => {
+  setTimeout(initCasesCarousels, 300);
+});
+
 
 /* в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
    8. РќРђР’РР“РђР¦РРћРќРќРђРЇ Р›РћР“РРљРђ: WORK DROPDOWN, SCROLL & HIGHLIGHT
@@ -4745,68 +5283,9 @@ dropdownLinks.forEach(link => {
     if (targetCard) {
       const cardWrapper = targetCard.closest('.project-card-wrapper');
       
-      // Scroll to card — then trigger highlight outline on arrival
       smoothScrollTo(cardWrapper, 1.1, 120, () => {
-        if (useTouchWorkNav()) {
-          ScrollTrigger.refresh();
-          setMobileCardColor(targetCard, true);
-        }
+        ScrollTrigger.refresh();
       });
-
-      setTimeout(() => {
-        const outline = targetCard.querySelector('.project-highlight-outline');
-        const scan = targetCard.querySelector('.project-highlight-scan');
-        const flash = targetCard.querySelector('.project-highlight-flash');
-        const img = targetCard.querySelector('.project-img');
-
-        if (outline && scan && flash) {
-          if (img) {
-            gsap.killTweensOf(img);
-            const colorTl = gsap.timeline()
-              .to(img, { filter: 'grayscale(0%)', duration: 0.35, ease: 'power2.out' });
-            if (useTouchWorkNav()) {
-              colorTl.eventCallback('onComplete', () => setMobileCardColor(targetCard, true));
-              setMobileCardColor(targetCard, true);
-            } else {
-              colorTl.to(img, { filter: 'grayscale(100%)', duration: 0.8, ease: 'power2.inOut' }, '+=2.5');
-            }
-          }
-
-          const tlHighlight = gsap.timeline({
-            onComplete: () => {
-              if (useTouchWorkNav()) setMobileCardColor(targetCard, true);
-            }
-          });
-
-          tlHighlight.fromTo(flash, 
-            { backgroundColor: 'rgba(255,255,255,0.8)' },
-            { backgroundColor: 'rgba(255,255,255,0)', duration: 0.6, ease: "power2.out" }
-          )
-          // 2. Corner brackets draw in
-          .fromTo(outline, 
-            { opacity: 0, scale: 1.08 },
-            { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" },
-            "-=0.4"
-          )
-          // 3. Pulsing glow
-          .to(outline, {
-            opacity: 0.4, duration: 0.25, yoyo: true, repeat: 3, ease: "power1.inOut"
-          }, "-=0.2")
-          // 4. Scan line sweep
-          .fromTo(scan,
-            { opacity: 1, top: '0%' },
-            { top: '100%', duration: 1.5, ease: "power2.inOut" },
-            "-=1.2"
-          )
-          // 5. Fade out all
-          .to([outline, scan], {
-            opacity: 0,
-            scale: 0.98,
-            duration: 0.8,
-            ease: "power2.in"
-          });
-        }
-      }, 1200); // matches scroll duration
     }
   });
 });
@@ -4814,8 +5293,8 @@ dropdownLinks.forEach(link => {
    SUBTITLE CATEGORY LINKS в†’ scroll to section
 в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ */
 const catScrollMap = {
+  'about':            '#about',
   'graphic-designer': '#cat-graphic-designer',
-  'ai-creator':       '#cat-ai-creator',
   'illustrator':      '#cat-illustrator'
 };
 
@@ -4953,12 +5432,9 @@ function getArtistCarouselMaxIndex(carousel) {
   const viewportW = carousel.viewport.clientWidth;
   const trackW = getArtistCarouselTrackWidth(carousel);
   const maxOffset = Math.max(0, trackW - viewportW);
-  let maxIndex = 0;
-  for (let i = 0; i < carousel.slides.length; i++) {
-    if (getArtistCarouselOffset(carousel, i) <= maxOffset + 1) maxIndex = i;
-    else break;
-  }
-  return maxIndex;
+  if (maxOffset <= 0) return 0;
+  // Allow stepping to the last slide; transform is clamped to the true track end
+  return carousel.slides.length - 1;
 }
 
 function layoutArtistCarousel(carousel) {
@@ -4992,11 +5468,15 @@ function setArtistCarouselIndex(carousel, index, animate = true) {
   if (!total) return;
   if (isArtistTouchScroll()) return;
 
+  const maxOffset = Math.max(0, getArtistCarouselTrackWidth(carousel) - carousel.viewport.clientWidth);
   const maxIndex = getArtistCarouselMaxIndex(carousel);
   carousel.index = Math.max(0, Math.min(index, maxIndex));
 
   if (!animate) carousel.track.style.transition = 'none';
-  const offset = getArtistCarouselOffset(carousel, carousel.index);
+  // Clamp to true track end so the last photo is fully visible (not cut off)
+  let offset = getArtistCarouselOffset(carousel, carousel.index);
+  if (carousel.index >= maxIndex) offset = maxOffset;
+  else offset = Math.min(offset, maxOffset);
   carousel.track.style.transform = `translateX(-${offset}px)`;
   if (!animate) {
     carousel.track.offsetHeight;
@@ -5004,7 +5484,7 @@ function setArtistCarouselIndex(carousel, index, animate = true) {
   }
 
   carousel.prev.disabled = carousel.index <= 0;
-  carousel.next.disabled = carousel.index >= maxIndex;
+  carousel.next.disabled = carousel.index >= maxIndex || offset >= maxOffset - 1;
 }
 
 function buildArtistCarousel(config) {
@@ -5128,10 +5608,10 @@ function openArtistModal(e) {
     duration: 0.8,
     ease: 'reveal'
   })
-  .fromTo(['#artist-modal .modal-num', '#artist-modal .modal-title'], {
+  .fromTo('#artist-modal .modal-title', {
     y: 40, opacity: 0
   }, {
-    y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'expo.out'
+    y: 0, opacity: 1, duration: 0.6, ease: 'expo.out'
   }, '-=0.4')
   .fromTo(sections, {
     y: 40, opacity: 0
@@ -5169,6 +5649,60 @@ function closeArtistModal() {
 
 const artistTrigger = document.getElementById('artist-trigger');
 if (artistTrigger) artistTrigger.addEventListener('click', openArtistModal);
+
+/* Start a project — desktop: copy email; phone: open mail app */
+const startProjectBtn = document.getElementById('start-project-btn');
+let startProjectCopiedTimer = null;
+
+async function copyStartProjectEmail() {
+  if (!startProjectBtn) return;
+  const email = startProjectBtn.getAttribute('data-email') || 'danayel97@gmail.com';
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(email);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    startProjectBtn.classList.add('is-copied');
+    startProjectBtn.setAttribute('aria-label', 'Email copied');
+    clearTimeout(startProjectCopiedTimer);
+    startProjectCopiedTimer = window.setTimeout(() => {
+      startProjectBtn.classList.remove('is-copied');
+      startProjectBtn.setAttribute('aria-label', `Copy email ${email}`);
+    }, 1800);
+  } catch (_) {
+    window.location.href = `mailto:${email}`;
+  }
+}
+
+if (startProjectBtn) {
+  const email = startProjectBtn.getAttribute('data-email') || 'danayel97@gmail.com';
+  const syncStartProjectAria = () => {
+    startProjectBtn.setAttribute(
+      'aria-label',
+      PHONE_MQ.matches ? `Email ${email}` : `Copy email ${email}`
+    );
+  };
+  syncStartProjectAria();
+  PHONE_MQ.addEventListener('change', syncStartProjectAria);
+
+  startProjectBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (PHONE_MQ.matches) {
+      window.location.href = `mailto:${email}`;
+      return;
+    }
+    copyStartProjectEmail();
+  });
+}
 
 /* About — read more on mobile */
 const aboutReadMore = document.getElementById('about-read-more');
