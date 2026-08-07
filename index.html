@@ -2396,7 +2396,7 @@ body.project-modal-open .modal-close-btn--project::after {
     text-align: center;
   }
   #about {
-    padding: 8px var(--page-gutter) 40px;
+    padding: 56px var(--page-gutter) 48px;
   }
   #about::after {
     margin-top: 40px;
@@ -2419,23 +2419,12 @@ body.project-modal-open .modal-close-btn--project::after {
     margin-bottom: 20px;
   }
   .about-text-collapsible {
-    max-height: 9.6em;
-    overflow: hidden;
-    position: relative;
-    transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    max-height: none;
+    overflow: visible;
+    position: static;
   }
-  .about-text-collapsible.is-expanded {
-    max-height: 1200px;
-  }
-  .about-text-collapsible:not(.is-expanded)::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 3em;
-    background: linear-gradient(to bottom, rgba(252, 246, 228, 0), rgba(252, 246, 228, 0.95));
-    pointer-events: none;
+  .about-text-collapsible::after {
+    display: none !important;
   }
   .about-text {
     font-size: 15px;
@@ -2443,10 +2432,10 @@ body.project-modal-open .modal-close-btn--project::after {
     margin-bottom: 14px;
   }
   .about-read-more {
-    display: inline-block;
+    display: none !important;
   }
   .about-text-collapsible .about-text-links {
-    margin-top: 8px;
+    margin-top: 16px;
   }
   #loader {
     padding: 0 20px;
@@ -2535,22 +2524,53 @@ body.project-modal-open .modal-close-btn--project::after {
     transform: scale(1.15);
   }
   .want-cta {
-    min-height: 0;
+    max-width: none;
+    width: 100%;
     margin: 0;
-    padding: 12px var(--page-gutter) 18px;
-    justify-content: center;
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding: 0 var(--page-gutter);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
+    display: flex;
     align-items: center;
+    justify-content: center;
   }
   .want-cta-title {
-    font-size: clamp(16px, 5.2vw, 26px);
+    font-size: clamp(22px, 6.5vw, 36px);
+    line-height: 1.15;
     gap: 0.22em;
-    text-align: center;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: baseline;
     justify-content: center;
-    margin-left: auto;
-    margin-right: auto;
+    text-align: center;
+    white-space: nowrap;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .want-cta-static {
+    display: inline;
+    width: auto;
+    text-align: inherit;
+    flex-shrink: 0;
+  }
+  .want-cta-rotate {
+    display: inline-flex;
+    justify-content: flex-start;
+    max-width: none;
+    height: 1.2em;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .want-cta-rotate-word {
+    line-height: 1.2em;
+    text-align: left;
   }
   #about {
-    padding: 8px var(--page-gutter) 40px;
+    padding: 56px var(--page-gutter) 48px;
   }
   .about-img-wrap {
     max-width: min(100%, 360px);
@@ -3011,11 +3031,11 @@ body.project-modal-open .modal-close-btn--project::after {
                data-role="Illustrator, Print designer, Maskot design, Brand Identity"
                data-software="Procreate, Figma, InDesign"
                data-year="2026"
-               data-img="FIORA/6.webp"
+               data-img="FIORA/post-14.webp"
                data-gallery="portfolio"
                data-desc="FIORA is a flower shop that speaks with their cute visuals and their cartoonish character — flower bunny. The project includes a full visual identity system for a boutique flower shop with a soft coquette aesthetic and a bunny mascot. Deliverables include logo design, mascot illustration, packaging, printed materials, social media templates, in-store graphics, and seasonal campaign assets. The goal is to create a sweet, memorable, and emotionally warm brand experience across both physical and digital touchpoints.">
         <img class="project-img"
-             src="FIORA/6.webp"
+             src="FIORA/post-14.webp"
              alt="FIORA — flower shop brand identity"/>
       </article>
       <div class="project-card-footer">
@@ -3083,11 +3103,11 @@ body.project-modal-open .modal-close-btn--project::after {
                data-role="Illustrator, Print designer, Maskot design, Brand Identity"
                data-software="Procreate, Figma, InDesign"
                data-year="2026"
-               data-img="Matcha verde/matchacup.webp"
+               data-img="Matcha verde/post-13.webp"
                data-gallery="portfolio"
                data-desc="MATCHA VERDE is a café identity created for a local matcha, coffee and soft bakery spot. The goal was to design a bright, flexible and memorable visual system for a coffee shop that feels comfortable and warm. Local cafés often rely on generic minimal branding and disconnected printed materials. The challenge was to create a visual identity that feels friendly and instantly recognizable across every customer touchpoint.">
         <img class="project-img"
-             src="Matcha verde/matchacup.webp"
+             src="Matcha verde/post-13.webp"
              alt="Matcha Verde — café brand identity"/>
       </article>
       <div class="project-card-footer">
@@ -3107,11 +3127,11 @@ body.project-modal-open .modal-close-btn--project::after {
                data-role="Logotype, Brand identity, Print design"
                data-software="Figma, Illustrator, InDesign"
                data-year="2025"
-               data-img="athena/instpost.webp"
+               data-img="athena/post-18.webp"
                data-gallery="portfolio"
                data-desc="Athena Studio is a private women’s gym designed as a safe and calm space for women, opened by a group of women in Vietnam. Unlike traditional gyms focused on competition and loud energy, Athena Studio represents quiet power — a place where women train, support each other and reconnect with their strength. The goal was to design a brand system that feels elegant, empowering and timeless, avoiding aggressive sports aesthetics.">
         <img class="project-img"
-             src="athena/instpost.webp"
+             src="athena/post-18.webp"
              alt="Athena — brand identity"/>
       </article>
       <div class="project-card-footer">
@@ -3212,7 +3232,7 @@ body.project-modal-open .modal-close-btn--project::after {
       </span>
     </button>
     <div class="brand-level-socials">
-      <a href="https://www.instagram.com/dd.ddesigns/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram">
+      <a href="https://www.instagram.com/dana_does_design/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram">
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg>
       </a>
       <a href="https://www.behance.net/ps_seed79st" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Behance">
@@ -3906,21 +3926,17 @@ const LINEA_GALLERY_ROWS = [
 ];
 
 const ATHENA_GALLERY_ROWS = [
-  { cols: 1, items: [{ src: 'athena/logo.webp', label: 'Logo' }] },
-  { cols: 3, items: [
-    { src: 'athena/cover.webp', label: 'Product' },
-    { src: 'athena/instpost.webp', label: 'Instagram post' },
-    { src: 'athena/bottle.webp', label: 'Product' }
-  ]},
-  { cols: 1, items: [{ src: 'athena/blur.webp', label: 'Visual' }] },
   { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
-    { src: 'athena/visitka.webp', label: 'Business card' },
-    { src: 'athena/aboniment.webp', label: 'Membership card' }
+    { src: 'athena/post-18.webp', label: 'Instagram post' },
+    { src: 'athena/post-25.webp', label: 'Instagram post' }
   ]},
-  { cols: 1, items: [{ src: 'athena/mail.webp', label: 'Print design' }] },
   { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
-    { src: 'athena/entrance.webp', label: 'Visual' },
-    { src: 'athena/palette.webp', label: 'Color palette' }
+    { src: 'athena/post-19.webp', label: 'Instagram post' },
+    { src: 'athena/post-24.webp', label: 'Instagram post' }
+  ]},
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: 'athena/post-21.webp', label: 'Instagram post' },
+    { src: 'athena/post-14.webp', label: 'Instagram post' }
   ]}
 ];
 
@@ -3949,36 +3965,43 @@ const VITNASTAIVAET_GALLERY_ROWS = [
 const MATCHA_VERDE_FOLDER = 'Matcha verde';
 
 const MATCHA_VERDE_GALLERY_ROWS = [
-  { cols: 1, items: [{ src: `${MATCHA_VERDE_FOLDER}/logo.webp`, label: 'Logo' }] },
   { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
-    { src: `${MATCHA_VERDE_FOLDER}/matchacup.webp`, label: 'Product' },
-    { src: `${MATCHA_VERDE_FOLDER}/bag.webp`, label: 'Packaging' }
-  ]},
-  { cols: 1, items: [{ src: `${MATCHA_VERDE_FOLDER}/window.webp`, label: 'Visual' }] },
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
-    { src: `${MATCHA_VERDE_FOLDER}/hero.webp`, label: 'Hero' },
-    { src: `${MATCHA_VERDE_FOLDER}/sticker.webp`, label: 'Sticker' }
+    { src: `${MATCHA_VERDE_FOLDER}/post-13.webp`, label: 'Instagram post' },
+    { src: `${MATCHA_VERDE_FOLDER}/post-12.webp`, label: 'Instagram post' }
   ]},
   { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
-    { src: `${MATCHA_VERDE_FOLDER}/menumocuo.webp`, label: 'Menu mockup' },
-    { src: `${MATCHA_VERDE_FOLDER}/menu.webp`, label: 'Menu' }
+    { src: `${MATCHA_VERDE_FOLDER}/post-14.webp`, label: 'Instagram post' },
+    { src: `${MATCHA_VERDE_FOLDER}/post-17.webp`, label: 'Instagram post' }
   ]},
-  { cols: 1, items: [{ src: `${MATCHA_VERDE_FOLDER}/card.webp`, label: 'Illustration' }] }
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: `${MATCHA_VERDE_FOLDER}/post-19.webp`, label: 'Instagram post' },
+    { src: `${MATCHA_VERDE_FOLDER}/post-15.webp`, label: 'Instagram post' }
+  ]},
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: `${MATCHA_VERDE_FOLDER}/post-18.webp`, label: 'Instagram post' },
+    { src: `${MATCHA_VERDE_FOLDER}/post-16.webp`, label: 'Instagram post' }
+  ]}
 ];
 
 const FIORA_FOLDER = 'FIORA';
 
 const FIORA_GALLERY_ROWS = [
-  { cols: 1, items: [{ src: `${FIORA_FOLDER}/3.webp`, label: 'Visual' }] },
   { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
-    { src: `${FIORA_FOLDER}/8.webp`, label: 'Visual' },
-    { src: `${FIORA_FOLDER}/6.webp`, label: 'Visual' }
+    { src: `${FIORA_FOLDER}/post-14.webp`, label: 'Instagram post' },
+    { src: `${FIORA_FOLDER}/post-13.webp`, label: 'Instagram post' }
   ]},
-  { cols: 1, items: [{ src: `${FIORA_FOLDER}/5.webp`, label: 'Visual' }] },
-  { cols: 1, items: [{ src: `${FIORA_FOLDER}/2.webp`, label: 'Visual' }] },
-  { cols: 1, items: [{ src: `${FIORA_FOLDER}/7.webp`, label: 'Visual' }] },
-  { cols: 1, items: [{ src: `${FIORA_FOLDER}/1.webp`, label: 'Mascot' }] },
-  { cols: 1, items: [{ src: `${FIORA_FOLDER}/4.webp`, label: 'Visual' }] }
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: `${FIORA_FOLDER}/post-15.webp`, label: 'Instagram post' },
+    { src: `${FIORA_FOLDER}/post-16.webp`, label: 'Instagram post' }
+  ]},
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: `${FIORA_FOLDER}/post-17.webp`, label: 'Instagram post' },
+    { src: `${FIORA_FOLDER}/post-18.webp`, label: 'Instagram post' }
+  ]},
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: `${FIORA_FOLDER}/post-20.webp`, label: 'Instagram post' },
+    { src: `${FIORA_FOLDER}/post-19.webp`, label: 'Instagram post' }
+  ]}
 ];
 
 const BLOOM_FOLDER = 'Bloom';
@@ -4717,6 +4740,33 @@ function fitWantCtaToOneLine() {
 
   const maxW = section.clientWidth;
   if (maxW <= 0) return;
+
+  // Phone: one line, centered — shrink font so "Want to" + longest phrase fits
+  if (typeof PHONE_MQ !== 'undefined' && PHONE_MQ.matches) {
+    const pad = parseFloat(getComputedStyle(section).paddingLeft) || 20;
+    const avail = Math.max(160, maxW - pad * 2);
+    const longest = WANT_CTA_PHRASES.reduce((a, b) => (a.length >= b.length ? a : b));
+    let size = Math.min(36, Math.floor(avail * 0.085));
+    const minSize = 14;
+
+    title.style.fontSize = size + 'px';
+    word.textContent = longest;
+    gsap.set(slot, { width: 'auto' });
+
+    while (size > minSize) {
+      title.style.fontSize = size + 'px';
+      const total = staticEl.getBoundingClientRect().width
+        + parseFloat(getComputedStyle(title).gap || '0')
+        + measureWantCtaWidth(longest);
+      if (total <= avail) break;
+      size -= 1;
+    }
+
+    title.style.fontSize = size + 'px';
+    word.textContent = WANT_CTA_PHRASES[wantCtaIndex];
+    gsap.set(slot, { width: Math.ceil(measureWantCtaWidth(WANT_CTA_PHRASES[wantCtaIndex])) + 4 });
+    return;
+  }
 
   const longest = WANT_CTA_PHRASES.reduce((a, b) => (a.length >= b.length ? a : b));
   let size = Math.min(56, Math.floor(maxW * 0.048));
