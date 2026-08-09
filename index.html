@@ -2973,6 +2973,7 @@ body.project-modal-open .modal-close-btn--project::after {
         <li><a href="#" data-project-target="03">Athena</a></li>
         <li class="work-dropdown-label">Illustration</li>
         <li><a href="#" data-project-target="06">This Is Me</a></li>
+        <li><a href="#" data-project-target="17">Watercolor desserts series</a></li>
       </ul>
     </li>
     <li><a href="#" id="about-nav-trigger">About</a></li>
@@ -3170,6 +3171,29 @@ body.project-modal-open .modal-close-btn--project::after {
           <p class="project-card-meta">Illustrated book</p>
         </div>
         <span class="project-card-num">06</span>
+      </div>
+    </div>
+    <!-- ══ КАРТОЧКА — Watercolor desserts series ══ -->
+    <div class="project-card-wrapper">
+      <article class="project-card project-card--color proj-ar-4-5" data-project="17"
+               data-title="Watercolor desserts series"
+               data-client="PERSONAL PROJECT"
+               data-role="Watercolor Illustration, Print &amp; Visual Design"
+               data-software="Watercolor, Procreate, Photoshop"
+               data-year="2026"
+               data-img="Watercolor desserts/post-19.webp"
+               data-gallery="portfolio"
+               data-desc="This series is a collection of hand-painted food illustrations created for a fictional café-bakery. The project explores how traditional watercolor can bring warmth, personality and a handcrafted character to contemporary hospitality visuals. Inspired by pastries, coffee, berries and everyday café rituals, the series combines soft textures, imperfect brushwork and natural color variations. The goal was to create imagery that feels inviting, tactile and slightly nostalgic while remaining versatile enough to work across different café touchpoints.">
+        <img class="project-img"
+             src="Watercolor desserts/post-19.webp"
+             alt="Watercolor desserts series — illustration"/>
+      </article>
+      <div class="project-card-footer">
+        <div>
+          <h2 class="project-card-title">Watercolor desserts series</h2>
+          <p class="project-card-meta">Watercolor illustration</p>
+        </div>
+        <span class="project-card-num">07</span>
       </div>
     </div>
     </div>
@@ -4121,6 +4145,23 @@ const THISISME_GALLERY_ROWS = [
   { cols: 1, items: [{ src: 'thisisme/books2.webp', label: 'Mockup' }] }
 ];
 
+const WATERCOLOR_DESSERTS_FOLDER = 'Watercolor desserts';
+
+const WATERCOLOR_DESSERTS_GALLERY_ROWS = [
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: `${WATERCOLOR_DESSERTS_FOLDER}/post-9.webp`, label: 'Illustration' },
+    { src: `${WATERCOLOR_DESSERTS_FOLDER}/post-11.webp`, label: 'Illustration' }
+  ]},
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: `${WATERCOLOR_DESSERTS_FOLDER}/post-19.webp`, label: 'Illustration' },
+    { src: `${WATERCOLOR_DESSERTS_FOLDER}/post-20.webp`, label: 'Illustration' }
+  ]},
+  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+    { src: `${WATERCOLOR_DESSERTS_FOLDER}/post-13.webp`, label: 'Illustration' },
+    { src: `${WATERCOLOR_DESSERTS_FOLDER}/post-21.webp`, label: 'Illustration' }
+  ]}
+];
+
 const PORTFOLIO_GALLERIES = {
   '01': DRAFTT_GALLERY_ROWS,
   '02': LINEA_GALLERY_ROWS,
@@ -4133,7 +4174,8 @@ const PORTFOLIO_GALLERIES = {
   '13': MATCHA_VERDE_GALLERY_ROWS,
   '14': FIORA_GALLERY_ROWS,
   '15': BLOOM_GALLERY_ROWS,
-  '16': FLEUR_BALLET_GALLERY_ROWS
+  '16': FLEUR_BALLET_GALLERY_ROWS,
+  '17': WATERCOLOR_DESSERTS_GALLERY_ROWS
 };
 
 function isPortfolioProject(projectId) {
