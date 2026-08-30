@@ -20,6 +20,14 @@
 </script>
 <title>Portfolio - Dana Yeleuova</title>
 <meta name="description" content="Graphic designer portfolio — curated works in branding, editorial, and visual identity."/>
+<script>
+(function () {
+  try {
+    var lang = localStorage.getItem('site-lang');
+    if (lang === 'ru' || lang === 'en') document.documentElement.lang = lang;
+  } catch (e) {}
+})();
+</script>
 <meta name="author" content="Dana Yeleuova"/>
 <link rel="canonical" href="https://www.danayeleuova.art/"/>
 
@@ -316,6 +324,51 @@ nav{
 }
 .nav-links li a:hover::after{width:100%;}
 
+.nav-lang-item {
+  display: flex;
+  align-items: center;
+}
+.nav-lang-toggle {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #393737;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(-20px);
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-lang-opt {
+  position: relative;
+  opacity: 0.38;
+  transition: opacity 0.2s ease;
+}
+.nav-lang-opt.is-active {
+  opacity: 1;
+}
+.nav-lang-opt.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #191919;
+}
+.nav-lang-sep {
+  opacity: 0.32;
+}
+
 /* Р’С‹РїР°РґР°СЋС‰РёР№ СЃРїРёСЃРѕРє РїСЂРѕРµРєС‚РѕРІ */
 .work-dropdown {
   position: absolute;
@@ -483,6 +536,7 @@ html.gsap-unavailable #cursor-ring {
 }
 html.gsap-unavailable .nav-logo,
 html.gsap-unavailable .nav-links li > a,
+html.gsap-unavailable .nav-lang-toggle,
 html.gsap-unavailable .hero-title,
 html.gsap-unavailable .hero-cat-item,
 html.gsap-unavailable .hero-cat-sep,
@@ -525,9 +579,18 @@ html.gsap-unavailable .hero-title {
   will-change:transform;
   padding-bottom: 0.08em;
 }
+html[lang="ru"] .hero-title {
+  font-size: clamp(36px, 5.6vw, 80px);
+}
 .hero-title-lead,
 .hero-brand {
   display: inline;
+}
+.hero-your:empty {
+  display: none;
+}
+.hero-your:not(:empty)::before {
+  content: ' ';
 }
 .hero-brand {
   white-space: nowrap;
@@ -543,6 +606,8 @@ html.gsap-unavailable .hero-title {
   text-align: left;
   padding: 0 0.02em;
   box-sizing: content-box;
+  min-width: 0;
+  max-width: 100%;
 }
 .hero-rotate-word{
   display: inline-block;
@@ -550,6 +615,7 @@ html.gsap-unavailable .hero-title {
   padding-bottom: 0.06em;
   will-change: transform, opacity;
   transform: translate3d(0, 0, 0);
+  flex: 0 0 auto;
 }
 .hero-subtitle-wrap{overflow:hidden;margin-top:16px;}
 .hero-subtitle{
@@ -649,6 +715,33 @@ html.gsap-unavailable .hero-title {
   line-height: 1.1;
   color: #393737;
   margin: 0 0 10px;
+}
+html[lang="ru"] .about-title {
+  font-weight: 400;
+  font-size: calc(clamp(32px, 4.2vw, 52px) * var(--about-ru-scale, 1));
+  letter-spacing: 0;
+  margin-bottom: calc(10px * var(--about-ru-scale, 1));
+}
+html[lang="ru"] .about-subtitle {
+  margin-bottom: calc(22px * var(--about-ru-scale, 1));
+}
+html[lang="ru"] .about-text,
+html[lang="ru"] .about-text-links {
+  font-size: calc(clamp(15px, 1.15vw, 17px) * var(--about-ru-scale, 1));
+  line-height: 1.62;
+}
+html[lang="ru"] .about-text {
+  margin-bottom: 0.85em;
+}
+html[lang="ru"] .about-text-links {
+  margin-top: calc(18px * var(--about-ru-scale, 1));
+  gap: 0.5em;
+}
+html[lang="ru"] .about-info {
+  min-height: var(--about-photo-h, auto);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 .about-subtitle {
   font-family: 'Alice', serif;
@@ -793,7 +886,8 @@ body.project-modal-open nav {
   height: 1.2em;
   align-items: center;
   white-space: nowrap;
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
 }
 .want-cta-rotate-word {
   display: inline-block;
@@ -1442,6 +1536,22 @@ body.project-modal-open .modal-close-btn--project::after {
 .modal-desc-p {
   margin-bottom: 30px;
 }
+.modal-desc-p p {
+  margin: 0 0 1em;
+}
+.modal-desc-p p:last-child {
+  margin-bottom: 0;
+}
+.modal-desc-p ul {
+  margin: 0 0 1em;
+  padding-left: 1.2em;
+}
+.modal-desc-p li {
+  margin: 0.2em 0;
+}
+.modal-desc-p em {
+  font-style: italic;
+}
 .modal-hero-img-wrap {
   width: 100%;
   aspect-ratio: 16/9;
@@ -1694,8 +1804,9 @@ body.project-modal-open .modal-close-btn--project::after {
   background: #FCF6E4;
   color: #393737;
 }
-#artist-modal .modal-header {
-  margin-bottom: 8px;
+#artist-modal .modal-header,
+#artist-modal .modal-title {
+  display: none;
 }
 .artist-modal-intro {
   font-family: 'Alice', serif;
@@ -2341,15 +2452,23 @@ body.project-modal-open .modal-close-btn--project::after {
   nav {
     padding: var(--nav-pad-y) var(--page-gutter);
     padding-top: max(var(--nav-pad-y), env(safe-area-inset-top, 0px));
-    justify-content: flex-start;
+    justify-content: space-between;
   }
   .nav-logo {
     font-size: 11px;
     letter-spacing: 0.14em;
-    max-width: 100%;
+    max-width: calc(100% - 88px);
   }
   .nav-links {
+    display: flex !important;
+    gap: 0;
+    margin-left: auto;
+  }
+  .nav-links > li:not(.nav-lang-item) {
     display: none !important;
+  }
+  .nav-lang-toggle {
+    font-size: 11px;
   }
   #hero {
     max-width: none;
@@ -2394,6 +2513,15 @@ body.project-modal-open .modal-close-btn--project::after {
     flex-direction: column;
     align-items: center;
     gap: 0;
+  }
+  html[lang="ru"] .hero-title {
+    font-size: clamp(24px, 7.2vw, 36px);
+  }
+  html[lang="ru"] .hero-your:not(:empty) {
+    display: block;
+  }
+  html[lang="ru"] .hero-your:not(:empty)::before {
+    content: none;
   }
   .hero-title-lead,
   .hero-rotate,
@@ -2741,6 +2869,11 @@ body.project-modal-open .modal-close-btn--project::after {
     opacity: 1 !important;
     transform: none !important;
   }
+  .nav-lang-toggle {
+    font-size: 11px;
+    opacity: 1 !important;
+    transform: none !important;
+  }
   .nav-work-wrapper {
     padding-bottom: 24px;
     margin-bottom: -24px;
@@ -2781,6 +2914,11 @@ body.project-modal-open .modal-close-btn--project::after {
   .about-text {
     font-size: 15px;
     line-height: 1.65;
+  }
+  html[lang="ru"] .about-text,
+  html[lang="ru"] .about-text-links {
+    font-size: calc(15.5px * var(--about-ru-scale, 1));
+    line-height: 1.58;
   }
   #grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2957,6 +3095,17 @@ body.project-modal-open .modal-close-btn--project::after {
     cursor: pointer;
   }
 }
+html[lang="ru"],
+html[lang="ru"] body,
+html[lang="ru"] button,
+html[lang="ru"] input,
+html[lang="ru"] * {
+  font-family: 'Alice', serif !important;
+}
+html[lang="ru"] .nav-logo,
+html[lang="ru"] #loader-name {
+  font-family: 'Libre Baskerville', serif !important;
+}
 </style>
 </head>
 <body>
@@ -2972,7 +3121,7 @@ body.project-modal-open .modal-close-btn--project::after {
      в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ -->
 <div id="loader">
   <div id="loader-name">Dana</div>
-  <div id="loader-sub"><span class="loader-sub-line">Graphic Designer</span></div>
+  <div id="loader-sub"><span class="loader-sub-line" data-i18n="loader.sub">Graphic Designer</span></div>
   <div id="loader-counter">000</div>
   <div id="loader-line-h"></div>
   <div id="loader-progress"></div>
@@ -2984,23 +3133,30 @@ body.project-modal-open .modal-close-btn--project::after {
 <nav>
   <div class="nav-logo">Dana Yeleuova</div>
   <ul class="nav-links" id="nav-menu">
+    <li class="nav-lang-item">
+      <button type="button" class="nav-lang-toggle" id="lang-toggle" aria-label="Switch to Russian">
+        <span class="nav-lang-opt is-active" data-set-lang="en">EN</span>
+        <span class="nav-lang-sep" aria-hidden="true">/</span>
+        <span class="nav-lang-opt" data-set-lang="ru">RU</span>
+      </button>
+    </li>
     <li class="nav-work-wrapper">
-      <a href="#" id="work-nav-trigger">Work</a>
+      <a href="#" id="work-nav-trigger" data-i18n="nav.work">Work</a>
       <ul class="work-dropdown" id="work-dropdown">
-        <li class="work-dropdown-label">Branding</li>
+        <li class="work-dropdown-label" data-i18n="nav.branding">Branding</li>
         <li><a href="#" data-project-target="18">Malu Bakery</a></li>
         <li><a href="#" data-project-target="14">FIORA</a></li>
         <li><a href="#" data-project-target="15">Shades of Bloom</a></li>
         <li><a href="#" data-project-target="16">Fleur Ballet</a></li>
         <li><a href="#" data-project-target="13">Matcha Verde</a></li>
         <li><a href="#" data-project-target="03">Athena</a></li>
-        <li class="work-dropdown-label">Illustration</li>
-        <li><a href="#" data-project-target="17">Watercolor desserts series</a></li>
+        <li class="work-dropdown-label" data-i18n="nav.illustration">Illustration</li>
+        <li><a href="#" data-project-target="17" data-i18n="project.17.title">Watercolor desserts series</a></li>
         <li><a href="#" data-project-target="06">This Is Me</a></li>
       </ul>
     </li>
-    <li><a href="#" id="about-nav-trigger">About</a></li>
-    <li><a href="#" id="contact-nav-trigger">Contact</a></li>
+    <li><a href="#" id="about-nav-trigger" data-i18n="nav.about">About</a></li>
+    <li><a href="#" id="contact-nav-trigger" data-i18n="nav.contact">Contact</a></li>
   </ul>
 </nav>
 
@@ -3018,20 +3174,22 @@ body.project-modal-open .modal-close-btn--project::after {
       <div class="hero-text">
         <div class="hero-title-wrap">
           <h1 class="hero-title">
-            <span class="hero-title-lead">Let me elevate your</span>
+            <span class="hero-title-lead">
+              <span data-i18n="hero.lead">Let me elevate your</span><span class="hero-your" data-i18n="hero.your"></span>
+            </span>
             <span class="hero-rotate" aria-live="polite">
               <span class="hero-rotate-word">caffe</span>
             </span>
-            <span class="hero-brand">brand.</span>
+            <span class="hero-brand" data-i18n="hero.brand">brand.</span>
           </h1>
         </div>
         <div class="hero-subtitle-wrap">
           <p class="hero-subtitle">
-            <button class="cat-link hero-cat-item" data-scroll-to="about">DANA</button>
+            <button class="cat-link hero-cat-item" data-scroll-to="about" data-i18n="hero.dana">DANA</button>
             <span class="hero-cat-sep">|</span>
-            <button class="cat-link hero-cat-item" data-scroll-to="graphic-designer">Graphic Designer</button>
+            <button class="cat-link hero-cat-item" data-scroll-to="graphic-designer" data-i18n="hero.gd">Graphic Designer</button>
             <span class="hero-cat-sep">|</span>
-            <button class="cat-link hero-cat-item" data-scroll-to="illustrator">Illustrator</button>
+            <button class="cat-link hero-cat-item" data-scroll-to="illustrator" data-i18n="hero.illustrator">Illustrator</button>
           </p>
         </div>
       </div>
@@ -3043,8 +3201,8 @@ body.project-modal-open .modal-close-btn--project::after {
        в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ -->
   <main id="grid">
     <header class="section-intro" id="cat-graphic-designer">
-      <h2 class="section-intro-title">Branding</h2>
-      <p class="section-intro-text"><span class="section-intro-line">Explore a selection of my branding projects: from logo systems and visual identities to packaging, print materials, social media design.</span><br/>All created to help businesses communicate clearly and build a consistent visual presence :)</p>
+      <h2 class="section-intro-title" data-i18n="branding.title">Branding</h2>
+      <p class="section-intro-text"><span class="section-intro-line" data-i18n="branding.intro1">Explore a selection of my branding projects: from logo systems and visual identities to packaging, print materials, social media design.</span><br/><span data-i18n="branding.intro2">All created to help businesses communicate clearly and build a consistent visual presence :)</span></p>
     </header>
     <div class="section-cases" id="branding-cases">
     <!-- ══ КАРТОЧКА 1 — Malu Bakery ══ -->
@@ -3060,12 +3218,12 @@ body.project-modal-open .modal-close-btn--project::after {
                data-desc="Malu Bakery is a cozy little bakery concept built around the feeling of homemade pastries, warm mornings and tiny everyday joys. For Malu, I created the visual identity, logo, series of hand-drawn illustrations &amp; a small collection of print designs, with a little mouse baker at the heart of the brand. Warm colors, hand-drawn details and a fresh pastries — everything is meant to feel friendly, imperfect and homemade.">
         <img class="project-img"
              src="malu/post-15.webp"
-             alt="Malu Bakery — brand identity"/>
+             alt="Malu Bakery — brand identity" data-i18n-alt="project.18.alt"/>
       </article>
       <div class="project-card-footer">
         <div>
           <h2 class="project-card-title">Malu Bakery</h2>
-          <p class="project-card-meta">Bakery</p>
+          <p class="project-card-meta" data-i18n="project.18.meta">Bakery</p>
         </div>
         <span class="project-card-num">01</span>
       </div>
@@ -3084,12 +3242,12 @@ body.project-modal-open .modal-close-btn--project::after {
                data-desc="FIORA is a flower shop that speaks with their cute visuals and their cartoonish character — flower bunny. The project includes a full visual identity system for a boutique flower shop with a soft coquette aesthetic and a bunny mascot. Deliverables include logo design, mascot illustration, packaging, printed materials, social media templates, in-store graphics, and seasonal campaign assets. The goal is to create a sweet, memorable, and emotionally warm brand experience across both physical and digital touchpoints.">
         <img class="project-img"
              src="FIORA/post-14.webp"
-             alt="FIORA — flower shop brand identity"/>
+             alt="FIORA — flower shop brand identity" data-i18n-alt="project.14.alt"/>
       </article>
       <div class="project-card-footer">
         <div>
           <h2 class="project-card-title">FIORA</h2>
-          <p class="project-card-meta">Flower shop</p>
+          <p class="project-card-meta" data-i18n="project.14.meta">Flower shop</p>
         </div>
         <span class="project-card-num">02</span>
       </div>
@@ -3108,12 +3266,12 @@ body.project-modal-open .modal-close-btn--project::after {
                data-desc="A small branding project for Shades of Bloom — a beautiful farm-grown flower brand specialising in seasonal blooms and dahlias. I discovered the founder’s bouquets through Reels and immediately felt inspired to create a visual identity that would reflect their softness, charm and handmade character. As a brand owner didn't have any designer from the start, it was created practically from the scratch through a collaborative briefing and with love &lt;3">
         <img class="project-img"
              src="Bloom/post-14.webp"
-             alt="Shades of Bloom — flower brand identity"/>
+             alt="Shades of Bloom — flower brand identity" data-i18n-alt="project.15.alt"/>
       </article>
       <div class="project-card-footer">
         <div>
           <h2 class="project-card-title">Shades of Bloom</h2>
-          <p class="project-card-meta">Flower farm</p>
+          <p class="project-card-meta" data-i18n="project.15.meta">Flower farm</p>
         </div>
         <span class="project-card-num">03</span>
       </div>
@@ -3132,12 +3290,12 @@ body.project-modal-open .modal-close-btn--project::after {
                data-desc="FLEUR BALLET is a visual identity created for an adult ballet studio. The goal was to challenge the idea that ballet belongs only to childhood and present it as an elegant and welcoming practice that can be started at any age. Inspired by softness, movement and grace, the identity combines a delicate monogram, expressive floral imagery and refined typography. The system extends across printed materials, membership and gift cards, merchandise and social media, creating a graceful yet distinctive experience at every touchpoint.">
         <img class="project-img"
              src="Fleur Ballet/post-09.webp"
-             alt="Fleur Ballet — brand identity"/>
+             alt="Fleur Ballet — brand identity" data-i18n-alt="project.16.alt"/>
       </article>
       <div class="project-card-footer">
         <div>
           <h2 class="project-card-title">Fleur Ballet</h2>
-          <p class="project-card-meta">Ballet studio</p>
+          <p class="project-card-meta" data-i18n="project.16.meta">Ballet studio</p>
         </div>
         <span class="project-card-num">04</span>
       </div>
@@ -3156,12 +3314,12 @@ body.project-modal-open .modal-close-btn--project::after {
                data-desc="MATCHA VERDE is a café identity created for a local matcha, coffee and soft bakery spot. The goal was to design a bright, flexible and memorable visual system for a coffee shop that feels comfortable and warm. Local cafés often rely on generic minimal branding and disconnected printed materials. The challenge was to create a visual identity that feels friendly and instantly recognizable across every customer touchpoint.">
         <img class="project-img"
              src="Matcha verde/post-13.webp"
-             alt="Matcha Verde — café brand identity"/>
+             alt="Matcha Verde — café brand identity" data-i18n-alt="project.13.alt"/>
       </article>
       <div class="project-card-footer">
         <div>
           <h2 class="project-card-title">Matcha Verde</h2>
-          <p class="project-card-meta">Matcha café</p>
+          <p class="project-card-meta" data-i18n="project.13.meta">Matcha café</p>
         </div>
         <span class="project-card-num">05</span>
       </div>
@@ -3180,12 +3338,12 @@ body.project-modal-open .modal-close-btn--project::after {
                data-desc="Athena Studio is a private women’s gym designed as a safe and calm space for women, opened by a group of women in Vietnam. Unlike traditional gyms focused on competition and loud energy, Athena Studio represents quiet power — a place where women train, support each other and reconnect with their strength. The goal was to design a brand system that feels elegant, empowering and timeless, avoiding aggressive sports aesthetics.">
         <img class="project-img"
              src="athena/post-18.webp"
-             alt="Athena — brand identity"/>
+             alt="Athena — brand identity" data-i18n-alt="project.03.alt"/>
       </article>
       <div class="project-card-footer">
         <div>
           <h2 class="project-card-title">Athena</h2>
-          <p class="project-card-meta">Fitness studio</p>
+          <p class="project-card-meta" data-i18n="project.03.meta">Fitness studio</p>
         </div>
         <span class="project-card-num">06</span>
       </div>
@@ -3193,8 +3351,8 @@ body.project-modal-open .modal-close-btn--project::after {
     </div>
 
     <header class="section-intro" id="cat-illustrator">
-      <h2 class="section-intro-title">Illustration</h2>
-      <p class="section-intro-text"><span class="section-intro-line">Explore a selection of my illustration projects — from book illustrations to character designs, custom artworks and visual storytelling for brands.</span></p>
+      <h2 class="section-intro-title" data-i18n="illustration.title">Illustration</h2>
+      <p class="section-intro-text"><span class="section-intro-line" data-i18n="illustration.intro">Explore a selection of my illustration projects — from book illustrations to character designs, custom artworks and visual storytelling for brands.</span></p>
     </header>
     <div class="section-cases" id="illustration-cases">
     <!-- ══ КАРТОЧКА — Watercolor desserts series ══ -->
@@ -3210,12 +3368,12 @@ body.project-modal-open .modal-close-btn--project::after {
                data-desc="This series is a collection of hand-painted food illustrations created for a fictional café-bakery. The project explores how traditional watercolor can bring warmth, personality and a handcrafted character to contemporary hospitality visuals. Inspired by pastries, coffee, berries and everyday café rituals, the series combines soft textures, imperfect brushwork and natural color variations. The goal was to create imagery that feels inviting, tactile and slightly nostalgic while remaining versatile enough to work across different café touchpoints.">
         <img class="project-img"
              src="Watercolor desserts/post-19.webp"
-             alt="Watercolor desserts series — illustration"/>
+             alt="Watercolor desserts series — illustration" data-i18n-alt="project.17.alt"/>
       </article>
       <div class="project-card-footer">
         <div>
-          <h2 class="project-card-title">Watercolor desserts series</h2>
-          <p class="project-card-meta">Watercolor illustration</p>
+          <h2 class="project-card-title" data-i18n="project.17.title">Watercolor desserts series</h2>
+          <p class="project-card-meta" data-i18n="project.17.meta">Watercolor illustration</p>
         </div>
         <span class="project-card-num">07</span>
       </div>
@@ -3233,12 +3391,12 @@ body.project-modal-open .modal-close-btn--project::after {
                data-desc="This Is Me is a series of black&amp;white mini-book illustration. The book is telling a story of Death and it’s everyday duty and it’s thoughts about life and human. It is aimed to help people that suffer with grief, making their perception of death as of a part of endless journey, not as an end. I was responsible for the character design and illustrations.">
         <img class="project-img"
              src="thisisme/main.webp"
-             alt="This Is Me — illustration"/>
+             alt="This Is Me — illustration" data-i18n-alt="project.06.alt"/>
       </article>
       <div class="project-card-footer">
         <div>
           <h2 class="project-card-title">This Is Me</h2>
-          <p class="project-card-meta">Illustrated book</p>
+          <p class="project-card-meta" data-i18n="project.06.meta">Illustrated book</p>
         </div>
         <span class="project-card-num">06</span>
       </div>
@@ -3251,7 +3409,7 @@ body.project-modal-open .modal-close-btn--project::after {
   <!-- WANT TO CTA -->
   <section id="want-cta" class="want-cta">
     <h2 class="want-cta-title">
-      <span class="want-cta-static">Want to</span>
+      <span class="want-cta-static" data-i18n="want.static">Want to</span>
       <span class="want-cta-rotate" aria-live="polite">
         <span class="want-cta-rotate-word">get in touch?</span>
       </span>
@@ -3264,28 +3422,28 @@ body.project-modal-open .modal-close-btn--project::after {
       <div class="about-img-wrap">
         <img class="about-img"
              src="mylove.webp"
-             alt="Dana Yeleuova"/>
+             alt="Dana Yeleuova" data-i18n-alt="name.full"/>
       </div>
       <div class="about-info">
-        <h2 class="about-title">Dana Yeleuova</h2>
-        <h3 class="about-subtitle">Graphic Designer &amp; Illustrator</h3>
+        <h2 class="about-title" data-i18n="name.full">Dana Yeleuova</h2>
+        <h3 class="about-subtitle" data-i18n="about.subtitle">Graphic Designer &amp; Illustrator</h3>
         <div class="about-text-collapsible" id="about-text-collapsible">
-          <p class="about-text">
+          <p class="about-text" data-i18n="about.p1">
             I am an independent graphic designer working with brands worldwide. I create strong, thoughtful and visually compelling design systems that help brands communicate with empathy and connect with their audiences.
           </p>
-          <p class="about-text">
+          <p class="about-text" data-i18n="about.p2">
             My educational background combines fine arts and graphic design. That is why the trendy phrase &ldquo;Design is not about a pretty picture&rdquo; had never make sense to me. Good design is both strategic and aesthetically powerful: it creates a clear, functional structure while making the brand memorable and desirable.
           </p>
-          <p class="about-text">
+          <p class="about-text" data-i18n="about.p3">
             That balance is the core of my work.
           </p>
           <div class="about-text about-text-links">
-            <p class="about-link-line">Take a look at my <a href="#" id="education-trigger" class="about-edu-link">Education, Skills &amp; Experience</a></p>
-            <p class="about-link-line">Take a look at my <a href="#" id="artist-trigger" class="about-edu-link">Drawings, Paintings &amp; Digital artworks</a></p>
+            <p class="about-link-line"><span data-i18n="about.lookEdu">Take a look at my</span> <a href="#" id="education-trigger" class="about-edu-link" data-i18n="about.edu">Education, Skills &amp; Experience</a></p>
+            <p class="about-link-line"><span data-i18n="about.lookArt">Take a look at my</span> <a href="#" id="artist-trigger" class="about-edu-link" data-i18n="about.art">Drawings, Paintings &amp; Digital artworks</a></p>
           </div>
         </div>
         <button type="button" class="about-read-more" id="about-read-more" aria-expanded="false" aria-controls="about-text-collapsible">
-          <span class="about-read-more-label">Read more</span>
+          <span class="about-read-more-label" data-i18n="about.readMore">Read more</span>
         </button>
       </div>
     </div>
@@ -3293,13 +3451,13 @@ body.project-modal-open .modal-close-btn--project::after {
 
   <!-- BRAND LEVEL CTA -->
   <section id="contact" class="brand-level">
-    <p class="brand-level-steps">Book a call → Tell your story → Make a brief</p>
-    <h2 class="brand-level-title">Bring your brand to another level</h2>
-    <button type="button" class="start-project-btn" id="start-project-btn" data-email="danayel97@gmail.com" aria-label="Copy email danayel97@gmail.com">
+    <p class="brand-level-steps" data-i18n="contact.steps">Book a call → Tell your story → Make a brief</p>
+    <h2 class="brand-level-title" data-i18n="contact.title">Bring your brand to another level</h2>
+    <button type="button" class="start-project-btn" id="start-project-btn" data-email="danayel97@gmail.com" aria-label="Copy email danayel97@gmail.com" data-i18n-aria="contact.copyAria">
       <span class="start-project-btn-track">
-        <span class="start-project-label start-project-label--default">Start a project</span>
+        <span class="start-project-label start-project-label--default" data-i18n="contact.start">Start a project</span>
         <span class="start-project-label start-project-label--hover">danayel97@gmail.com</span>
-        <span class="start-project-label start-project-label--copied">Copied!</span>
+        <span class="start-project-label start-project-label--copied" data-i18n="contact.copied">Copied!</span>
       </span>
     </button>
     <div class="brand-level-socials">
@@ -3334,19 +3492,19 @@ body.project-modal-open .modal-close-btn--project::after {
       <aside>
         <ul class="modal-meta-list">
           <li class="modal-meta-item">
-            <span class="modal-meta-label">Client</span>
+            <span class="modal-meta-label" data-i18n="modal.client">Client</span>
             <span class="modal-meta-val" id="m-client">—</span>
           </li>
           <li class="modal-meta-item">
-            <span class="modal-meta-label">Role</span>
+            <span class="modal-meta-label" data-i18n="modal.role">Role</span>
             <span class="modal-meta-val" id="m-role">—</span>
           </li>
           <li class="modal-meta-item">
-            <span class="modal-meta-label">Software</span>
+            <span class="modal-meta-label" data-i18n="modal.software">Software</span>
             <span class="modal-meta-val" id="m-software">—</span>
           </li>
           <li class="modal-meta-item">
-            <span class="modal-meta-label">Year</span>
+            <span class="modal-meta-label" data-i18n="modal.year">Year</span>
             <span class="modal-meta-val" id="m-year">2024</span>
           </li>
         </ul>
@@ -3354,20 +3512,20 @@ body.project-modal-open .modal-close-btn--project::after {
 
       <!-- РџСЂР°РІР°СЏ РєРѕР»РѕРЅРєР° СЃ РѕРїРёСЃР°РЅРёРµРј -->
       <div class="modal-content-rich">
-        <p class="modal-desc-p" id="m-desc"></p>
+        <div class="modal-desc-p" id="m-desc"></div>
       </div>
     </div>
 
     <!-- Р—Р°РіР»СѓС€РєР° РіР»Р°РІРЅРѕРіРѕ С„РѕС‚Рѕ -->
     <div class="modal-hero-img-wrap">
-      <img class="modal-hero-img" id="m-img" src="" alt="Main Project View"/>
+      <img class="modal-hero-img" id="m-img" src="" alt="Main Project View" data-i18n-alt="modal.mainView"/>
     </div>
 
     <!-- Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅС‹Рµ РіР°Р»РµСЂРµР№РЅС‹Рµ С„РѕС‚Рѕ Р·Р°РіР»СѓС€РєРё -->
     <div class="modal-gallery" id="m-gallery"></div>
   </div>
 </div>
-<button type="button" class="modal-close-btn modal-close-btn--project" id="modal-close">Close</button>
+<button type="button" class="modal-close-btn modal-close-btn--project" id="modal-close" data-i18n="modal.close">Close</button>
 
 <!-- в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ
      ARTIST MODAL вЂ” РіР°Р»РµСЂРµСЏ СЃ РёР»Р»СЋСЃС‚СЂР°С†РёСЏРјРё
@@ -3381,7 +3539,7 @@ body.project-modal-open .modal-close-btn--project::after {
         <ul class="edu-contact-list">
           <li class="edu-contact-item">
             <svg class="edu-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            <span>Firenze, Italy</span>
+            <span data-i18n="edu.city">Firenze, Italy</span>
           </li>
           <li class="edu-contact-item">
             <svg class="edu-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
@@ -3399,18 +3557,18 @@ body.project-modal-open .modal-close-btn--project::after {
       </section>
       <section class="edu-panel edu-panel--languages">
         <ul class="edu-lang-list">
-          <li class="edu-lang-item"><span>Russian</span><span class="edu-lang-level">native</span></li>
-          <li class="edu-lang-item"><span>English</span><span class="edu-lang-level">C1</span></li>
-          <li class="edu-lang-item"><span>Kazakh</span><span class="edu-lang-level">C1</span></li>
-          <li class="edu-lang-item"><span>Chinese</span><span class="edu-lang-level">B1</span></li>
-          <li class="edu-lang-item"><span>Italian</span><span class="edu-lang-level">A2</span></li>
+          <li class="edu-lang-item"><span data-i18n="edu.russian">Russian</span><span class="edu-lang-level" data-i18n="edu.native">native</span></li>
+          <li class="edu-lang-item"><span data-i18n="edu.english">English</span><span class="edu-lang-level">C1</span></li>
+          <li class="edu-lang-item"><span data-i18n="edu.kazakh">Kazakh</span><span class="edu-lang-level">C1</span></li>
+          <li class="edu-lang-item"><span data-i18n="edu.chinese">Chinese</span><span class="edu-lang-level">B1</span></li>
+          <li class="edu-lang-item"><span data-i18n="edu.italian">Italian</span><span class="edu-lang-level">A2</span></li>
         </ul>
       </section>
       <section class="edu-panel edu-panel--software">
-        <h2 class="edu-panel-title">Software</h2>
+        <h2 class="edu-panel-title" data-i18n="edu.software">Software</h2>
         <div class="edu-soft-groups">
           <div class="edu-soft-group">
-            <span class="edu-soft-label">core:</span>
+            <span class="edu-soft-label" data-i18n="edu.core">core:</span>
             <div class="edu-soft-nest">
               <ul class="edu-soft-list">
                 <li class="edu-soft-item">Figma</li>
@@ -3420,7 +3578,7 @@ body.project-modal-open .modal-close-btn--project::after {
             </div>
           </div>
           <div class="edu-soft-group">
-            <span class="edu-soft-label">additional:</span>
+            <span class="edu-soft-label" data-i18n="edu.additional">additional:</span>
             <div class="edu-soft-nest">
               <ul class="edu-soft-list">
                 <li class="edu-soft-item">Photoshop</li>
@@ -3430,7 +3588,7 @@ body.project-modal-open .modal-close-btn--project::after {
             </div>
           </div>
           <div class="edu-soft-group edu-soft-group--ai">
-            <span class="edu-soft-label">ai:</span>
+            <span class="edu-soft-label" data-i18n="edu.ai">ai:</span>
             <div class="edu-soft-nest">
               <ul class="edu-soft-list">
                 <li class="edu-soft-item">Midjourney</li>
@@ -3447,97 +3605,97 @@ body.project-modal-open .modal-close-btn--project::after {
         </div>
       </section>
       <section class="edu-panel edu-panel--experience">
-        <h2 class="edu-panel-title">Experience</h2>
+        <h2 class="edu-panel-title" data-i18n="edu.experience">Experience</h2>
         <ul class="edu-exp-list">
           <li class="edu-exp-entry">
             <p class="edu-exp-company">KazRemEnergo</p>
             <div class="edu-exp-row">
-              <p class="edu-exp-role">Processing engineer</p>
+              <p class="edu-exp-role" data-i18n="edu.role1">Processing engineer</p>
               <span class="edu-exp-dates">2020&ndash;2021</span>
             </div>
-            <p class="edu-exp-location">Almaty, Kazakhstan</p>
+            <p class="edu-exp-location" data-i18n="edu.almaty">Almaty, Kazakhstan</p>
           </li>
           <li class="edu-exp-entry">
-            <p class="edu-exp-company">&ldquo;Grammy&rdquo; Academy for kids</p>
+            <p class="edu-exp-company" data-i18n="edu.grammy">&ldquo;Grammy&rdquo; Academy for kids</p>
             <div class="edu-exp-row">
-              <p class="edu-exp-role">Fine arts tutor</p>
+              <p class="edu-exp-role" data-i18n="edu.role2">Fine arts tutor</p>
               <span class="edu-exp-dates">2021&ndash;2022</span>
             </div>
-            <p class="edu-exp-location">Almaty, Kazakhstan</p>
+            <p class="edu-exp-location" data-i18n="edu.almaty">Almaty, Kazakhstan</p>
           </li>
           <li class="edu-exp-entry">
             <p class="edu-exp-company">New-Aeon Company</p>
             <div class="edu-exp-row">
-              <p class="edu-exp-role">Graphic designer (Web design)</p>
+              <p class="edu-exp-role" data-i18n="edu.role3">Graphic designer (Web design)</p>
               <span class="edu-exp-dates">2022&ndash;2023</span>
             </div>
-            <p class="edu-exp-location">Astana, Kazakhstan</p>
+            <p class="edu-exp-location" data-i18n="edu.astana">Astana, Kazakhstan</p>
           </li>
           <li class="edu-exp-entry">
             <p class="edu-exp-company">Izburg real-estate</p>
             <div class="edu-exp-row">
-              <p class="edu-exp-role">Graphic designer (Social media, print designs)</p>
+              <p class="edu-exp-role" data-i18n="edu.role4">Graphic designer (Social media, print designs)</p>
               <span class="edu-exp-dates">2026</span>
             </div>
-            <p class="edu-exp-location">Russia (remotely)</p>
+            <p class="edu-exp-location" data-i18n="edu.russiaRemote">Russia (remotely)</p>
           </li>
         </ul>
       </section>
     </div>
     <section class="edu-panel edu-panel--education">
-      <h2 class="edu-panel-title">Education</h2>
+      <h2 class="edu-panel-title" data-i18n="edu.education">Education</h2>
       <ul class="edu-list">
         <li class="edu-entry">
-          <p class="edu-entry-degree">Art School diploma</p>
+          <p class="edu-entry-degree" data-i18n="edu.degree1">Art School diploma</p>
           <div class="edu-entry-row">
-            <p class="edu-entry-school">Art school named after Abylkhan Kasteev</p>
+            <p class="edu-entry-school" data-i18n="edu.school1">Art school named after Abylkhan Kasteev</p>
             <span class="edu-entry-dates">2015&ndash;2019</span>
           </div>
-          <p class="edu-entry-location">Almaty, Kazakhstan</p>
+          <p class="edu-entry-location" data-i18n="edu.almaty">Almaty, Kazakhstan</p>
         </li>
         <li class="edu-entry">
-          <p class="edu-entry-degree">Chinese Language course</p>
+          <p class="edu-entry-degree" data-i18n="edu.degree2">Chinese Language course</p>
           <div class="edu-entry-row">
             <p class="edu-entry-school">Donghua University</p>
             <span class="edu-entry-dates">2019&ndash;2020</span>
           </div>
-          <p class="edu-entry-location">Shanghai, China</p>
+          <p class="edu-entry-location" data-i18n="edu.shanghai">Shanghai, China</p>
         </li>
         <li class="edu-entry">
-          <p class="edu-entry-degree">Fullstack-Design course</p>
+          <p class="edu-entry-degree" data-i18n="edu.degree3">Fullstack-Design course</p>
           <div class="edu-entry-row">
-            <p class="edu-entry-school">Skillbox Educational Platform</p>
+            <p class="edu-entry-school" data-i18n="edu.skillbox">Skillbox Educational Platform</p>
             <span class="edu-entry-dates">2021</span>
           </div>
-          <p class="edu-entry-location">Online</p>
+          <p class="edu-entry-location" data-i18n="edu.online">Online</p>
         </li>
         <li class="edu-entry">
           <p class="edu-entry-degree">Python Basics for Data Science</p>
           <div class="edu-entry-row">
-            <p class="edu-entry-school">edX, an online learning initiative of IBM.</p>
+            <p class="edu-entry-school" data-i18n="edu.edx">edX, an online learning initiative of IBM.</p>
             <span class="edu-entry-dates">2022</span>
           </div>
-          <p class="edu-entry-location">Online</p>
+          <p class="edu-entry-location" data-i18n="edu.online">Online</p>
         </li>
         <li class="edu-entry">
-          <p class="edu-entry-degree">Graphic Design Bachelor</p>
+          <p class="edu-entry-degree" data-i18n="edu.degree5">Graphic Design Bachelor</p>
           <div class="edu-entry-row">
             <p class="edu-entry-school">Accademia Italiana</p>
             <span class="edu-entry-dates">2023&ndash;2026</span>
           </div>
-          <p class="edu-entry-location">Firenze, Italy</p>
+          <p class="edu-entry-location" data-i18n="edu.city">Firenze, Italy</p>
         </li>
       </ul>
     </section>
     <section class="edu-panel edu-panel--qualities">
-      <h2 class="edu-panel-title">Qualities</h2>
+      <h2 class="edu-panel-title" data-i18n="edu.qualities">Qualities</h2>
       <ul class="edu-qualities">
-        <li class="edu-quality">Creative</li>
-        <li class="edu-quality">Strategic</li>
-        <li class="edu-quality">Organized</li>
-        <li class="edu-quality">Eager to grow</li>
-        <li class="edu-quality">Detail-oriented</li>
-        <li class="edu-quality">Adaptable</li>
+        <li class="edu-quality" data-i18n="edu.q1">Creative</li>
+        <li class="edu-quality" data-i18n="edu.q2">Strategic</li>
+        <li class="edu-quality" data-i18n="edu.q3">Organized</li>
+        <li class="edu-quality" data-i18n="edu.q4">Eager to grow</li>
+        <li class="edu-quality" data-i18n="edu.q5">Detail-oriented</li>
+        <li class="edu-quality" data-i18n="edu.q6">Adaptable</li>
       </ul>
     </section>
   </div>
@@ -3545,9 +3703,9 @@ body.project-modal-open .modal-close-btn--project::after {
 <div id="artist-modal" hidden>
   <div class="modal-container">
     <header class="modal-header">
-      <h1 class="modal-title">Artist</h1>
+      <h1 class="modal-title" data-i18n="artist.title">Artist</h1>
     </header>
-    <p class="artist-modal-intro">Sketches · Digital arts · Paintings</p>
+    <p class="artist-modal-intro" data-i18n="artist.intro">Sketches · Digital arts · Paintings</p>
     <div class="artist-sections" id="artist-sections"></div>
   </div>
 </div>
@@ -3558,6 +3716,550 @@ body.project-modal-open .modal-close-btn--project::after {
      в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ -->
 <script>
 (function initPortfolio() {
+/* ── i18n ── */
+const I18N = {
+  en: {
+    'meta.title': 'Portfolio - Dana Yeleuova',
+    'meta.description': 'Graphic designer portfolio — curated works in branding, editorial, and visual identity.',
+    'meta.ogAlt': 'Want to get in touch?',
+    'name.full': 'Dana Yeleuova',
+    'loader.name': 'Dana',
+    'loader.sub': 'Graphic Designer',
+    'nav.work': 'Work',
+    'nav.branding': 'Branding',
+    'nav.illustration': 'Illustration',
+    'nav.about': 'About',
+    'nav.contact': 'Contact',
+    'nav.toRu': 'Switch to Russian',
+    'nav.toEn': 'Switch to English',
+    'hero.lead': 'Let me elevate your',
+    'hero.your': '',
+    'hero.brand': 'brand.',
+    'hero.dana': 'DANA',
+    'hero.gd': 'Graphic Designer',
+    'hero.illustrator': 'Illustrator',
+    'branding.title': 'Branding',
+    'branding.intro1': 'Explore a selection of my branding projects: from logo systems and visual identities to packaging, print materials, social media design.',
+    'branding.intro2': 'All created to help businesses communicate clearly and build a consistent visual presence :)',
+    'illustration.title': 'Illustration',
+    'illustration.intro': 'Explore a selection of my illustration projects — from book illustrations to character designs, custom artworks and visual storytelling for brands.',
+    'project.18.meta': 'Bakery',
+    'project.18.alt': 'Malu Bakery — brand identity',
+    'project.14.meta': 'Flower shop',
+    'project.14.alt': 'FIORA — flower shop brand identity',
+    'project.15.meta': 'Flower farm',
+    'project.15.alt': 'Shades of Bloom — flower brand identity',
+    'project.16.meta': 'Ballet studio',
+    'project.16.alt': 'Fleur Ballet — brand identity',
+    'project.13.meta': 'Matcha café',
+    'project.13.alt': 'Matcha Verde — café brand identity',
+    'project.03.meta': 'Fitness studio',
+    'project.03.alt': 'Athena — brand identity',
+    'project.17.title': 'Watercolor desserts series',
+    'project.17.meta': 'Watercolor illustration',
+    'project.17.alt': 'Watercolor desserts series — illustration',
+    'project.06.meta': 'Illustrated book',
+    'project.06.alt': 'This Is Me — illustration',
+    'want.static': 'Want to',
+    'about.subtitle': 'Graphic Designer & Illustrator',
+    'about.p1': 'I am an independent graphic designer working with brands worldwide. I create strong, thoughtful and visually compelling design systems that help brands communicate with empathy and connect with their audiences.',
+    'about.p2': 'My educational background combines fine arts and graphic design. That is why the trendy phrase “Design is not about a pretty picture” had never make sense to me. Good design is both strategic and aesthetically powerful: it creates a clear, functional structure while making the brand memorable and desirable.',
+    'about.p3': 'That balance is the core of my work.',
+    'about.lookEdu': 'Take a look at my',
+    'about.lookArt': 'Take a look at my',
+    'about.edu': 'Education, Skills & Experience',
+    'about.art': 'Drawings, Paintings & Digital artworks',
+    'about.readMore': 'Read more',
+    'about.readLess': 'Read less',
+    'contact.steps': 'Book a call → Tell your story → Make a brief',
+    'contact.title': 'Bring your brand to another level',
+    'contact.start': 'Start a project',
+    'contact.copied': 'Copied!',
+    'contact.copyAria': 'Copy email {email}',
+    'contact.emailAria': 'Email {email}',
+    'contact.copiedAria': 'Email copied',
+    'modal.client': 'Client',
+    'modal.role': 'Role',
+    'modal.software': 'Software',
+    'modal.year': 'Year',
+    'modal.close': 'Close',
+    'modal.play': 'Play',
+    'modal.playVideo': 'Play video',
+    'modal.video': 'Video',
+    'modal.projects': 'Projects',
+    'modal.goToProject': 'Go to project {n}',
+    'modal.mainView': 'Main Project View',
+    'edu.city': 'Firenze, Italy',
+    'edu.russian': 'Russian',
+    'edu.english': 'English',
+    'edu.kazakh': 'Kazakh',
+    'edu.chinese': 'Chinese',
+    'edu.italian': 'Italian',
+    'edu.native': 'native',
+    'edu.software': 'Software',
+    'edu.core': 'core:',
+    'edu.additional': 'additional:',
+    'edu.ai': 'ai:',
+    'edu.experience': 'Experience',
+    'edu.education': 'Education',
+    'edu.qualities': 'Qualities',
+    'edu.role1': 'Processing engineer',
+    'edu.role2': 'Fine arts tutor',
+    'edu.role3': 'Graphic designer (Web design)',
+    'edu.role4': 'Graphic designer (Social media, print designs)',
+    'edu.almaty': 'Almaty, Kazakhstan',
+    'edu.astana': 'Astana, Kazakhstan',
+    'edu.russiaRemote': 'Russia (remotely)',
+    'edu.grammy': '“Grammy” Academy for kids',
+    'edu.degree1': 'Art School diploma',
+    'edu.school1': 'Art school named after Abylkhan Kasteev',
+    'edu.degree2': 'Chinese Language course',
+    'edu.degree3': 'Fullstack-Design course',
+    'edu.skillbox': 'Skillbox Educational Platform',
+    'edu.edx': 'edX, an online learning initiative of IBM.',
+    'edu.degree5': 'Graphic Design Bachelor',
+    'edu.shanghai': 'Shanghai, China',
+    'edu.online': 'Online',
+    'edu.q1': 'Creative',
+    'edu.q2': 'Strategic',
+    'edu.q3': 'Organized',
+    'edu.q4': 'Eager to grow',
+    'edu.q5': 'Detail-oriented',
+    'edu.q6': 'Adaptable',
+    'artist.title': 'Artist',
+    'artist.intro': 'Sketches · Digital arts · Paintings',
+    'artist.sketches': 'Sketches',
+    'artist.digital': 'Digital Arts',
+    'artist.paintings': 'Paintings',
+    'artist.swipe': 'Swipe',
+    'artist.prev': 'Previous — {title}',
+    'artist.next': 'Next — {title}',
+    'scroll.up': 'SCROLL UP',
+    'scroll.down': 'SCROLL DOWN',
+    'scroll.upAria': 'Scroll up',
+    'scroll.downAria': 'Scroll down'
+  },
+  ru: {
+    'meta.title': 'Портфолио — Дана Елеуова',
+    'meta.description': 'Портфолио графического дизайнера — брендинг, editorial и визуальная айдентика.',
+    'meta.ogAlt': 'Хотите написать мне?',
+    'name.full': 'Дана Елеуова',
+    'loader.name': 'Дана',
+    'loader.sub': 'Графический дизайнер',
+    'nav.work': 'Работы',
+    'nav.branding': 'Брендинг',
+    'nav.illustration': 'Иллюстрация',
+    'nav.about': 'Обо мне',
+    'nav.contact': 'Контакты',
+    'nav.toRu': 'Переключить на русский',
+    'nav.toEn': 'Переключить на английский',
+    'hero.lead': 'Раскрою потенциал',
+    'hero.your': 'Вашего',
+    'hero.brand': 'бренда.',
+    'hero.dana': 'ДАНА',
+    'hero.gd': 'Графический дизайнер',
+    'hero.illustrator': 'Иллюстратор',
+    'branding.title': 'Брендинг',
+    'branding.intro1': 'Подборка брендинговых проектов: от логосистем и айдентики до упаковки, полиграфии и оформления соцсетей.',
+    'branding.intro2': 'Всё это — чтобы бизнесу было проще говорить ясно и выглядеть цельно :)',
+    'illustration.title': 'Иллюстрация',
+    'illustration.intro': 'Подборка иллюстраций: книжные серии, персонажи, кастомные работы и визуальные истории для брендов.',
+    'project.18.meta': 'Пекарня',
+    'project.18.alt': 'Malu Bakery — айдентика',
+    'project.14.meta': 'Цветочный магазин',
+    'project.14.alt': 'FIORA — айдентика цветочного магазина',
+    'project.15.meta': 'Цветочная ферма',
+    'project.15.alt': 'Shades of Bloom — айдентика цветочного бренда',
+    'project.16.meta': 'Балетная студия',
+    'project.16.alt': 'Fleur Ballet — айдентика',
+    'project.13.meta': 'Матча-кафе',
+    'project.13.alt': 'Matcha Verde — айдентика кафе',
+    'project.03.meta': 'Фитнес-студия',
+    'project.03.alt': 'Athena — айдентика',
+    'project.17.title': 'Серия акварельных десертов',
+    'project.17.meta': 'Акварельная иллюстрация',
+    'project.17.alt': 'Серия акварельных десертов — иллюстрация',
+    'project.06.meta': 'Иллюстрированная книга',
+    'project.06.alt': 'This Is Me — иллюстрация',
+    'want.static': 'Хотите',
+    'about.subtitle': 'Графический дизайнер и иллюстратор',
+    'about.p1': 'Я независимый графический дизайнер и сотрудничаю с брендами по всему миру. Я создаю выразительные, продуманные и визуально притягательные дизайн-системы, которые помогают компаниям говорить на языке эмпатии и выстраивать искреннюю связь со своей аудиторией.',
+    'about.p2': 'Мой бэкграунд объединяет академическое изобразительное искусство и графический дизайн. Именно поэтому популярная фраза «Дизайн — это не про красивую картинку» никогда не находила у меня отклика. Хороший дизайн одновременно стратегичен и эстетически силен: он задает четкую, функциональную структуру и в то же время делает бренд запоминающимся и желанным.',
+    'about.p3': 'Этот баланс — основа всего, что я делаю.',
+    'about.lookEdu': 'Посмотрите моё',
+    'about.lookArt': 'Посмотрите мои',
+    'about.edu': 'образование, навыки и опыт',
+    'about.art': 'рисунки, живопись и цифровые работы',
+    'about.readMore': 'Читать дальше',
+    'about.readLess': 'Свернуть',
+    'contact.steps': 'Забронируйте звонок → Расскажите свою историю → Заполните бриф',
+    'contact.title': 'Выведите свой бренд на новый уровень',
+    'contact.start': 'Начать проект',
+    'contact.copied': 'Скопировано!',
+    'contact.copyAria': 'Скопировать почту {email}',
+    'contact.emailAria': 'Почта {email}',
+    'contact.copiedAria': 'Почта скопирована',
+    'modal.client': 'Клиент',
+    'modal.role': 'Роль',
+    'modal.software': 'Софт',
+    'modal.year': 'Год',
+    'modal.close': 'Закрыть',
+    'modal.play': 'Смотреть',
+    'modal.playVideo': 'Смотреть видео',
+    'modal.video': 'Видео',
+    'modal.projects': 'Проекты',
+    'modal.goToProject': 'К проекту {n}',
+    'modal.mainView': 'Главный вид проекта',
+    'edu.city': 'Флоренция, Италия',
+    'edu.russian': 'Русский',
+    'edu.english': 'Английский',
+    'edu.kazakh': 'Казахский',
+    'edu.chinese': 'Китайский',
+    'edu.italian': 'Итальянский',
+    'edu.native': 'родной',
+    'edu.software': 'Софт',
+    'edu.core': 'основное:',
+    'edu.additional': 'дополнительно:',
+    'edu.ai': 'ии:',
+    'edu.experience': 'Опыт',
+    'edu.education': 'Образование',
+    'edu.qualities': 'Качества',
+    'edu.role1': 'Инженер-технолог',
+    'edu.role2': 'Преподаватель ИЗО',
+    'edu.role3': 'Графический дизайнер (веб)',
+    'edu.role4': 'Графический дизайнер (соцсети, полиграфия)',
+    'edu.almaty': 'Алматы, Казахстан',
+    'edu.astana': 'Астана, Казахстан',
+    'edu.russiaRemote': 'Россия (удалённо)',
+    'edu.grammy': 'Академия «Грэмми» для детей',
+    'edu.degree1': 'Диплом художественной школы',
+    'edu.school1': 'Художественная школа имени Абылхана Кастеева',
+    'edu.degree2': 'Курс китайского языка',
+    'edu.degree3': 'Курс Fullstack-Design',
+    'edu.skillbox': 'Образовательная платформа Skillbox',
+    'edu.edx': 'edX, онлайн-программа IBM.',
+    'edu.degree5': 'Бакалавр графического дизайна',
+    'edu.shanghai': 'Шанхай, Китай',
+    'edu.online': 'Онлайн',
+    'edu.q1': 'Креативная',
+    'edu.q2': 'Стратегическое мышление',
+    'edu.q3': 'Организованная',
+    'edu.q4': 'Готова расти',
+    'edu.q5': 'Внимательна к деталям',
+    'edu.q6': 'Адаптивная',
+    'artist.title': 'Художник',
+    'artist.intro': 'Скетчи · Цифровые работы · Живопись',
+    'artist.sketches': 'Скетчи',
+    'artist.digital': 'Цифровые работы',
+    'artist.paintings': 'Живопись',
+    'artist.swipe': 'Листай',
+    'artist.prev': 'Назад — {title}',
+    'artist.next': 'Вперёд — {title}',
+    'scroll.up': 'ВВЕРХ',
+    'scroll.down': 'ВНИЗ',
+    'scroll.upAria': 'Наверх',
+    'scroll.downAria': 'Вниз'
+  }
+};
+
+const HERO_WORDS = {
+  en: ['caffe', 'beauty', 'bakery', 'fitness', 'flowers', 'lifestyle', 'skincare', 'real-estate', 'wellness', 'any'],
+  ru: ['кофейного', 'бьюти', 'пекарного', 'фитнес', 'цветочного', 'лайфстайл', 'уходового', 'риелторского', 'велнес', 'любого']
+};
+
+const WANT_PHRASES = {
+  en: ['get in touch?', 'raise your sells?', 'put your social media in order?', 'create unforgettable?'],
+  ru: ['написать мне?', 'поднять продажи?', 'навести порядок в соцсетях?', 'создать незабываемое?']
+};
+
+const PROJECT_RU = {
+  '18': {
+    title: 'Malu Bakery',
+    client: 'Личный проект',
+    role: 'Иллюстрация, полиграфия и визуальный дизайн',
+    descHtml:
+      '<p>Malu Bakery — это концепт уютной пекарни, построенный вокруг атмосферы домашней выпечки, неспешных теплых утр и простых повседневных радостей.</p>' +
+      '<p>Для Malu я создала визуальную айдентику, логотип, серию авторских иллюстраций от руки и небольшую линейку полиграфии. В самое сердце бренда лег образ маленького мышонка-пекаря.</p>' +
+      '<p>Теплая палитра, рукотворные детали и аромат свежеиспеченного хлеба — всё здесь призвано дарить ощущение искреннего дружелюбия, живого несовершенства и настоящего домашнего уюта.</p>'
+  },
+  '14': {
+    title: 'FIORA',
+    client: 'Цветочный магазин FIORA',
+    role: 'Иллюстратор, печатный дизайнер, маскот, айдентика',
+    descHtml:
+      '<p>FIORA — цветочный бутик, который общается с миром через трогательные визуальные образы и мультяшного персонажа — цветочного кролика.</p>' +
+      '<p>В рамках проекта я разработала цельную систему визуальной айдентики с мягкой эстетикой в стиле <em>coquette</em> и очаровательным маскотом в центре концепта.</p>' +
+      '<p>В состав работы вошли логотип и серия иллюстраций с фирменным кроликом, оформление упаковки и линейка полиграфии, шаблоны для социальных сетей, графика для оформления интерьера магазина и материалы для сезонных кампаний.</p>' +
+      '<p>Моей главной целью было создать нежный, запоминающийся и эмоционально теплый образ бренда, который считывается в каждой детали — как в реальном пространстве бутика, так и в цифровой среде.</p>'
+  },
+  '15': {
+    title: 'Shades of Bloom',
+    client: 'Shades of Bloom',
+    role: 'Айдентика, иллюстрации, полиграфия',
+    descHtml:
+      '<p>Shades of Bloom — камерный проект по брендингу для цветочной фермы, которая специализируется на сезонных цветах и георгинах.</p>' +
+      '<p>Я увидела букеты основательницы в Reels и сразу вдохновилась на создание визуального стиля, который передал бы их нежность, очарование и живую рукотворность. Поскольку у бренда изначально не было дизайнера, мы создавали всё практически с нуля — через совместный брифинг и с огромной любовью &lt;3</p>'
+  },
+  '16': {
+    title: 'Fleur Ballet',
+    client: 'FLEUR BALLET',
+    role: 'Айдентика, полиграфия и соцсети',
+    descHtml:
+      '<p>FLEUR BALLET — проект визуальной айдентики для студии балета для взрослых.</p>' +
+      '<p>Моей задачей было разрушить стереотип о том, что балет — занятие исключительно детское, и показать его как элегантную, открытую и вдохновляющую практику, к которой можно прикоснуться в любом возрасте.</p>' +
+      '<p>Вдохновленный мягкостью, плавным движением и грацией, фирменный стиль объединяет в себе изящную монограмму, выразительные цветочные образы и утонченную типографику.</p>' +
+      '<p>Система айдентики охватывает фирменную полиграфию, членские и подарочные карты, линейку мерча и оформление социальных сетей.</p>' +
+      '<p>Всё это складывается в цельный, грациозный и запоминающийся опыт взаимодействия с брендом в каждой точке контакта.</p>'
+  },
+  '13': {
+    title: 'Matcha Verde',
+    client: 'MATCHA VERDE',
+    role: 'Иллюстратор, печатный дизайнер, маскот, айдентика',
+    descHtml:
+      '<p>MATCHA VERDE — проект визуальной айдентики для локального кафе с матча, кофе и нежной выпечкой.</p>' +
+      '<p>Моей целью было создать яркую, гибкую и запоминающуюся визуальную систему, передающую атмосферу тепла и уюта.</p>' +
+      '<p>Небольшие кофейни часто выбирают безликий минимализм и используют разрозненную полиграфию. Главным вызовом для меня стало разработать дружелюбный, цельный и мгновенно узнаваемый стиль, который гармонично раскрывается в каждой точке контакта с гостем.</p>'
+  },
+  '03': {
+    title: 'Athena',
+    client: 'Athena gym (концептный кейс)',
+    role: 'Логотип, айдентика, полиграфия',
+    descHtml:
+      '<p>Athena Studio — приватный женский тренажерный зал во Вьетнаме, созданный командой единомышленниц как безопасное и спокойное пространство.</p>' +
+      '<p>В отличие от традиционных фитнес-клубов с их культом соперничества и шумной энергией, Athena Studio олицетворяет тихую силу. Это место, где женщины тренируются, поддерживают друг друга и заново открывают собственный потенциал.</p>' +
+      '<p>Моей целью было разработать элегантную, вдохновляющую и вневременную визуальную систему, свободную от агрессивных спортивных штампов.</p>'
+  },
+  '17': {
+    title: 'Серия акварельных десертов',
+    client: 'Личный проект',
+    role: 'Акварельная иллюстрация, полиграфия и визуальный дизайн',
+    descHtml:
+      '<p>Эта серия — коллекция авторских фуд-иллюстраций ручной работы, созданных для концептуального кафе-пекарни.</p>' +
+      '<p>Проект исследует, как традиционная акварель способна привнести теплоту, индивидуальность и живой рукотворный характер в современный визуальный язык сферы гостеприимства. Вдохновленная свежей выпечкой, кофе, лесными ягодами и простыми ритуалами кофе-брейка, эта серия сочетает в себе мягкие текстуры, намеренно неидеальные мазки кисти и естественные переливы оттенков.</p>' +
+      '<p>Моей целью было создать образы, которые дарят ощущение уюта, тактильности и легкой ностальгии, оставаясь при этом достаточно гибкими для гармоничного использования во всех точках контакта бренда.</p>'
+  },
+  '06': {
+    title: 'This Is Me',
+    client: 'Академическое задание',
+    role: 'Иллюстратор, дизайнер персонажей',
+    descHtml:
+      '<p>«This Is Me» — серия черно-белых иллюстраций для авторской мини-книги.</p>' +
+      '<p>Это история о Смерти: о ее повседневных заботах, о размышлениях о жизни и человеческой природе. Проект задуман как тихая поддержка для тех, кто проживает горе утраты — он помогает взглянуть на смерть не как на пугающий финал, а как на естественную часть бесконечного пути.</p>' +
+      '<p>В рамках проекта я отвечала за разработку дизайна персонажа и создание всей серии иллюстраций.</p>'
+  }
+};
+
+let siteLang = 'en';
+try {
+  const stored = localStorage.getItem('site-lang');
+  if (stored === 'ru' || stored === 'en') siteLang = stored;
+} catch (e) {}
+
+let lastOpenedProjectCard = null;
+
+function t(key) {
+  const dict = I18N[siteLang] || I18N.en;
+  if (dict[key] != null) return dict[key];
+  if (I18N.en[key] != null) return I18N.en[key];
+  return key;
+}
+
+function getHeroRotateWords() {
+  return HERO_WORDS[siteLang] || HERO_WORDS.en;
+}
+
+function getWantCtaPhrases() {
+  return WANT_PHRASES[siteLang] || WANT_PHRASES.en;
+}
+
+function setMeta(selector, attr, value) {
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute(attr, value);
+}
+
+function updateLangToggle() {
+  const btn = document.getElementById('lang-toggle');
+  if (!btn) return;
+  btn.querySelectorAll('.nav-lang-opt').forEach((opt) => {
+    opt.classList.toggle('is-active', opt.getAttribute('data-set-lang') === siteLang);
+  });
+  btn.setAttribute('aria-label', siteLang === 'en' ? t('nav.toRu') : t('nav.toEn'));
+}
+
+function applyProjectLang() {
+  document.querySelectorAll('.project-card[data-project]').forEach((card) => {
+    if (!card._enCopy) {
+      const wrap = card.closest('.project-card-wrapper');
+      card._enCopy = {
+        title: card.getAttribute('data-title') || '',
+        client: card.getAttribute('data-client') || '',
+        role: card.getAttribute('data-role') || '',
+        desc: card.getAttribute('data-desc') || '',
+        alt: card.querySelector('.project-img')?.getAttribute('alt') || '',
+        meta: wrap?.querySelector('.project-card-meta')?.textContent || ''
+      };
+    }
+    const id = card.getAttribute('data-project');
+    const ru = PROJECT_RU[id];
+    const useRu = siteLang === 'ru' && ru;
+    const title = useRu ? ru.title : card._enCopy.title;
+    const client = useRu ? ru.client : card._enCopy.client;
+    const role = useRu ? ru.role : card._enCopy.role;
+    const desc = useRu ? '' : card._enCopy.desc;
+    card.setAttribute('data-title', title);
+    card.setAttribute('data-client', client);
+    card.setAttribute('data-role', role);
+    if (!useRu) card.setAttribute('data-desc', desc);
+    const overlayTitles = card.querySelectorAll('.project-card-overlay-title');
+    overlayTitles.forEach((el) => { el.textContent = title; });
+    const cat = card.querySelector('.project-card-overlay-cat');
+    const metaText = useRu ? (I18N.ru['project.' + id + '.meta'] || card._enCopy.meta) : card._enCopy.meta;
+    if (cat) cat.textContent = metaText;
+    const services = card.querySelector('.project-card-overlay-services');
+    if (services) {
+      services.innerHTML = role.split(',').map((s) => '<li>' + s.trim().replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>').join('');
+    }
+  });
+}
+
+function fillProjectModalCopy(card) {
+  if (!card) return;
+  lastOpenedProjectCard = card;
+  const id = card.getAttribute('data-project');
+  const ru = PROJECT_RU[id];
+  const mTitle = document.getElementById('m-title');
+  const mClient = document.getElementById('m-client');
+  const mRole = document.getElementById('m-role');
+  const mDesc = document.getElementById('m-desc');
+  if (siteLang === 'ru' && ru) {
+    if (mTitle) mTitle.textContent = ru.title;
+    if (mClient) mClient.textContent = ru.client;
+    if (mRole) mRole.textContent = ru.role;
+    if (mDesc) mDesc.innerHTML = ru.descHtml || '';
+  } else {
+    if (mTitle) mTitle.textContent = card.getAttribute('data-title') || '';
+    if (mClient) mClient.textContent = card.getAttribute('data-client') || '';
+    if (mRole) mRole.textContent = card.getAttribute('data-role') || '';
+    if (mDesc) mDesc.textContent = card.getAttribute('data-desc') || '';
+  }
+}
+
+function applyStartProjectAria() {
+  const btn = document.getElementById('start-project-btn');
+  if (!btn) return;
+  const email = btn.getAttribute('data-email') || 'danayel97@gmail.com';
+  const phone = window.matchMedia('(max-width: 767px)').matches;
+  const key = btn.classList.contains('is-copied')
+    ? 'contact.copiedAria'
+    : (phone ? 'contact.emailAria' : 'contact.copyAria');
+  btn.setAttribute('aria-label', t(key).replace('{email}', email));
+}
+
+function fitAboutToPhoto() {
+  const wrap = document.querySelector('.about-container');
+  const img = document.querySelector('.about-img-wrap');
+  const info = document.querySelector('.about-info');
+  if (!wrap || !img || !info) return;
+  wrap.style.removeProperty('--about-ru-scale');
+  wrap.style.removeProperty('--about-photo-h');
+  const cols = getComputedStyle(wrap).gridTemplateColumns
+    .split(' ')
+    .filter((c) => c && c !== '0px' && c !== 'none');
+  const photoH = img.getBoundingClientRect().height;
+  const sideBySide = cols.length >= 2 && photoH > 80;
+  if (siteLang !== 'ru' || !sideBySide) return;
+  let lo = 0.9;
+  let hi = 1.7;
+  let best = 1;
+  for (let i = 0; i < 16; i++) {
+    const mid = (lo + hi) / 2;
+    wrap.style.setProperty('--about-ru-scale', String(mid));
+    if (info.offsetHeight <= photoH + 2) {
+      best = mid;
+      lo = mid;
+    } else {
+      hi = mid;
+    }
+  }
+  wrap.style.setProperty('--about-ru-scale', String(Math.round(best * 1000) / 1000));
+  wrap.style.setProperty('--about-photo-h', photoH + 'px');
+}
+
+function applyLang(fromUser) {
+  document.documentElement.lang = siteLang;
+  document.title = t('meta.title');
+  setMeta('meta[name="description"]', 'content', t('meta.description'));
+  setMeta('meta[property="og:title"]', 'content', t('meta.title'));
+  setMeta('meta[property="og:description"]', 'content', t('meta.description'));
+  setMeta('meta[property="og:image:alt"]', 'content', t('meta.ogAlt'));
+  setMeta('meta[property="og:site_name"]', 'content', t('name.full'));
+  setMeta('meta[name="twitter:title"]', 'content', t('meta.title'));
+  setMeta('meta[name="twitter:description"]', 'content', t('meta.description'));
+  setMeta('meta[name="author"]', 'content', t('name.full'));
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    el.textContent = t(key);
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+    el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
+  });
+
+  const aboutLabel = document.querySelector('.about-read-more-label');
+  const aboutBox = document.getElementById('about-text-collapsible');
+  if (aboutLabel && aboutBox) {
+    aboutLabel.textContent = aboutBox.classList.contains('is-expanded') ? t('about.readLess') : t('about.readMore');
+  }
+
+  const heroWord = document.querySelector('.hero-rotate-word');
+  if (heroWord) heroWord.textContent = getHeroRotateWords()[0];
+  const wantWord = document.querySelector('.want-cta-rotate-word');
+  if (wantWord) wantWord.textContent = getWantCtaPhrases()[0];
+
+  applyProjectLang();
+  applyStartProjectAria();
+  updateLangToggle();
+
+  document.querySelectorAll('.draftt-gallery-video-play').forEach((btn) => {
+    btn.textContent = t('modal.play');
+    btn.setAttribute('aria-label', t('modal.playVideo'));
+  });
+  document.querySelectorAll('.cases-carousel-dots').forEach((dots) => {
+    dots.setAttribute('aria-label', t('modal.projects'));
+    dots.querySelectorAll('.cases-carousel-dot').forEach((dot, i) => {
+      dot.setAttribute('aria-label', t('modal.goToProject').replace('{n}', String(i + 1)));
+    });
+  });
+
+  if (lastOpenedProjectCard) fillProjectModalCopy(lastOpenedProjectCard);
+
+  requestAnimationFrame(fitAboutToPhoto);
+
+  if (fromUser) document.dispatchEvent(new CustomEvent('site-langchange'));
+}
+
+function setSiteLang(lang) {
+  if (lang !== 'en' && lang !== 'ru') return;
+  if (lang === siteLang) return;
+  siteLang = lang;
+  try { localStorage.setItem('site-lang', lang); } catch (e) {}
+  applyLang(true);
+}
+
+applyLang(false);
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => fitAboutToPhoto());
+}
+
+document.getElementById('lang-toggle')?.addEventListener('click', (e) => {
+  const opt = e.target.closest('[data-set-lang]');
+  if (opt) {
+    setSiteLang(opt.getAttribute('data-set-lang'));
+    return;
+  }
+  setSiteLang(siteLang === 'en' ? 'ru' : 'en');
+});
+
 /* ── GSAP unavailable: static fallback (no crash) ── */
 function runWithoutGsap() {
   document.documentElement.classList.add('gsap-unavailable');
@@ -3602,7 +4304,7 @@ function runWithoutGsap() {
       set('m-role', 'data-role');
       set('m-software', 'data-software');
       set('m-year', 'data-year');
-      set('m-desc', 'data-desc');
+      fillProjectModalCopy(card);
       const mImg = document.getElementById('m-img');
       const imgUrl = card.getAttribute('data-img');
       if (mImg && imgUrl) mImg.src = encodeURI(imgUrl);
@@ -3640,7 +4342,7 @@ function runWithoutGsap() {
     const updateHint = () => {
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
       scrollHint.style.opacity = atBottom ? '1' : (window.scrollY <= 24 ? '1' : '0');
-      scrollHint.textContent = atBottom ? 'SCROLL UP' : 'SCROLL DOWN';
+      scrollHint.textContent = atBottom ? t('scroll.up') : t('scroll.down');
     };
     window.addEventListener('scroll', updateHint, { passive: true });
     scrollHint.addEventListener('click', (e) => {
@@ -4371,13 +5073,13 @@ function buildPortfolioGallery(projectId, title) {
         video.preload = 'metadata';
         video.controls = false;
         if (item.poster) video.poster = portfolioSrc(item.poster);
-        video.setAttribute('aria-label', `${title} — ${item.label || 'Video'}`);
+        video.setAttribute('aria-label', `${title} — ${item.label || t('modal.video')}`);
 
         const playBtn = document.createElement('button');
         playBtn.type = 'button';
         playBtn.className = 'draftt-gallery-video-play';
-        playBtn.textContent = 'Play';
-        playBtn.setAttribute('aria-label', 'Play video');
+        playBtn.textContent = t('modal.play');
+        playBtn.setAttribute('aria-label', t('modal.playVideo'));
 
         const startPlay = () => {
           video.controls = true;
@@ -4483,12 +5185,9 @@ cards.forEach(card => {
     const imgUrl = card.getAttribute('data-img');
 
     mNum.textContent = displayNum || projectId;
-    mTitle.textContent = title;
-    mClient.textContent = client;
-    mRole.textContent = role;
+    fillProjectModalCopy(card);
     if (mSoftware) mSoftware.textContent = software || '—';
     if (mYear) mYear.textContent = year || '—';
-    mDesc.textContent = desc;
     mImg.src = portfolioSrc(imgUrl);
     setModalGallery(card, title);
     lockPageScroll();
@@ -4714,7 +5413,7 @@ tl.to('#loader-name', {
 .to('.nav-logo', {
   opacity: 1, y: 0, duration: d(0.6), ease: 'expo.out'
 }, `-=${d(0.2)}`)
-.to('.nav-links li > a', {
+.to('.nav-links li > a, .nav-lang-toggle', {
   opacity: 1, y: 0,
   stagger: d(0.08), duration: d(0.5), ease: 'expo.out'
 }, `-=${d(0.45)}`)
@@ -4734,31 +5433,25 @@ tl.to('#loader-name', {
 });
 
 /* Hero rotating niche word — only the middle word changes */
-const HERO_ROTATE_WORDS = [
-  'caffe',
-  'beauty',
-  'bakery',
-  'fitness',
-  'flowers',
-  'lifestyle',
-  'skincare',
-  'real-estate',
-  'wellness',
-  'any'
-];
 let heroRotateIndex = 0;
 let heroRotateTimer = null;
+let heroRotateTl = null;
+let heroRotateToken = 0;
 
 function measureHeroRotateWidth(text) {
-  const slot = document.querySelector('.hero-rotate');
   const word = document.querySelector('.hero-rotate-word');
-  if (!slot || !word) return 0;
-  const probe = word.cloneNode(true);
+  if (!word) return 0;
+  const cs = getComputedStyle(word);
+  const probe = document.createElement('span');
   probe.textContent = text;
-  probe.style.position = 'absolute';
-  probe.style.visibility = 'hidden';
-  probe.style.pointerEvents = 'none';
-  slot.appendChild(probe);
+  probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;pointer-events:none;';
+  probe.style.fontFamily = cs.fontFamily;
+  probe.style.fontSize = cs.fontSize;
+  probe.style.fontWeight = cs.fontWeight;
+  probe.style.fontStyle = cs.fontStyle;
+  probe.style.letterSpacing = cs.letterSpacing;
+  probe.style.textTransform = cs.textTransform;
+  document.body.appendChild(probe);
   const w = probe.getBoundingClientRect().width;
   probe.remove();
   return w;
@@ -4770,35 +5463,42 @@ function startHeroWordRotate() {
   if (!slot || !word || prefersReducedMotion) return;
   if (heroRotateTimer) return;
 
-  gsap.set(slot, { width: Math.ceil(measureHeroRotateWidth(HERO_ROTATE_WORDS[0])) + 2 });
-  gsap.set(word, { xPercent: 0, yPercent: 0, opacity: 1 });
+  const token = heroRotateToken;
+  const words = getHeroRotateWords();
+  const current = words[heroRotateIndex] || words[0];
+  gsap.set(slot, { width: Math.max(2, Math.ceil(measureHeroRotateWidth(current)) + 2) });
+  gsap.set(word, { xPercent: 0, yPercent: 0, x: 0, opacity: 1 });
 
   const tick = () => {
-    const next = (heroRotateIndex + 1) % HERO_ROTATE_WORDS.length;
-    const nextText = HERO_ROTATE_WORDS[next];
-    const nextWidth = Math.ceil(measureHeroRotateWidth(nextText)) + 2;
+    if (token !== heroRotateToken) return;
+    const list = getHeroRotateWords();
+    const next = (heroRotateIndex + 1) % list.length;
+    const nextText = list[next];
+    const nextWidth = Math.max(2, Math.ceil(measureHeroRotateWidth(nextText)) + 2);
 
-    const tl = gsap.timeline({
+    heroRotateTl = gsap.timeline({
       onComplete: () => {
+        if (token !== heroRotateToken) return;
         heroRotateIndex = next;
+        heroRotateTl = null;
         heroRotateTimer = window.setTimeout(tick, 1100);
       }
     });
 
-    // Old word slides out to the left, then width + new word from the right
-    tl.to(word, {
+    heroRotateTl.to(word, {
       xPercent: -110,
       opacity: 0,
       duration: 0.28,
       ease: 'power2.in'
     })
     .add(() => {
+      if (token !== heroRotateToken) return;
       word.textContent = nextText;
       gsap.set(word, { xPercent: 110, yPercent: 0, opacity: 0 });
     })
     .to(slot, {
       width: nextWidth,
-      duration: 0.25,
+      duration: 0.32,
       ease: 'power2.inOut'
     }, '<')
     .to(word, {
@@ -4806,19 +5506,48 @@ function startHeroWordRotate() {
       opacity: 1,
       duration: 0.32,
       ease: 'power2.out'
-    });
+    }, '<');
   };
 
   heroRotateTimer = window.setTimeout(tick, 900);
 }
 
+function stopHeroWordRotate() {
+  heroRotateToken += 1;
+  if (heroRotateTimer) {
+    clearTimeout(heroRotateTimer);
+    heroRotateTimer = null;
+  }
+  if (heroRotateTl) {
+    heroRotateTl.kill();
+    heroRotateTl = null;
+  }
+  const slot = document.querySelector('.hero-rotate');
+  const word = document.querySelector('.hero-rotate-word');
+  if (typeof gsap !== 'undefined') {
+    if (slot) gsap.killTweensOf(slot);
+    if (word) {
+      gsap.killTweensOf(word);
+      gsap.set(word, { xPercent: 0, yPercent: 0, x: 0, opacity: 1 });
+    }
+  }
+}
+
+function restartHeroWordRotate() {
+  stopHeroWordRotate();
+  heroRotateIndex = 0;
+  const slot = document.querySelector('.hero-rotate');
+  const word = document.querySelector('.hero-rotate-word');
+  const words = getHeroRotateWords();
+  if (word) word.textContent = words[0];
+  if (slot && word && typeof gsap !== 'undefined') {
+    gsap.set(slot, { width: Math.max(2, Math.ceil(measureHeroRotateWidth(words[0])) + 2) });
+    gsap.set(word, { xPercent: 0, yPercent: 0, x: 0, opacity: 1 });
+  }
+  startHeroWordRotate();
+}
+
 /* Want to CTA — rotating phrases after "Want to" */
-const WANT_CTA_PHRASES = [
-  'get in touch?',
-  'raise your sells?',
-  'put your social media in order?',
-  'create unforgettable?'
-];
 let wantCtaIndex = 0;
 let wantCtaTimer = null;
 
@@ -4853,7 +5582,7 @@ function fitWantCtaToOneLine() {
   if (typeof PHONE_MQ !== 'undefined' && PHONE_MQ.matches) {
     const pad = parseFloat(getComputedStyle(section).paddingLeft) || 20;
     const avail = Math.max(160, maxW - pad * 2);
-    const longest = WANT_CTA_PHRASES.reduce((a, b) => (a.length >= b.length ? a : b));
+    const longest = getWantCtaPhrases().reduce((a, b) => (a.length >= b.length ? a : b));
     let size = Math.min(36, Math.floor(avail * 0.085));
     const minSize = 14;
 
@@ -4871,12 +5600,12 @@ function fitWantCtaToOneLine() {
     }
 
     title.style.fontSize = size + 'px';
-    word.textContent = WANT_CTA_PHRASES[wantCtaIndex];
-    gsap.set(slot, { width: Math.ceil(measureWantCtaWidth(WANT_CTA_PHRASES[wantCtaIndex])) + 4 });
+    word.textContent = getWantCtaPhrases()[wantCtaIndex];
+    gsap.set(slot, { width: Math.ceil(measureWantCtaWidth(getWantCtaPhrases()[wantCtaIndex])) + 4 });
     return;
   }
 
-  const longest = WANT_CTA_PHRASES.reduce((a, b) => (a.length >= b.length ? a : b));
+  const longest = getWantCtaPhrases().reduce((a, b) => (a.length >= b.length ? a : b));
   let size = Math.min(56, Math.floor(maxW * 0.048));
   const minSize = 12;
 
@@ -4894,8 +5623,8 @@ function fitWantCtaToOneLine() {
   }
 
   title.style.fontSize = size + 'px';
-  word.textContent = WANT_CTA_PHRASES[wantCtaIndex];
-  gsap.set(slot, { width: Math.ceil(measureWantCtaWidth(WANT_CTA_PHRASES[wantCtaIndex])) + 4 });
+  word.textContent = getWantCtaPhrases()[wantCtaIndex];
+  gsap.set(slot, { width: Math.ceil(measureWantCtaWidth(getWantCtaPhrases()[wantCtaIndex])) + 4 });
 }
 
 function startWantCtaRotate() {
@@ -4908,8 +5637,8 @@ function startWantCtaRotate() {
   gsap.set(word, { yPercent: 0, opacity: 1 });
 
   const tick = () => {
-    const next = (wantCtaIndex + 1) % WANT_CTA_PHRASES.length;
-    const nextText = WANT_CTA_PHRASES[next];
+    const next = (wantCtaIndex + 1) % getWantCtaPhrases().length;
+    const nextText = getWantCtaPhrases()[next];
     const nextWidth = Math.ceil(measureWantCtaWidth(nextText)) + 4;
 
     const tl = gsap.timeline({
@@ -4946,8 +5675,36 @@ function startWantCtaRotate() {
   wantCtaTimer = window.setTimeout(tick, 900);
 }
 
+function stopWantCtaRotate() {
+  if (wantCtaTimer) {
+    clearTimeout(wantCtaTimer);
+    wantCtaTimer = null;
+  }
+  const slot = document.querySelector('.want-cta-rotate');
+  const word = document.querySelector('.want-cta-rotate-word');
+  if (typeof gsap !== 'undefined') {
+    if (slot) gsap.killTweensOf(slot);
+    if (word) gsap.killTweensOf(word);
+  }
+}
+
+function restartWantCtaRotate() {
+  const wasRunning = !!wantCtaTimer;
+  stopWantCtaRotate();
+  wantCtaIndex = 0;
+  const word = document.querySelector('.want-cta-rotate-word');
+  const phrases = getWantCtaPhrases();
+  if (word) {
+    word.textContent = phrases[0];
+    if (typeof gsap !== 'undefined') gsap.set(word, { yPercent: 0, opacity: 1 });
+  }
+  fitWantCtaToOneLine();
+  if (wasRunning) startWantCtaRotate();
+}
+
 window.addEventListener('resize', () => {
   if (document.getElementById('want-cta')) fitWantCtaToOneLine();
+  fitAboutToPhoto();
 });
 
 /* ───────────────────────────────────────────────────────────────────────────
@@ -5268,13 +6025,13 @@ function initCasesCarousels() {
     const dots = document.createElement('div');
     dots.className = 'cases-carousel-dots';
     dots.setAttribute('role', 'tablist');
-    dots.setAttribute('aria-label', 'Projects');
+    dots.setAttribute('aria-label', t('modal.projects'));
 
     cards.forEach((card, i) => {
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'cases-carousel-dot' + (i === 0 ? ' is-active' : '');
-      dot.setAttribute('aria-label', `Go to project ${i + 1}`);
+      dot.setAttribute('aria-label', t('modal.goToProject').replace('{n}', String(i + 1)));
       dot.addEventListener('click', () => {
         card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       });
@@ -5470,6 +6227,7 @@ document.querySelectorAll('.cat-link[data-scroll-to]').forEach(btn => {
 const ARTIST_SECTIONS = [
   {
     id: 'sketches',
+    titleKey: 'artist.sketches',
     title: 'Sketches',
     images: [
       'Artist/Sketches/2 1_результат.webp',
@@ -5486,6 +6244,7 @@ const ARTIST_SECTIONS = [
   },
   {
     id: 'digital',
+    titleKey: 'artist.digital',
     title: 'Digital Arts',
     images: [
       'Artist/Digital art/2 2_результат.webp',
@@ -5504,6 +6263,7 @@ const ARTIST_SECTIONS = [
   },
   {
     id: 'paintings',
+    titleKey: 'artist.paintings',
     title: 'Paintings',
     images: [
       'Artist/Painting/0L5iapU30YM 1_результат.webp',
@@ -5650,9 +6410,10 @@ function buildArtistCarousel(config) {
   wrap.className = 'artist-section';
   wrap.id = `artist-section-${config.id}`;
 
+  const titleText = t(config.titleKey) || config.title;
   const title = document.createElement('h2');
   title.className = 'artist-section-title';
-  title.textContent = config.title;
+  title.textContent = titleText;
   wrap.appendChild(title);
 
   const row = document.createElement('div');
@@ -5661,7 +6422,7 @@ function buildArtistCarousel(config) {
   const prev = document.createElement('button');
   prev.type = 'button';
   prev.className = 'artist-carousel-btn artist-carousel-btn--prev';
-  prev.setAttribute('aria-label', `Previous — ${config.title}`);
+  prev.setAttribute('aria-label', t('artist.prev').replace('{title}', titleText));
   prev.textContent = '←';
 
   const viewport = document.createElement('div');
@@ -5676,7 +6437,7 @@ function buildArtistCarousel(config) {
     slide.className = 'artist-carousel-slide';
     const img = document.createElement('img');
     img.src = artistSrc(src);
-    img.alt = `${config.title} — ${i + 1}`;
+    img.alt = `${titleText} — ${i + 1}`;
     img.loading = i < 4 ? 'eager' : 'lazy';
     slide.appendChild(img);
     track.appendChild(slide);
@@ -5688,7 +6449,7 @@ function buildArtistCarousel(config) {
   const next = document.createElement('button');
   next.type = 'button';
   next.className = 'artist-carousel-btn artist-carousel-btn--next';
-  next.setAttribute('aria-label', `Next — ${config.title}`);
+  next.setAttribute('aria-label', t('artist.next').replace('{title}', titleText));
   next.textContent = '→';
 
   row.appendChild(prev);
@@ -5698,7 +6459,7 @@ function buildArtistCarousel(config) {
 
   const hint = document.createElement('p');
   hint.className = 'artist-carousel-hint';
-  hint.textContent = 'Swipe';
+  hint.textContent = t('artist.swipe');
   hint.hidden = true;
   wrap.appendChild(hint);
 
@@ -5766,16 +6527,11 @@ function openArtistModal(e) {
     duration: 0.8,
     ease: 'reveal'
   })
-  .fromTo('#artist-modal .modal-title', {
-    y: 40, opacity: 0
-  }, {
-    y: 0, opacity: 1, duration: 0.6, ease: 'expo.out'
-  }, '-=0.4')
   .fromTo(sections, {
     y: 40, opacity: 0
   }, {
     y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'expo.out'
-  }, '-=0.35');
+  }, '-=0.4');
 }
 
 function finishCloseArtistModal() {
@@ -5830,11 +6586,11 @@ async function copyStartProjectEmail() {
       ta.remove();
     }
     startProjectBtn.classList.add('is-copied');
-    startProjectBtn.setAttribute('aria-label', 'Email copied');
+    applyStartProjectAria();
     clearTimeout(startProjectCopiedTimer);
     startProjectCopiedTimer = window.setTimeout(() => {
       startProjectBtn.classList.remove('is-copied');
-      startProjectBtn.setAttribute('aria-label', `Copy email ${email}`);
+      applyStartProjectAria();
     }, 1800);
   } catch (_) {
     window.location.href = `mailto:${email}`;
@@ -5843,12 +6599,7 @@ async function copyStartProjectEmail() {
 
 if (startProjectBtn) {
   const email = startProjectBtn.getAttribute('data-email') || 'danayel97@gmail.com';
-  const syncStartProjectAria = () => {
-    startProjectBtn.setAttribute(
-      'aria-label',
-      PHONE_MQ.matches ? `Email ${email}` : `Copy email ${email}`
-    );
-  };
+  const syncStartProjectAria = () => applyStartProjectAria();
   syncStartProjectAria();
   PHONE_MQ.addEventListener('change', syncStartProjectAria);
 
@@ -5873,7 +6624,7 @@ function resetAboutReadMore() {
   if (!ABOUT_COLLAPSE_MQ.matches) {
     aboutTextCollapsible.classList.remove('is-expanded');
     aboutReadMore.setAttribute('aria-expanded', 'false');
-    if (aboutReadMoreLabel) aboutReadMoreLabel.textContent = 'Read more';
+    if (aboutReadMoreLabel) aboutReadMoreLabel.textContent = t('about.readMore');
   }
 }
 
@@ -5882,7 +6633,7 @@ if (aboutReadMore && aboutTextCollapsible) {
     const expanded = aboutTextCollapsible.classList.toggle('is-expanded');
     aboutReadMore.setAttribute('aria-expanded', expanded ? 'true' : 'false');
     if (aboutReadMoreLabel) {
-      aboutReadMoreLabel.textContent = expanded ? 'Read less' : 'Read more';
+      aboutReadMoreLabel.textContent = expanded ? t('about.readLess') : t('about.readMore');
     }
   });
   ABOUT_COLLAPSE_MQ.addEventListener('change', resetAboutReadMore);
@@ -6014,9 +6765,9 @@ function setScrollHintMode(mode) {
   if (scrollHintTween) scrollHintTween.kill();
 
   const isUp = mode === 'up';
-  scrollHint.textContent = isUp ? 'SCROLL UP' : 'SCROLL DOWN';
+  scrollHint.textContent = isUp ? t('scroll.up') : t('scroll.down');
   scrollHint.classList.toggle('is-scroll-up', isUp);
-  scrollHint.setAttribute('aria-label', isUp ? 'Scroll up' : 'Scroll down');
+  scrollHint.setAttribute('aria-label', isUp ? t('scroll.upAria') : t('scroll.downAria'));
 
   scrollHintTween = gsap.to(scrollHint, {
     opacity: mode === 'hidden' ? 0 : 1,
@@ -6051,6 +6802,29 @@ if (scrollHint) {
     smoothScrollTo(0, 1.2);
   });
 }
+
+document.addEventListener('site-langchange', () => {
+  restartHeroWordRotate();
+  if (typeof restartWantCtaRotate === 'function') restartWantCtaRotate();
+  if (artistSectionsRoot && artistSectionsRoot.dataset.built === '1') {
+    artistSectionsRoot.dataset.built = '';
+    artistCarousels.length = 0;
+    buildArtistModal();
+    if (typeof isArtistModalOpen === 'function' && isArtistModalOpen()) {
+      artistCarousels.forEach((c) => {
+        c.index = 0;
+        if (c.viewport) c.viewport.scrollLeft = 0;
+        layoutArtistCarousel(c);
+      });
+    }
+  }
+  if (scrollHint && scrollHintMode) {
+    const prev = scrollHintMode;
+    scrollHintMode = null;
+    setScrollHintMode(prev === 'hidden' ? getScrollHintMode() : prev);
+  }
+  requestAnimationFrame(fitAboutToPhoto);
+});
 
 })();
 </script>
