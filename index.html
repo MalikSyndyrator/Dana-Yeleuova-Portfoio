@@ -3124,11 +3124,7 @@ html[lang="ru"] #loader-name {
 .hero-banner-poster {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  max-width: 22%;
-  max-height: 45%;
-  width: auto;
-  height: auto;
+  object-fit: cover;
 }
 .hero-banner-video {
   position: absolute;
@@ -3137,7 +3133,22 @@ html[lang="ru"] #loader-name {
   height: 100%;
   object-fit: cover;
 }
+.hero-banner-name {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(25, 20, 17, .24);
+  color: #fffaf0;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .6);
+  text-align: center;
+  font: 700 clamp(28px, 6vw, 88px)/1.07 'Libre Baskerville', serif;
+  letter-spacing: -.045em;
+  pointer-events: none;
+}
 .hero-banner-toggle {
+  z-index: 1;
   position: absolute;
   right: 12px;
   bottom: 12px;
@@ -3282,6 +3293,11 @@ html[lang="ru"] #loader-name {
   aspect-ratio: 4 / 5;
   background: rgba(252, 246, 228, .42);
 }
+.home-slots--logo {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 820px;
+  margin-inline: auto;
+}
 .home-slots--logo .home-slot { aspect-ratio: 2 / 1; }
 @media (max-width: 767px) {
   .work-track .project-card-wrapper { flex-basis: 82%; }
@@ -3351,22 +3367,19 @@ html[lang="ru"] #loader-name {
 <div id="main-wrapper">
   
   <!-- HERO РЎР•РљР¦РРЇ -->
-  <section id="hero" aria-labelledby="home-intro-title">
+  <section id="hero" aria-labelledby="hero-banner-name">
     <div class="hero-banner">
-      <img class="hero-banner-poster" src="hero-bird-flight.png" alt="" fetchpriority="high"/>
-      <!-- Enable the template after adding the final hero assets. -->
+      <img class="hero-banner-poster" src="homepage/hero-poster.webp" alt="" fetchpriority="high"/>
       <template id="hero-motion">
-        <video class="hero-banner-video" muted loop playsinline hidden aria-hidden="true">
-          <source src="hero-mobile.mp4" media="(max-width: 767px)" type="video/mp4"/>
-          <source src="hero.mp4" type="video/mp4"/>
-        </video>
+        <video class="hero-banner-video" src="homepage/hero.mp4" muted loop playsinline hidden aria-hidden="true"></video>
         <button class="hero-banner-toggle" type="button" hidden data-i18n="hero.pause">Pause animation</button>
       </template>
+      <p class="hero-banner-name" id="hero-banner-name">Dana Does Design</p>
     </div>
   </section>
   <section class="home-section home-intro">
     <h1 id="home-intro-title" data-i18n="home.greeting">Hi, I’m Dana Yeleuova</h1>
-    <p data-i18n="home.intro">I’m a graphic designer with a university degree and over two years of experience working internationally.</p>
+    <p data-i18n="home.intro">I’m a graphic designer with a university degree and over two years of international experience. My clients trust me with their brands so they look beautiful and make people feel something.</p>
   </section>
 
   <!-- в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ
@@ -3606,6 +3619,8 @@ html[lang="ru"] #loader-name {
   <section class="home-section home-clients" aria-labelledby="clients-title">
     <h2 id="clients-title" data-i18n="home.clients">My clients</h2>
     <div class="home-slots home-slots--logo" aria-hidden="true">
+        <div class="home-slot"></div>
+        <div class="home-slot"></div>
         <div class="home-slot"></div>
         <div class="home-slot"></div>
         <div class="home-slot"></div>
@@ -3914,7 +3929,7 @@ const I18N = {
     'work.cafe-menus': 'Café Menus',
     'work.book-brand-illustration': 'Book and Brand Illustration',
     'home.greeting': 'Hi, I’m Dana Yeleuova',
-    'home.intro': 'I’m a graphic designer with a university degree and over two years of experience working internationally.',
+    'home.intro': 'I’m a graphic designer with a university degree and over two years of international experience. My clients trust me with their brands so they look beautiful and make people feel something.',
     'home.testimonials': 'Testimonials',
 
     'home.clients': 'My clients',
@@ -4050,7 +4065,7 @@ const I18N = {
     'work.cafe-menus': 'Меню для кафе',
     'work.book-brand-illustration': 'Иллюстрации книг и брендов',
     'home.greeting': 'Привет, я Дана Елеуова',
-    'home.intro': 'Я графический дизайнер с высшим образованием и опытом работы по всему миру более 2 лет',
+    'home.intro': 'Я графический дизайнер с высшим образованием и опытом работы по всему миру более 2 лет. Клиенты доверяют мне свои бренды, чтобы они выглядели красиво и вызывали эмоции у зрителей.',
     'home.testimonials': 'Отзывы',
 
     'home.clients': 'Мои клиенты',
@@ -6683,7 +6698,7 @@ document.addEventListener('site-langchange', () => {
 (() => {
   const template = document.getElementById('hero-motion');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (!template.hasAttribute('data-ready') || reducedMotion.matches) return;
+  if (reducedMotion.matches) return;
 
   const media = template.content.cloneNode(true);
   const video = media.querySelector('video');
