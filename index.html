@@ -3195,10 +3195,52 @@ html[lang="ru"] #loader-name {
   padding-bottom: 0;
 }
 .brand-level-email {
-  display: inline-block;
-  margin-top: 20px;
-  color: inherit;
-  text-underline-offset: .25em;
+  display: inline-grid;
+  place-items: center;
+  min-height: 48px;
+  max-width: 100%;
+  margin-top: 22px;
+  padding: 12px clamp(18px, 4vw, 36px);
+  border: 1px solid #393737;
+  border-radius: 999px;
+  background: #393737;
+  color: #fcf6e4;
+  font-size: clamp(16px, 2vw, 20px);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.brand-level-email:hover {
+  background: #fcf6e4;
+  color: #393737;
+}
+.about-resource-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 800px;
+  margin: clamp(24px, 5vw, 56px) auto 0;
+}
+.about-resource {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 66px;
+  padding: 14px clamp(16px, 3vw, 28px);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: #e8e0d0;
+  color: #393737;
+  font: 400 clamp(16px, 2vw, 21px)/1.3 'Alice', serif;
+  text-align: left;
+  cursor: pointer;
+}
+.about-resource:hover { background: #e0d5c1; }
+.about-resource:focus-visible,
+.brand-level-email:focus-visible {
+  outline: 2px solid #393737;
+  outline-offset: 4px;
 }
 #contact .brand-level-socials .social-icon-link {
   width: auto;
@@ -3290,7 +3332,13 @@ html[lang="ru"] #loader-name {
   border-radius: 12px;
 }
 .home-slots--testimonial {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 840px;
+  margin-inline: auto;
+}
+.home-slots--testimonial .home-slot[aria-hidden="true"] {
+  aspect-ratio: auto;
+  min-height: 72px;
 }
 .home-slots--testimonial .home-slot {
   aspect-ratio: 2000 / 1414;
@@ -3342,8 +3390,9 @@ html[lang="ru"] #loader-name {
 }
 @media (max-width: 767px) {
   .work-track .project-card-wrapper { flex-basis: 82%; }
-  .home-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-slots--testimonial { grid-template-columns: minmax(0, 1fr); }
+  .home-slots--logo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-testimonials-panel { padding-inline: clamp(8px, 3vw, 20px); }
+  .about-resource-grid { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 </head>
@@ -3708,22 +3757,26 @@ html[lang="ru"] #loader-name {
           <p class="about-text" data-i18n="about.p2">
             My path took me from art school to university, with eleven years of drawing along the way. Exploring different cultures continues to shape how I see and design.
           </p>
-          <div class="about-text about-text-links">
-            <p class="about-link-line"><a href="#" id="education-trigger" class="about-edu-link" data-i18n="about.edu">My résumé</a></p>
-            <p class="about-link-line"><span data-i18n="about.lookArt">Take a look at my</span> <a href="#" id="artist-trigger" class="about-edu-link" data-i18n="about.art">Drawings, Paintings &amp; Digital artworks</a></p>
-          </div>
         </div>
         <button type="button" class="about-read-more" id="about-read-more" aria-expanded="false" aria-controls="about-text-collapsible">
           <span class="about-read-more-label" data-i18n="about.readMore">Read more</span>
         </button>
       </div>
     </div>
+    <div class="about-resource-grid">
+      <button type="button" class="about-resource" id="education-trigger">
+        <span data-i18n="about.edu">My résumé</span><span aria-hidden="true">↗</span>
+      </button>
+      <button type="button" class="about-resource" id="artist-trigger">
+        <span data-i18n="about.art">Drawings, Paintings &amp; Digital artworks</span><span aria-hidden="true">↗</span>
+      </button>
+    </div>
   </section>
 
   <!-- BRAND LEVEL CTA -->
   <section id="contact" class="brand-level">
     <h2 class="brand-level-title" data-i18n="home.contact">Get in touch</h2>
-    <a class="brand-level-email" href="mailto:danayel97@gmail.com">danayel97@gmail.com</a>
+    <a class="brand-level-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=danayel97%40gmail.com" target="_blank" rel="noopener noreferrer">danayel97@gmail.com</a>
     <div class="brand-level-socials">
       <a href="https://www.instagram.com/dana_does_design/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram">Instagram
       </a>
@@ -4570,6 +4623,7 @@ function runWithoutGsap() {
 
   const openEl = (el) => {
     if (!el) return;
+    el.hidden = false;
     el.style.display = 'block';
     el.style.opacity = '1';
     lockScroll(true);
