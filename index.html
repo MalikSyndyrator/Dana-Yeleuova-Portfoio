@@ -3199,6 +3199,94 @@ html[lang="ru"] #loader-name {
 @media (max-width: 767px) {
   .hero-banner { aspect-ratio: 4 / 5; }
 }
+/* Horizontal work collections */
+#grid {
+  display: block;
+  padding: 8px var(--page-gutter, 48px) clamp(28px, 6vw, 72px);
+}
+.work-group + .work-group {
+  margin-top: clamp(24px, 4vw, 48px);
+}
+.work-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.work-group-header h2 {
+  font: 700 clamp(17px, 2.4vw, 26px)/1.25 'Libre Baskerville', serif;
+  overflow-wrap: anywhere;
+}
+.work-group-controls:not([hidden]) {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+.work-arrow {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  font: 24px/1 'Alice', serif;
+}
+.work-arrow[aria-disabled="true"] { opacity: .35; cursor: default; }
+.work-arrow:focus-visible, .work-track:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.work-track {
+  display: flex;
+  gap: clamp(12px, 2vw, 24px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding: 8px 0;
+  scrollbar-width: thin;
+}
+.work-track .project-card-wrapper {
+  flex: 0 0 54%;
+  min-width: 0;
+  opacity: 1;
+  transform: none;
+  scroll-snap-align: start;
+}
+.work-track .project-card {
+  aspect-ratio: 16 / 10;
+}
+.work-track .project-card-title {
+  overflow-wrap: anywhere;
+}
+.work-empty {
+  height: clamp(54px, 9vw, 96px);
+  margin-top: 12px;
+  border: 1px dashed var(--rule);
+  border-radius: 14px;
+}
+.home-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 22px);
+  margin-top: clamp(18px, 3vw, 36px);
+}
+.home-slot {
+  border: 1px dashed rgba(57, 55, 55, .4);
+  border-radius: 12px;
+}
+.home-slots--testimonial .home-slot {
+  aspect-ratio: 4 / 5;
+  background: rgba(252, 246, 228, .42);
+}
+.home-slots--logo .home-slot { aspect-ratio: 2 / 1; }
+@media (max-width: 767px) {
+  .work-track .project-card-wrapper { flex-basis: 82%; }
+  .home-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 </style>
 </head>
 <body>
@@ -3236,15 +3324,16 @@ html[lang="ru"] #loader-name {
     <li class="nav-work-wrapper">
       <a href="#" id="work-nav-trigger" data-i18n="nav.work">Work</a>
       <ul class="work-dropdown" id="work-dropdown">
-        <li class="work-dropdown-label" data-i18n="nav.branding">Branding</li>
-        <li><a href="#" data-project-target="18">Malu Bakery</a></li>
-        <li><a href="#" data-project-target="14">FIORA</a></li>
+        <li class="work-dropdown-label" data-i18n="work.branding">Branding / Logos</li>
         <li><a href="#" data-project-target="15">Shades of Bloom</a></li>
-        <li><a href="#" data-project-target="16">Fleur Ballet</a></li>
-        <li><a href="#" data-project-target="13">Matcha Verde</a></li>
         <li><a href="#" data-project-target="03">Athena</a></li>
-        <li class="work-dropdown-label" data-i18n="nav.illustration">Illustration</li>
+        <li><a href="#" data-project-target="16">Fleur Ballet</a></li>
+        <li class="work-dropdown-label" data-i18n="work.cafe-menus">Café Menus</li>
+        <li><a href="#" data-project-target="13">Matcha Verde</a></li>
+        <li><a href="#" data-project-target="18">Malu Bakery</a></li>
         <li><a href="#" data-project-target="17" data-i18n="project.17.title">Watercolor desserts series</a></li>
+        <li class="work-dropdown-label" data-i18n="work.book-brand-illustration">Book and Brand Illustration</li>
+        <li><a href="#" data-project-target="14">FIORA</a></li>
         <li><a href="#" data-project-target="06">This Is Me</a></li>
       </ul>
     </li>
@@ -3277,68 +3366,23 @@ html[lang="ru"] #loader-name {
   </section>
   <section class="home-section home-intro">
     <h1 id="home-intro-title" data-i18n="home.greeting">Hi, I’m Dana Yeleuova</h1>
-    <p data-i18n="home.intro">I’m an independent graphic designer and illustrator. I create visual identities and illustrations for brands around the world.</p>
+    <p data-i18n="home.intro">I’m a graphic designer with a university degree and over two years of experience working internationally.</p>
   </section>
 
   <!-- в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ
        РЎР•РўРљРђ РџР РћР•РљРўРћР’ (РљР»РёРє РѕС‚РєСЂС‹РІР°РµС‚ РїСЂРѕРµРєС‚)
        в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ -->
   <main id="grid">
-    <header class="section-intro" id="cat-graphic-designer">
-      <h2 class="section-intro-title" data-i18n="branding.title">Branding</h2>
-      <p class="section-intro-text"><span class="section-intro-line" data-i18n="branding.intro1">Explore a selection of my branding projects: from logo systems and visual identities to packaging, print materials, social media design.</span><br/><span data-i18n="branding.intro2">All created to help businesses communicate clearly and build a consistent visual presence :)</span></p>
-    </header>
-    <div class="section-cases" id="branding-cases">
-    <!-- ══ КАРТОЧКА 1 — Malu Bakery ══ -->
-    <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="18"
-               data-title="Malu Bakery"
-               data-client="PERSONAL PROJECT"
-               data-role="Illustration, Print &amp; Visual Design"
-               data-software="Procreate, Illustrator, Figma, InDesign"
-               data-year="2026"
-               data-img="malu/post-15.webp"
-               data-gallery="portfolio"
-               data-desc="Malu Bakery is a cozy little bakery concept built around the feeling of homemade pastries, warm mornings and tiny everyday joys. For Malu, I created the visual identity, logo, series of hand-drawn illustrations &amp; a small collection of print designs, with a little mouse baker at the heart of the brand. Warm colors, hand-drawn details and a fresh pastries — everything is meant to feel friendly, imperfect and homemade.">
-        <img class="project-img"
-             src="malu/post-15.webp"
-             alt="Malu Bakery — brand identity" data-i18n-alt="project.18.alt"/>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">Malu Bakery</h2>
-          <p class="project-card-meta" data-i18n="project.18.meta">Bakery</p>
+    <section class="work-group" id="branding" aria-labelledby="branding-title">
+      <header class="work-group-header">
+        <h2 id="branding-title" data-i18n="work.branding">Branding / Logos</h2>
+        <div class="work-group-controls" hidden>
+          <button type="button" class="work-arrow" data-step="-1" aria-controls="branding-projects" aria-label="Previous projects" data-i18n-aria="work.previous">←</button>
+          <button type="button" class="work-arrow" data-step="1" aria-controls="branding-projects" aria-label="Next projects" data-i18n-aria="work.next">→</button>
         </div>
-        <span class="project-card-num">01</span>
-      </div>
-    </div>
-
-    <!-- ══ КАРТОЧКА 2 — FIORA ══ -->
-    <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="14"
-               data-title="FIORA"
-               data-client="FIORA flower shop"
-               data-role="Illustrator, Print designer, Maskot design, Brand Identity"
-               data-software="Procreate, Figma, InDesign"
-               data-year="2026"
-               data-img="FIORA/post-14.webp"
-               data-gallery="portfolio"
-               data-desc="FIORA is a flower shop that speaks with their cute visuals and their cartoonish character — flower bunny. The project includes a full visual identity system for a boutique flower shop with a soft coquette aesthetic and a bunny mascot. Deliverables include logo design, mascot illustration, packaging, printed materials, social media templates, in-store graphics, and seasonal campaign assets. The goal is to create a sweet, memorable, and emotionally warm brand experience across both physical and digital touchpoints.">
-        <img class="project-img"
-             src="FIORA/post-14.webp"
-             alt="FIORA — flower shop brand identity" data-i18n-alt="project.14.alt"/>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">FIORA</h2>
-          <p class="project-card-meta" data-i18n="project.14.meta">Flower shop</p>
-        </div>
-        <span class="project-card-num">02</span>
-      </div>
-    </div>
-
-    <!-- ══ КАРТОЧКА 2 — Shades of Bloom ══ -->
-    <div class="project-card-wrapper">
+      </header>
+      <div class="work-track" id="branding-projects" tabindex="0" role="group" aria-labelledby="branding-title">
+        <div class="project-card-wrapper">
       <article class="project-card project-card--color proj-ar-4-5" data-project="15"
                data-title="Shades of Bloom"
                data-client="Shades of Bloom"
@@ -3357,60 +3401,10 @@ html[lang="ru"] #loader-name {
           <h2 class="project-card-title">Shades of Bloom</h2>
           <p class="project-card-meta" data-i18n="project.15.meta">Flower farm</p>
         </div>
-        <span class="project-card-num">03</span>
+        <span class="project-card-num">01</span>
       </div>
     </div>
-
-    <!-- ══ КАРТОЧКА 3 — Fleur Ballet ══ -->
-    <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="16"
-               data-title="Fleur Ballet"
-               data-client="FLEUR BALLET"
-               data-role="Brand Identity, Print &amp; Social Media Design"
-               data-software="Illustrator, Figma, InDesign"
-               data-year="2026"
-               data-img="Fleur Ballet/post-09.webp"
-               data-gallery="portfolio"
-               data-desc="FLEUR BALLET is a visual identity created for an adult ballet studio. The goal was to challenge the idea that ballet belongs only to childhood and present it as an elegant and welcoming practice that can be started at any age. Inspired by softness, movement and grace, the identity combines a delicate monogram, expressive floral imagery and refined typography. The system extends across printed materials, membership and gift cards, merchandise and social media, creating a graceful yet distinctive experience at every touchpoint.">
-        <img class="project-img"
-             src="Fleur Ballet/post-09.webp"
-             alt="Fleur Ballet — brand identity" data-i18n-alt="project.16.alt"/>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">Fleur Ballet</h2>
-          <p class="project-card-meta" data-i18n="project.16.meta">Ballet studio</p>
-        </div>
-        <span class="project-card-num">04</span>
-      </div>
-    </div>
-
-    <!-- ══ КАРТОЧКА 4 — Matcha Verde ══ -->
-    <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="13"
-               data-title="Matcha Verde"
-               data-client="MATCHA VERDE"
-               data-role="Illustrator, Print designer, Maskot design, Brand Identity"
-               data-software="Procreate, Figma, InDesign"
-               data-year="2026"
-               data-img="Matcha verde/post-13.webp"
-               data-gallery="portfolio"
-               data-desc="MATCHA VERDE is a café identity created for a local matcha, coffee and soft bakery spot. The goal was to design a bright, flexible and memorable visual system for a coffee shop that feels comfortable and warm. Local cafés often rely on generic minimal branding and disconnected printed materials. The challenge was to create a visual identity that feels friendly and instantly recognizable across every customer touchpoint.">
-        <img class="project-img"
-             src="Matcha verde/post-13.webp"
-             alt="Matcha Verde — café brand identity" data-i18n-alt="project.13.alt"/>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">Matcha Verde</h2>
-          <p class="project-card-meta" data-i18n="project.13.meta">Matcha café</p>
-        </div>
-        <span class="project-card-num">05</span>
-      </div>
-    </div>
-
-    <!-- ══ КАРТОЧКА 5 — Athena ══ -->
-    <div class="project-card-wrapper">
+        <div class="project-card-wrapper">
       <article class="project-card project-card--color proj-ar-4-5" data-project="03"
                data-title="Athena"
                data-client="Athena gym (study-case)"
@@ -3429,18 +3423,93 @@ html[lang="ru"] #loader-name {
           <h2 class="project-card-title">Athena</h2>
           <p class="project-card-meta" data-i18n="project.03.meta">Fitness studio</p>
         </div>
-        <span class="project-card-num">06</span>
+        <span class="project-card-num">02</span>
       </div>
     </div>
+        <div class="project-card-wrapper">
+      <article class="project-card project-card--color proj-ar-4-5" data-project="16"
+               data-title="Fleur Ballet"
+               data-client="FLEUR BALLET"
+               data-role="Brand Identity, Print &amp; Social Media Design"
+               data-software="Illustrator, Figma, InDesign"
+               data-year="2026"
+               data-img="Fleur Ballet/post-09.webp"
+               data-gallery="portfolio"
+               data-desc="FLEUR BALLET is a visual identity created for an adult ballet studio. The goal was to challenge the idea that ballet belongs only to childhood and present it as an elegant and welcoming practice that can be started at any age. Inspired by softness, movement and grace, the identity combines a delicate monogram, expressive floral imagery and refined typography. The system extends across printed materials, membership and gift cards, merchandise and social media, creating a graceful yet distinctive experience at every touchpoint.">
+        <img class="project-img"
+             src="Fleur Ballet/post-09.webp"
+             alt="Fleur Ballet — brand identity" data-i18n-alt="project.16.alt"/>
+      </article>
+      <div class="project-card-footer">
+        <div>
+          <h2 class="project-card-title">Fleur Ballet</h2>
+          <p class="project-card-meta" data-i18n="project.16.meta">Ballet studio</p>
+        </div>
+        <span class="project-card-num">03</span>
+      </div>
     </div>
-
-    <header class="section-intro" id="cat-illustrator">
-      <h2 class="section-intro-title" data-i18n="illustration.title">Illustration</h2>
-      <p class="section-intro-text"><span class="section-intro-line" data-i18n="illustration.intro">Explore a selection of my illustration projects — from book illustrations to character designs, custom artworks and visual storytelling for brands.</span></p>
-    </header>
-    <div class="section-cases" id="illustration-cases">
-    <!-- ══ КАРТОЧКА — Watercolor desserts series ══ -->
-    <div class="project-card-wrapper">
+      </div>
+    </section>
+    <section class="work-group" id="event-print" aria-labelledby="event-print-title">
+      <header class="work-group-header">
+        <h2 id="event-print-title" data-i18n="work.event-print">Print Design for Events</h2>
+      </header>
+      <div class="work-empty" aria-hidden="true"></div>
+    </section>
+    <section class="work-group" id="cafe-menus" aria-labelledby="cafe-menus-title">
+      <header class="work-group-header">
+        <h2 id="cafe-menus-title" data-i18n="work.cafe-menus">Café Menus</h2>
+        <div class="work-group-controls" hidden>
+          <button type="button" class="work-arrow" data-step="-1" aria-controls="cafe-menus-projects" aria-label="Previous projects" data-i18n-aria="work.previous">←</button>
+          <button type="button" class="work-arrow" data-step="1" aria-controls="cafe-menus-projects" aria-label="Next projects" data-i18n-aria="work.next">→</button>
+        </div>
+      </header>
+      <div class="work-track" id="cafe-menus-projects" tabindex="0" role="group" aria-labelledby="cafe-menus-title">
+        <div class="project-card-wrapper">
+      <article class="project-card project-card--color proj-ar-4-5" data-project="13"
+               data-title="Matcha Verde"
+               data-client="MATCHA VERDE"
+               data-role="Illustrator, Print designer, Maskot design, Brand Identity"
+               data-software="Procreate, Figma, InDesign"
+               data-year="2026"
+               data-img="Matcha verde/post-13.webp"
+               data-gallery="portfolio"
+               data-desc="MATCHA VERDE is a café identity created for a local matcha, coffee and soft bakery spot. The goal was to design a bright, flexible and memorable visual system for a coffee shop that feels comfortable and warm. Local cafés often rely on generic minimal branding and disconnected printed materials. The challenge was to create a visual identity that feels friendly and instantly recognizable across every customer touchpoint.">
+        <img class="project-img"
+             src="Matcha verde/post-13.webp"
+             alt="Matcha Verde — café brand identity" data-i18n-alt="project.13.alt"/>
+      </article>
+      <div class="project-card-footer">
+        <div>
+          <h2 class="project-card-title">Matcha Verde</h2>
+          <p class="project-card-meta" data-i18n="project.13.meta">Matcha café</p>
+        </div>
+        <span class="project-card-num">04</span>
+      </div>
+    </div>
+        <div class="project-card-wrapper">
+      <article class="project-card project-card--color proj-ar-4-5" data-project="18"
+               data-title="Malu Bakery"
+               data-client="PERSONAL PROJECT"
+               data-role="Illustration, Print &amp; Visual Design"
+               data-software="Procreate, Illustrator, Figma, InDesign"
+               data-year="2026"
+               data-img="malu/post-15.webp"
+               data-gallery="portfolio"
+               data-desc="Malu Bakery is a cozy little bakery concept built around the feeling of homemade pastries, warm mornings and tiny everyday joys. For Malu, I created the visual identity, logo, series of hand-drawn illustrations &amp; a small collection of print designs, with a little mouse baker at the heart of the brand. Warm colors, hand-drawn details and a fresh pastries — everything is meant to feel friendly, imperfect and homemade.">
+        <img class="project-img"
+             src="malu/post-15.webp"
+             alt="Malu Bakery — brand identity" data-i18n-alt="project.18.alt"/>
+      </article>
+      <div class="project-card-footer">
+        <div>
+          <h2 class="project-card-title">Malu Bakery</h2>
+          <p class="project-card-meta" data-i18n="project.18.meta">Bakery</p>
+        </div>
+        <span class="project-card-num">05</span>
+      </div>
+    </div>
+        <div class="project-card-wrapper">
       <article class="project-card project-card--color proj-ar-4-5" data-project="17"
                data-title="Watercolor desserts series"
                data-client="PERSONAL PROJECT"
@@ -3459,11 +3528,43 @@ html[lang="ru"] #loader-name {
           <h2 class="project-card-title" data-i18n="project.17.title">Watercolor desserts series</h2>
           <p class="project-card-meta" data-i18n="project.17.meta">Watercolor illustration</p>
         </div>
+        <span class="project-card-num">06</span>
+      </div>
+    </div>
+      </div>
+    </section>
+    <section class="work-group" id="book-brand-illustration" aria-labelledby="book-brand-illustration-title">
+      <header class="work-group-header">
+        <h2 id="book-brand-illustration-title" data-i18n="work.book-brand-illustration">Book and Brand Illustration</h2>
+        <div class="work-group-controls" hidden>
+          <button type="button" class="work-arrow" data-step="-1" aria-controls="book-brand-illustration-projects" aria-label="Previous projects" data-i18n-aria="work.previous">←</button>
+          <button type="button" class="work-arrow" data-step="1" aria-controls="book-brand-illustration-projects" aria-label="Next projects" data-i18n-aria="work.next">→</button>
+        </div>
+      </header>
+      <div class="work-track" id="book-brand-illustration-projects" tabindex="0" role="group" aria-labelledby="book-brand-illustration-title">
+        <div class="project-card-wrapper">
+      <article class="project-card project-card--color proj-ar-4-5" data-project="14"
+               data-title="FIORA"
+               data-client="FIORA flower shop"
+               data-role="Illustrator, Print designer, Maskot design, Brand Identity"
+               data-software="Procreate, Figma, InDesign"
+               data-year="2026"
+               data-img="FIORA/post-14.webp"
+               data-gallery="portfolio"
+               data-desc="FIORA is a flower shop that speaks with their cute visuals and their cartoonish character — flower bunny. The project includes a full visual identity system for a boutique flower shop with a soft coquette aesthetic and a bunny mascot. Deliverables include logo design, mascot illustration, packaging, printed materials, social media templates, in-store graphics, and seasonal campaign assets. The goal is to create a sweet, memorable, and emotionally warm brand experience across both physical and digital touchpoints.">
+        <img class="project-img"
+             src="FIORA/post-14.webp"
+             alt="FIORA — flower shop brand identity" data-i18n-alt="project.14.alt"/>
+      </article>
+      <div class="project-card-footer">
+        <div>
+          <h2 class="project-card-title">FIORA</h2>
+          <p class="project-card-meta" data-i18n="project.14.meta">Flower shop</p>
+        </div>
         <span class="project-card-num">07</span>
       </div>
     </div>
-    <!-- ══ КАРТОЧКА — This Is Me ══ -->
-    <div class="project-card-wrapper">
+        <div class="project-card-wrapper">
       <article class="project-card project-card--color proj-ar-4-5" data-project="06"
                data-title="This Is Me"
                data-client="Academy Assignment"
@@ -3482,24 +3583,34 @@ html[lang="ru"] #loader-name {
           <h2 class="project-card-title">This Is Me</h2>
           <p class="project-card-meta" data-i18n="project.06.meta">Illustrated book</p>
         </div>
-        <span class="project-card-num">06</span>
+        <span class="project-card-num">08</span>
       </div>
     </div>
-    </div>
-
+      </div>
+    </section>
   </main>
 
 
   <section class="home-section home-testimonials" aria-labelledby="testimonials-title">
     <div class="home-testimonials-panel">
       <h2 id="testimonials-title" data-i18n="home.testimonials">Testimonials</h2>
-      <p data-i18n="home.testimonialsPending">Testimonials will be added here.</p>
+      <div class="home-slots home-slots--testimonial" aria-hidden="true">
+        <div class="home-slot"></div>
+        <div class="home-slot"></div>
+        <div class="home-slot"></div>
+        <div class="home-slot"></div>
+      </div>
     </div>
   </section>
 
   <section class="home-section home-clients" aria-labelledby="clients-title">
-    <h2 id="clients-title" data-i18n="home.clients">Clients</h2>
-    <p data-i18n="home.clientsPending">Client logos will be added here.</p>
+    <h2 id="clients-title" data-i18n="home.clients">My clients</h2>
+    <div class="home-slots home-slots--logo" aria-hidden="true">
+        <div class="home-slot"></div>
+        <div class="home-slot"></div>
+        <div class="home-slot"></div>
+        <div class="home-slot"></div>
+      </div>
   </section>
 
   <!-- ABOUT ME -->
@@ -3515,16 +3626,13 @@ html[lang="ru"] #loader-name {
         <h3 class="about-subtitle" data-i18n="about.subtitle">Graphic Designer &amp; Illustrator</h3>
         <div class="about-text-collapsible" id="about-text-collapsible">
           <p class="about-text" data-i18n="about.p1">
-            I am an independent graphic designer working with brands worldwide. I create strong, thoughtful and visually compelling design systems that help brands communicate with empathy and connect with their audiences.
+            I design visual identities, illustrations and print materials that make brands and events feel inviting and memorable. I want every interaction, from browsing a menu to arriving at an event, to feel thoughtful and easy.
           </p>
           <p class="about-text" data-i18n="about.p2">
-            My educational background combines fine arts and graphic design. That is why the trendy phrase &ldquo;Design is not about a pretty picture&rdquo; had never make sense to me. Good design is both strategic and aesthetically powerful: it creates a clear, functional structure while making the brand memorable and desirable.
-          </p>
-          <p class="about-text" data-i18n="about.p3">
-            That balance is the core of my work.
+            My path took me from art school to university, with eleven years of drawing along the way. Exploring different cultures continues to shape how I see and design.
           </p>
           <div class="about-text about-text-links">
-            <p class="about-link-line"><span data-i18n="about.lookEdu">Take a look at my</span> <a href="#" id="education-trigger" class="about-edu-link" data-i18n="about.edu">Education, Skills &amp; Experience</a></p>
+            <p class="about-link-line"><a href="#" id="education-trigger" class="about-edu-link" data-i18n="about.edu">My résumé</a></p>
             <p class="about-link-line"><span data-i18n="about.lookArt">Take a look at my</span> <a href="#" id="artist-trigger" class="about-edu-link" data-i18n="about.art">Drawings, Paintings &amp; Digital artworks</a></p>
           </div>
         </div>
@@ -3799,12 +3907,18 @@ const I18N = {
     'meta.description': 'Graphic designer portfolio — curated works in branding, editorial, and visual identity.',
     'meta.ogAlt': 'Want to get in touch?',
     'name.full': 'Dana Yeleuova',
+    'work.previous': 'Previous projects',
+    'work.next': 'Next projects',
+    'work.branding': 'Branding / Logos',
+    'work.event-print': 'Print Design for Events',
+    'work.cafe-menus': 'Café Menus',
+    'work.book-brand-illustration': 'Book and Brand Illustration',
     'home.greeting': 'Hi, I’m Dana Yeleuova',
-    'home.intro': 'I’m an independent graphic designer and illustrator. I create visual identities and illustrations for brands around the world.',
+    'home.intro': 'I’m a graphic designer with a university degree and over two years of experience working internationally.',
     'home.testimonials': 'Testimonials',
-    'home.testimonialsPending': 'Testimonials will be added here.',
-    'home.clients': 'Clients',
-    'home.clientsPending': 'Client logos will be added here.',
+
+    'home.clients': 'My clients',
+
     'home.contact': 'Get in touch',
     'hero.pause': 'Pause animation',
     'hero.play': 'Play animation',
@@ -3847,12 +3961,12 @@ const I18N = {
     'project.06.alt': 'This Is Me — illustration',
     'want.static': 'Want to',
     'about.subtitle': 'Graphic Designer & Illustrator',
-    'about.p1': 'I am an independent graphic designer working with brands worldwide. I create strong, thoughtful and visually compelling design systems that help brands communicate with empathy and connect with their audiences.',
-    'about.p2': 'My educational background combines fine arts and graphic design. That is why the trendy phrase “Design is not about a pretty picture” had never make sense to me. Good design is both strategic and aesthetically powerful: it creates a clear, functional structure while making the brand memorable and desirable.',
-    'about.p3': 'That balance is the core of my work.',
-    'about.lookEdu': 'Take a look at my',
+    'about.p1': 'I design visual identities, illustrations and print materials that make brands and events feel inviting and memorable. I want every interaction, from browsing a menu to arriving at an event, to feel thoughtful and easy.',
+    'about.p2': 'My path took me from art school to university, with eleven years of drawing along the way. Exploring different cultures continues to shape how I see and design.',
+
+
     'about.lookArt': 'Take a look at my',
-    'about.edu': 'Education, Skills & Experience',
+    'about.edu': 'My résumé',
     'about.art': 'Drawings, Paintings & Digital artworks',
     'about.readMore': 'Read more',
     'about.readLess': 'Read less',
@@ -3929,12 +4043,18 @@ const I18N = {
     'meta.description': 'Портфолио графического дизайнера — брендинг, editorial и визуальная айдентика.',
     'meta.ogAlt': 'Хотите написать мне?',
     'name.full': 'Дана Елеуова',
+    'work.previous': 'Предыдущие работы',
+    'work.next': 'Следующие работы',
+    'work.branding': 'Брендинг / лого',
+    'work.event-print': 'Принт-дизайны для ивентов',
+    'work.cafe-menus': 'Меню для кафе',
+    'work.book-brand-illustration': 'Иллюстрации книг и брендов',
     'home.greeting': 'Привет, я Дана Елеуова',
-    'home.intro': 'Я независимый графический дизайнер и иллюстратор. Создаю фирменный стиль и иллюстрации для брендов по всему миру.',
+    'home.intro': 'Я графический дизайнер с высшим образованием и опытом работы по всему миру более 2 лет',
     'home.testimonials': 'Отзывы',
-    'home.testimonialsPending': 'Здесь появятся отзывы клиентов.',
-    'home.clients': 'Клиенты',
-    'home.clientsPending': 'Здесь появятся логотипы клиентов.',
+
+    'home.clients': 'Мои клиенты',
+
     'home.contact': 'Связаться со мной',
     'hero.pause': 'Приостановить анимацию',
     'hero.play': 'Воспроизвести анимацию',
@@ -3977,12 +4097,12 @@ const I18N = {
     'project.06.alt': 'This Is Me — иллюстрация',
     'want.static': 'Хотите',
     'about.subtitle': 'Графический дизайнер и иллюстратор',
-    'about.p1': 'Я независимый графический дизайнер и сотрудничаю с брендами по всему миру. Я создаю выразительные, продуманные и визуально притягательные дизайн-системы, которые помогают компаниям говорить на языке эмпатии и выстраивать искреннюю связь со своей аудиторией.',
-    'about.p2': 'Мой бэкграунд объединяет академическое изобразительное искусство и графический дизайн. Именно поэтому популярная фраза «Дизайн — это не про красивую картинку» никогда не находила у меня отклика. Хороший дизайн одновременно стратегичен и эстетически силен: он задает четкую, функциональную структуру и в то же время делает бренд запоминающимся и желанным.',
-    'about.p3': 'Этот баланс — основа всего, что я делаю.',
-    'about.lookEdu': 'Посмотрите моё',
+    'about.p1': 'Я создаю айдентику, иллюстрации и печатные материалы для брендов и событий. Мне важно, чтобы каждое взаимодействие было приятным и запоминалось — от первого взгляда на меню до впечатления от самого события.',
+    'about.p2': 'Мой путь прошёл от художественной школы до университета, и 11 лет я посвятила рисованию. Знакомство с разными культурами помогает мне по-новому смотреть на привычные вещи и находить идеи для дизайна.',
+
+
     'about.lookArt': 'Посмотрите мои',
-    'about.edu': 'образование, навыки и опыт',
+    'about.edu': 'Моё резюме',
     'about.art': 'рисунки, живопись и цифровые работы',
     'about.readMore': 'Читать дальше',
     'about.readLess': 'Свернуть',
@@ -4288,6 +4408,10 @@ function applyLang(fromUser) {
     el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
   });
 
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    el.setAttribute('aria-label', t(el.dataset.i18nAria));
+  });
+
   const aboutLabel = document.querySelector('.about-read-more-label');
   const aboutBox = document.getElementById('about-text-collapsible');
   if (aboutLabel && aboutBox) {
@@ -4306,12 +4430,7 @@ function applyLang(fromUser) {
     btn.textContent = t('modal.play');
     btn.setAttribute('aria-label', t('modal.playVideo'));
   });
-  document.querySelectorAll('.cases-carousel-dots').forEach((dots) => {
-    dots.setAttribute('aria-label', t('modal.projects'));
-    dots.querySelectorAll('.cases-carousel-dot').forEach((dot, i) => {
-      dot.setAttribute('aria-label', t('modal.goToProject').replace('{n}', String(i + 1)));
-    });
-  });
+
 
   if (lastOpenedProjectCard) fillProjectModalCopy(lastOpenedProjectCard);
 
@@ -5782,146 +5901,6 @@ window.addEventListener('resize', () => {
    6. ПЛАВНАЯ АНИМАЦИЯ ПОЯВЛЕНИЯ КАРТОЧЕК И РАЗДЕЛОВ ПРИ СКРОЛЛЕ
 ─────────────────────────────────────────────────────────────────────────── */
 
-// Hero → Branding: smooth handoff on scroll
-const brandingIntro = document.getElementById('cat-graphic-designer');
-const illustrationIntro = document.getElementById('cat-illustrator');
-const brandingCards = [];
-const illustrationCards = [];
-
-if (brandingIntro && illustrationIntro) {
-  const brandingCasesEl = document.getElementById('branding-cases');
-  if (brandingCasesEl) {
-    brandingCards.push(...brandingCasesEl.querySelectorAll('.project-card-wrapper'));
-  } else {
-    let node = brandingIntro.nextElementSibling;
-    while (node && node !== illustrationIntro) {
-      if (node.classList.contains('project-card-wrapper')) brandingCards.push(node);
-      node = node.nextElementSibling;
-    }
-  }
-  const illustrationCasesEl = document.getElementById('illustration-cases');
-  if (illustrationCasesEl) {
-    illustrationCards.push(...illustrationCasesEl.querySelectorAll('.project-card-wrapper'));
-  } else {
-    let node = illustrationIntro.nextElementSibling;
-    while (node && node.classList.contains('project-card-wrapper')) {
-      illustrationCards.push(node);
-      node = node.nextElementSibling;
-    }
-  }
-}
-
-if (!prefersReducedMotion) {
-  gsap.timeline({
-    scrollTrigger: {
-      trigger: '#hero',
-      start: 'top top',
-      end: 'bottom 35%',
-      scrub: 1.1
-    }
-  })
-  .fromTo('.hero-inner',
-    { opacity: 1, y: 0 },
-    { opacity: 0.12, y: -80, ease: 'none' },
-    0
-  );
-
-  // Branding intro appear after hero
-  if (brandingIntro) {
-    const title = brandingIntro.querySelector('.section-intro-title');
-    const text = brandingIntro.querySelector('.section-intro-text');
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: brandingIntro,
-        start: 'top 88%',
-        end: 'top 52%',
-        scrub: 1
-      }
-    });
-    if (title) {
-      tl.fromTo(title,
-        { opacity: 0, y: 36 },
-        { opacity: 1, y: 0, ease: 'none' },
-        0
-      );
-    }
-    if (text) {
-      tl.fromTo(text,
-        { opacity: 0, y: 28 },
-        { opacity: 1, y: 0, ease: 'none' },
-        0.12
-      );
-    }
-    tl.fromTo(brandingIntro,
-      { borderBottomColor: 'rgba(57, 55, 55, 0)' },
-      { borderBottomColor: 'rgba(57, 55, 55, 0.28)', ease: 'none' },
-      0.2
-    );
-  }
-
-  // End of Branding section exits like hero, then Illustration enters
-  if (brandingIntro && illustrationIntro) {
-    const brandingCases = document.getElementById('branding-cases');
-    const illustrationCases = document.getElementById('illustration-cases');
-    const illustrationTextEls = [
-      ...illustrationIntro.querySelectorAll('.section-intro-title, .section-intro-text')
-    ];
-
-    if (brandingCases) {
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: brandingCases,
-          start: 'bottom 75%',
-          end: 'bottom 15%',
-          scrub: 1.1
-        }
-      })
-      .fromTo(brandingCases,
-        { opacity: 1, y: 0 },
-        { opacity: 0.12, y: -80, ease: 'none' },
-        0
-      );
-    }
-
-    // Keep y:0 inline — clearProps would restore CSS translateY(40px) and inflate the gap under the rule
-    if (illustrationCards.length) {
-      gsap.set(illustrationCards, { opacity: 1, y: 0 });
-    }
-    gsap.set(illustrationTextEls, { opacity: 0, y: 64 });
-    if (illustrationCases) {
-      gsap.set(illustrationCases, { opacity: 0, y: 0 });
-    }
-    gsap.set(illustrationIntro, { borderBottomColor: 'rgba(57, 55, 55, 0)' });
-
-    gsap.timeline({
-      scrollTrigger: {
-        trigger: illustrationIntro,
-        start: 'top 85%',
-        end: 'top 25%',
-        scrub: 1.25
-      }
-    })
-    .to(illustrationTextEls, {
-      opacity: 1,
-      y: 0,
-      ease: 'none',
-      stagger: 0.08
-    }, 0)
-    .to(illustrationCases, {
-      opacity: 1,
-      ease: 'none'
-    }, 0.12)
-    .to(illustrationIntro, {
-      borderBottomColor: 'rgba(57, 55, 55, 0.28)',
-      ease: 'none'
-    }, 0.15);
-  }
-
-
-} else {
-  gsap.set('.section-intro-title, .section-intro-text, .want-cta-title', { opacity: 1, clearProps: 'transform' });
-}
-
 // About / bio — scroll-scrubbed reveal (photo + text)
 const aboutBioTl = gsap.timeline({
   scrollTrigger: {
@@ -5988,41 +5967,6 @@ if (!prefersReducedMotion) {
 }
 
 
-// Kenes-style card reveal: fade + rise for branding cards only
-// (illustration cards are revealed by the Branding → Illustration handoff above)
-const allCards = brandingCards.length
-  ? brandingCards
-  : Array.from(document.querySelectorAll('.project-card-wrapper'));
-const cardRevealY = FINE_CARD_MQ.matches ? 40 : 0;
-const cardRevealDuration = FINE_CARD_MQ.matches ? 1 : 1.55;
-const cardRevealStagger = FINE_CARD_MQ.matches ? 0.08 : 0.14;
-const cardRevealEase = FINE_CARD_MQ.matches ? 'power3.out' : 'power2.out';
-const cardRevealStart = FINE_CARD_MQ.matches ? 'top 85%' : 'top 92%';
-
-if (prefersReducedMotion) {
-  gsap.set(document.querySelectorAll('.project-card-wrapper'), { opacity: 1, clearProps: 'transform' });
-} else {
-  gsap.set(allCards, cardRevealY ? { opacity: 0, y: cardRevealY } : { opacity: 0, clearProps: 'transform' });
-  ScrollTrigger.batch(allCards, {
-    start: cardRevealStart,
-    once: true,
-    onEnter: (batch) => {
-      gsap.to(batch, {
-        opacity: 1,
-        ...(cardRevealY ? { y: 0 } : {}),
-        duration: cardRevealDuration,
-        stagger: cardRevealStagger,
-        ease: cardRevealEase,
-        force3D: !!cardRevealY,
-        overwrite: 'auto',
-        onComplete: () => {
-          // Keep transforms on branding cards so section-end exit scrub can run like hero
-        }
-      });
-    }
-  });
-}
-
 function refreshScrollLayout() {
   ScrollTrigger.refresh();
 }
@@ -6032,97 +5976,17 @@ window.addEventListener('orientationchange', () => {
   setTimeout(refreshScrollLayout, 280);
 });
 
-/* Mobile cases — horizontal swipe carousel */
-function destroyCasesCarousels() {
-  document.querySelectorAll('.cases-carousel-dots').forEach((el) => el.remove());
-  document.querySelectorAll('.section-cases').forEach((track) => {
-    track.classList.remove('is-carousel');
-    if (track._casesCarouselCleanup) {
-      track._casesCarouselCleanup();
-      track._casesCarouselCleanup = null;
-    }
-  });
-}
-
-function initCasesCarousels() {
-  destroyCasesCarousels();
-  if (!PHONE_MQ.matches) return;
-
-  document.querySelectorAll('.section-cases').forEach((track) => {
-    const cards = [...track.querySelectorAll('.project-card-wrapper')];
-    if (cards.length < 2) return;
-
-    track.classList.add('is-carousel');
-    gsap.set(cards, { opacity: 1, clearProps: 'transform' });
-
-    const dots = document.createElement('div');
-    dots.className = 'cases-carousel-dots';
-    dots.setAttribute('role', 'tablist');
-    dots.setAttribute('aria-label', t('modal.projects'));
-
-    cards.forEach((card, i) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'cases-carousel-dot' + (i === 0 ? ' is-active' : '');
-      dot.setAttribute('aria-label', t('modal.goToProject').replace('{n}', String(i + 1)));
-      dot.addEventListener('click', () => {
-        card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      });
-      dots.appendChild(dot);
-    });
-
-    track.insertAdjacentElement('afterend', dots);
-
-    const syncDots = () => {
-      const trackRect = track.getBoundingClientRect();
-      const centerX = trackRect.left + trackRect.width / 2;
-      let best = 0;
-      let bestDist = Infinity;
-      cards.forEach((card, i) => {
-        const r = card.getBoundingClientRect();
-        const dist = Math.abs(r.left + r.width / 2 - centerX);
-        if (dist < bestDist) {
-          bestDist = dist;
-          best = i;
-        }
-      });
-      dots.querySelectorAll('.cases-carousel-dot').forEach((dot, i) => {
-        dot.classList.toggle('is-active', i === best);
-      });
-    };
-
-    const onScroll = () => {
-      window.requestAnimationFrame(syncDots);
-    };
-
-    const onPointerDown = (e) => {
-      casesSwipeMoved = false;
-      casesSwipeStartX = e.clientX;
-    };
-    const onPointerMove = (e) => {
-      if (Math.abs(e.clientX - casesSwipeStartX) > 12) casesSwipeMoved = true;
-    };
-
-    track.addEventListener('scroll', onScroll, { passive: true });
-    track.addEventListener('pointerdown', onPointerDown, { passive: true });
-    track.addEventListener('pointermove', onPointerMove, { passive: true });
-    track._casesCarouselCleanup = () => {
-      track.removeEventListener('scroll', onScroll);
-      track.removeEventListener('pointerdown', onPointerDown);
-      track.removeEventListener('pointermove', onPointerMove);
-    };
-
-    syncDots();
-  });
-}
-
-initCasesCarousels();
-PHONE_MQ.addEventListener('change', () => {
-  initCasesCarousels();
-  refreshScrollLayout();
-});
-window.addEventListener('orientationchange', () => {
-  setTimeout(initCasesCarousels, 300);
+document.querySelectorAll('.work-track').forEach((track) => {
+  track.addEventListener('pointerdown', (event) => {
+    casesSwipeMoved = false;
+    casesSwipeStartX = event.clientX;
+  }, { passive: true });
+  track.addEventListener('pointermove', (event) => {
+    if (Math.abs(event.clientX - casesSwipeStartX) > 12) casesSwipeMoved = true;
+  }, { passive: true });
+  track.addEventListener('pointercancel', () => {
+    casesSwipeMoved = true;
+  }, { passive: true });
 });
 
 
@@ -6231,6 +6095,8 @@ dropdownLinks.forEach(link => {
     if (targetCard) {
       const cardWrapper = targetCard.closest('.project-card-wrapper');
       
+      const track = cardWrapper.closest('.work-track');
+      if (track) track.scrollLeft += cardWrapper.getBoundingClientRect().left - track.getBoundingClientRect().left;
       smoothScrollTo(cardWrapper, 1.1, 120, () => {
         ScrollTrigger.refresh();
       });
@@ -6854,6 +6720,45 @@ document.addEventListener('site-langchange', () => {
   button.hidden = false;
   syncButton();
 })();
+</script>
+<script>
+document.querySelectorAll('.work-group').forEach((group) => {
+  const track = group.querySelector('.work-track');
+  if (!track) return;
+
+  const controls = group.querySelector('.work-group-controls');
+  const previous = controls.querySelector('[data-step="-1"]');
+  const next = controls.querySelector('[data-step="1"]');
+  const cards = [...track.children];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const end = () => track.scrollWidth - track.clientWidth;
+
+  function syncControls() {
+    controls.hidden = end() <= 2;
+    previous.setAttribute('aria-disabled', String(track.scrollLeft <= 2));
+    next.setAttribute('aria-disabled', String(track.scrollLeft >= end() - 2));
+  }
+
+  controls.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button || button.getAttribute('aria-disabled') === 'true') return;
+
+    const current = track.scrollLeft;
+    const left = track.getBoundingClientRect().left;
+    const points = cards.map((card) =>
+      Math.min(end(), current + card.getBoundingClientRect().left - left)
+    );
+    const target = button === next
+      ? (points.find((point) => point > current + 2) ?? end())
+      : ([...points].reverse().find((point) => point < current - 2) ?? 0);
+    track.scrollTo({ left: target, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  });
+
+  track.addEventListener('scroll', syncControls, { passive: true });
+  const resize = new ResizeObserver(syncControls);
+  resize.observe(track);
+  syncControls();
+});
 </script>
 </body>
 </html>
