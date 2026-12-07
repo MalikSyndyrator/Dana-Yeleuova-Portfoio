@@ -3452,6 +3452,14 @@ html:has(#testimonial-viewer[open]) {
   .home-slots--logo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-resource-grid { grid-template-columns: minmax(0, 1fr); }
 }
+.work-track:has(> .project-card-wrapper:only-child) .project-card-wrapper {
+  flex-basis: min(100%, 560px);
+}
+.draftt-gallery-row--type-shift-posters .draftt-gallery-media img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
 </style>
 </head>
 <body>
@@ -3490,16 +3498,19 @@ html:has(#testimonial-viewer[open]) {
       <a href="#" id="work-nav-trigger" data-i18n="nav.work">Work</a>
       <ul class="work-dropdown" id="work-dropdown">
         <li class="work-dropdown-label" data-i18n="work.branding">Branding / Logos</li>
-        <li><a href="#" data-project-target="15">Shades of Bloom</a></li>
         <li><a href="#" data-project-target="03">Athena</a></li>
         <li><a href="#" data-project-target="16">Fleur Ballet</a></li>
+        <li><a href="#" data-project-target="15">Shades of Bloom</a></li>
+        <li class="work-dropdown-label" data-i18n="work.event-print">Print Design for Events</li>
+        <li><a href="#" data-project-target="19">Type Shift</a></li>
         <li class="work-dropdown-label" data-i18n="work.cafe-menus">Café Menus</li>
         <li><a href="#" data-project-target="13">Matcha Verde</a></li>
         <li><a href="#" data-project-target="18">Malu Bakery</a></li>
-        <li><a href="#" data-project-target="17" data-i18n="project.17.title">Watercolor desserts series</a></li>
+        <li><a href="#" data-work-group="cafe-menus" data-project-target="17" data-i18n="project.17.title">Watercolor desserts series</a></li>
         <li class="work-dropdown-label" data-i18n="work.book-brand-illustration">Book and Brand Illustration</li>
         <li><a href="#" data-project-target="14">FIORA</a></li>
         <li><a href="#" data-project-target="06">This Is Me</a></li>
+        <li><a href="#" data-work-group="book-brand-illustration" data-project-target="17" data-i18n="project.17.title">Watercolor desserts series</a></li>
       </ul>
     </li>
     <li><a href="#" id="about-nav-trigger" data-i18n="nav.about">About</a></li>
@@ -3518,9 +3529,9 @@ html:has(#testimonial-viewer[open]) {
   <!-- HERO РЎР•РљР¦РРЇ -->
   <section id="hero" aria-labelledby="hero-banner-name">
     <div class="hero-banner">
-      <img class="hero-banner-poster" src="homepage/hero-poster.webp" alt="" fetchpriority="high"/>
+      <img class="hero-banner-poster" src="homepage/postcard-loop-poster.webp" alt="" fetchpriority="high"/>
       <template id="hero-motion">
-        <video class="hero-banner-video" src="homepage/hero.mp4" muted loop playsinline hidden aria-hidden="true"></video>
+        <video class="hero-banner-video" src="homepage/postcard-loop.mp4" muted loop playsinline hidden aria-hidden="true"></video>
         <button class="hero-banner-toggle" type="button" hidden data-i18n="hero.pause">Pause animation</button>
       </template>
       <p class="hero-banner-name" id="hero-banner-name">Dana Does Design</p>
@@ -3545,28 +3556,6 @@ html:has(#testimonial-viewer[open]) {
       </header>
       <div class="work-track" id="branding-projects" tabindex="0" role="group" aria-labelledby="branding-title">
         <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="15"
-               data-title="Shades of Bloom"
-               data-client="Shades of Bloom"
-               data-role="Brand Identity, Illustrations, Print designs"
-               data-software="Procreate, Figma, InDesign"
-               data-year="2026"
-               data-img="Bloom/post-14.webp"
-               data-gallery="portfolio"
-               data-desc="A small branding project for Shades of Bloom — a beautiful farm-grown flower brand specialising in seasonal blooms and dahlias. I discovered the founder’s bouquets through Reels and immediately felt inspired to create a visual identity that would reflect their softness, charm and handmade character. As a brand owner didn't have any designer from the start, it was created practically from the scratch through a collaborative briefing and with love &lt;3">
-        <img class="project-img"
-             src="Bloom/post-14.webp"
-             alt="Shades of Bloom — flower brand identity" data-i18n-alt="project.15.alt"/>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">Shades of Bloom</h2>
-          <p class="project-card-meta" data-i18n="project.15.meta">Flower farm</p>
-        </div>
-        <span class="project-card-num">01</span>
-      </div>
-    </div>
-        <div class="project-card-wrapper">
       <article class="project-card project-card--color proj-ar-4-5" data-project="03"
                data-title="Athena"
                data-client="Athena gym (study-case)"
@@ -3585,7 +3574,7 @@ html:has(#testimonial-viewer[open]) {
           <h2 class="project-card-title">Athena</h2>
           <p class="project-card-meta" data-i18n="project.03.meta">Fitness studio</p>
         </div>
-        <span class="project-card-num">02</span>
+        <span class="project-card-num">01</span>
       </div>
     </div>
         <div class="project-card-wrapper">
@@ -3607,6 +3596,28 @@ html:has(#testimonial-viewer[open]) {
           <h2 class="project-card-title">Fleur Ballet</h2>
           <p class="project-card-meta" data-i18n="project.16.meta">Ballet studio</p>
         </div>
+        <span class="project-card-num">02</span>
+      </div>
+    </div>
+        <div class="project-card-wrapper">
+      <article class="project-card project-card--color proj-ar-4-5" data-project="15"
+               data-title="Shades of Bloom"
+               data-client="Shades of Bloom"
+               data-role="Brand Identity, Illustrations, Print designs"
+               data-software="Procreate, Figma, InDesign"
+               data-year="2026"
+               data-img="Bloom/post-14.webp"
+               data-gallery="portfolio"
+               data-desc="A small branding project for Shades of Bloom — a beautiful farm-grown flower brand specialising in seasonal blooms and dahlias. I discovered the founder’s bouquets through Reels and immediately felt inspired to create a visual identity that would reflect their softness, charm and handmade character. As a brand owner didn't have any designer from the start, it was created practically from the scratch through a collaborative briefing and with love &lt;3">
+        <img class="project-img"
+             src="Bloom/post-14.webp"
+             alt="Shades of Bloom — flower brand identity" data-i18n-alt="project.15.alt"/>
+      </article>
+      <div class="project-card-footer">
+        <div>
+          <h2 class="project-card-title">Shades of Bloom</h2>
+          <p class="project-card-meta" data-i18n="project.15.meta">Flower farm</p>
+        </div>
         <span class="project-card-num">03</span>
       </div>
     </div>
@@ -3616,7 +3627,25 @@ html:has(#testimonial-viewer[open]) {
       <header class="work-group-header">
         <h2 id="event-print-title" data-i18n="work.event-print">Print Design for Events</h2>
       </header>
-      <div class="work-empty" aria-hidden="true"></div>
+      <div class="work-track" id="event-print-projects" tabindex="0" role="group" aria-labelledby="event-print-title">
+        <div class="project-card-wrapper">
+          <article class="project-card project-card--color proj-ar-4-5" data-project="19"
+                   data-title="Type Shift"
+                   data-role="Event Print Design"
+                   data-img="Type Shift/poster-original-1.webp"
+                   data-gallery="portfolio"
+                   data-desc="Print design for Type Shift, a game development festival. The project includes posters, a billboard, a festival ticket and a printed event map.">
+            <img class="project-img" src="Type Shift/poster-original-1.webp" alt="Type Shift festival poster" data-i18n-alt="project.19.alt"/>
+          </article>
+          <div class="project-card-footer">
+            <div>
+              <h2 class="project-card-title">Type Shift</h2>
+              <p class="project-card-meta" data-i18n="project.19.meta">Festival print design</p>
+            </div>
+            <span class="project-card-num">04</span>
+          </div>
+        </div>
+      </div>
     </section>
     <section class="work-group" id="cafe-menus" aria-labelledby="cafe-menus-title">
       <header class="work-group-header">
@@ -3646,7 +3675,7 @@ html:has(#testimonial-viewer[open]) {
           <h2 class="project-card-title">Matcha Verde</h2>
           <p class="project-card-meta" data-i18n="project.13.meta">Matcha café</p>
         </div>
-        <span class="project-card-num">04</span>
+        <span class="project-card-num">05</span>
       </div>
     </div>
         <div class="project-card-wrapper">
@@ -3668,7 +3697,7 @@ html:has(#testimonial-viewer[open]) {
           <h2 class="project-card-title">Malu Bakery</h2>
           <p class="project-card-meta" data-i18n="project.18.meta">Bakery</p>
         </div>
-        <span class="project-card-num">05</span>
+        <span class="project-card-num">06</span>
       </div>
     </div>
         <div class="project-card-wrapper">
@@ -3690,7 +3719,7 @@ html:has(#testimonial-viewer[open]) {
           <h2 class="project-card-title" data-i18n="project.17.title">Watercolor desserts series</h2>
           <p class="project-card-meta" data-i18n="project.17.meta">Watercolor illustration</p>
         </div>
-        <span class="project-card-num">06</span>
+        <span class="project-card-num">07</span>
       </div>
     </div>
       </div>
@@ -3723,7 +3752,7 @@ html:has(#testimonial-viewer[open]) {
           <h2 class="project-card-title">FIORA</h2>
           <p class="project-card-meta" data-i18n="project.14.meta">Flower shop</p>
         </div>
-        <span class="project-card-num">07</span>
+        <span class="project-card-num">08</span>
       </div>
     </div>
         <div class="project-card-wrapper">
@@ -3745,7 +3774,29 @@ html:has(#testimonial-viewer[open]) {
           <h2 class="project-card-title">This Is Me</h2>
           <p class="project-card-meta" data-i18n="project.06.meta">Illustrated book</p>
         </div>
-        <span class="project-card-num">08</span>
+        <span class="project-card-num">09</span>
+      </div>
+    </div>
+        <div class="project-card-wrapper">
+      <article class="project-card project-card--color proj-ar-4-5" data-project="17"
+               data-title="Watercolor desserts series"
+               data-client="PERSONAL PROJECT"
+               data-role="Watercolor Illustration, Print &amp; Visual Design"
+               data-software="Watercolor"
+               data-year="2026"
+               data-img="Watercolor desserts/post-19.webp"
+               data-gallery="portfolio"
+               data-desc="This series is a collection of hand-painted food illustrations created for a fictional café-bakery. The project explores how traditional watercolor can bring warmth, personality and a handcrafted character to contemporary hospitality visuals. Inspired by pastries, coffee, berries and everyday café rituals, the series combines soft textures, imperfect brushwork and natural color variations. The goal was to create imagery that feels inviting, tactile and slightly nostalgic while remaining versatile enough to work across different café touchpoints.">
+        <img class="project-img"
+             src="Watercolor desserts/post-19.webp"
+             alt="Watercolor desserts series — illustration" data-i18n-alt="project.17.alt"/>
+      </article>
+      <div class="project-card-footer">
+        <div>
+          <h2 class="project-card-title" data-i18n="project.17.title">Watercolor desserts series</h2>
+          <p class="project-card-meta" data-i18n="project.17.meta">Watercolor illustration</p>
+        </div>
+        <span class="project-card-num">10</span>
       </div>
     </div>
       </div>
@@ -4102,6 +4153,8 @@ const I18N = {
     'work.next': 'Next projects',
     'work.branding': 'Branding / Logos',
     'work.event-print': 'Print Design for Events',
+    'project.19.meta': 'Festival print design',
+    'project.19.alt': 'Type Shift festival poster',
     'work.cafe-menus': 'Café Menus',
     'work.book-brand-illustration': 'Book and Brand Illustration',
     'home.greeting': 'Hi, I’m Dana Yeleuova',
@@ -4241,6 +4294,8 @@ const I18N = {
     'work.next': 'Следующие работы',
     'work.branding': 'Брендинг / лого',
     'work.event-print': 'Принт-дизайны для ивентов',
+    'project.19.meta': 'Принт-дизайн для фестиваля',
+    'project.19.alt': 'Постер фестиваля Type Shift',
     'work.cafe-menus': 'Меню для кафе',
     'work.book-brand-illustration': 'Иллюстрации книг и брендов',
     'home.greeting': 'Привет, я Дана Елеуова',
@@ -4384,6 +4439,12 @@ const WANT_PHRASES = {
 };
 
 const PROJECT_RU = {
+  '19': {
+    title: 'Type Shift',
+    client: '',
+    role: 'Принт-дизайн для фестиваля',
+    desc: 'Печатные материалы для фестиваля разработчиков игр Type Shift: постеры, билборд, билет и карта фестиваля.'
+  },
   '18': {
     title: 'Malu Bakery',
     client: 'Личный проект',
@@ -5327,6 +5388,14 @@ const WATERCOLOR_DESSERTS_GALLERY_ROWS = [
   ]}
 ];
 
+const TYPE_SHIFT_GALLERY_ROWS = [
+  { cols: 2, rowClass: 'draftt-gallery-row--type-shift-posters', items: [{ src: 'Type Shift/poster-original-1.webp' }, { src: 'Type Shift/poster-original-2.webp' }] },
+  { cols: 1, items: [{ src: 'Type Shift/billboard-original.webp' }] },
+  { cols: 2, items: [{ src: 'Type Shift/ticket-mockup.webp' }] },
+  { cols: 1, items: [{ src: 'Type Shift/map-in-hands.webp' }] },
+  { cols: 2, items: [{ src: 'Type Shift/poster-mockup.webp' }, { src: 'Type Shift/billboard-mockup.webp' }] }
+];
+
 const PORTFOLIO_GALLERIES = {
   '01': DRAFTT_GALLERY_ROWS,
   '02': LINEA_GALLERY_ROWS,
@@ -5341,7 +5410,8 @@ const PORTFOLIO_GALLERIES = {
   '15': BLOOM_GALLERY_ROWS,
   '16': FLEUR_BALLET_GALLERY_ROWS,
   '17': WATERCOLOR_DESSERTS_GALLERY_ROWS,
-  '18': MALU_GALLERY_ROWS
+  '18': MALU_GALLERY_ROWS,
+  '19': TYPE_SHIFT_GALLERY_ROWS
 };
 
 function isPortfolioProject(projectId) {
@@ -6288,7 +6358,8 @@ dropdownLinks.forEach(link => {
     forceCloseDropdown();
 
     const projectId = link.getAttribute('data-project-target');
-    const targetCard = document.querySelector(`.project-card[data-project="${projectId}"]`);
+    const group = link.dataset.workGroup ? document.getElementById(link.dataset.workGroup) : document;
+    const targetCard = group?.querySelector(`.project-card[data-project="${projectId}"]`);
     
     if (targetCard) {
       const cardWrapper = targetCard.closest('.project-card-wrapper');
@@ -6922,9 +6993,8 @@ document.addEventListener('site-langchange', () => {
 <script>
 document.querySelectorAll('.work-group').forEach((group) => {
   const track = group.querySelector('.work-track');
-  if (!track) return;
-
   const controls = group.querySelector('.work-group-controls');
+  if (!track || !controls) return;
   const previous = controls.querySelector('[data-step="-1"]');
   const next = controls.querySelector('[data-step="1"]');
   const cards = [...track.children];
