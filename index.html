@@ -3287,9 +3287,9 @@ nav.is-over-hero .nav-lang-opt.is-active::after {
   --review-gap: clamp(10px, 2vw, 22px);
   grid-template-columns: none;
   grid-auto-flow: column;
-  grid-auto-columns: max(160px, calc((100% - 2 * var(--review-gap)) / 3));
+  grid-auto-columns: max(174px, calc((100% - 2 * var(--review-gap)) / 3));
   gap: var(--review-gap);
-  max-width: 780px;
+  max-width: 840px;
   margin-inline: auto;
   padding: 3px 3px 8px;
   overflow-x: auto;
@@ -3389,9 +3389,17 @@ html:has(#testimonial-viewer[open]) {
   .home-slots--logo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-resource-grid { grid-template-columns: minmax(0, 1fr); }
 }
-.draftt-gallery-row--type-shift-posters .draftt-gallery-media img {
+#m-gallery {
+  --case-image-height: clamp(220px, 38vw, 460px);
+}
+#m-gallery .draftt-gallery-item img,
+#m-gallery .modal-gallery-img {
+  box-sizing: border-box;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  max-width: 100%;
+  height: var(--case-image-height);
+  max-height: none;
+  aspect-ratio: auto;
   object-fit: contain;
 }
 </style>
@@ -3751,32 +3759,6 @@ html:has(#testimonial-viewer[open]) {
     <img alt=""/>
   </dialog>
 
-  <section class="home-section home-clients" aria-labelledby="clients-title">
-    <h2 id="clients-title" data-i18n="home.clients">My clients</h2>
-    <svg class="client-logo-filters" aria-hidden="true" width="0" height="0">
-      <defs>
-        <filter id="logo-ink" color-interpolation-filters="sRGB">
-          <feFlood flood-color="#393737"/>
-          <feComposite in2="SourceAlpha" operator="in"/>
-        </filter>
-        <filter id="logo-ink-tones" color-interpolation-filters="sRGB">
-          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.55 -.55 -.15 0 1.24"/>
-          <feComposite in2="SourceAlpha" operator="in" result="tones"/>
-          <feFlood flood-color="#393737"/>
-          <feComposite in2="tones" operator="in"/>
-        </filter>
-      </defs>
-    </svg>
-    <ul class="home-slots home-slots--logo" role="list">
-      <li><img class="client-logo" src="homepage/clients/cutters.webp" alt="Cutters" loading="lazy" decoding="async"/></li>
-      <li><img class="client-logo client-logo--large" src="homepage/clients/shades-of-bloom.webp" alt="Shades of Bloom" loading="lazy" decoding="async"/></li>
-      <li><img class="client-logo" src="homepage/clients/kazremenergo.webp" alt="Kazremenergo" loading="lazy" decoding="async"/></li>
-      <li><img class="client-logo" src="homepage/clients/izburg.webp" alt="Izburg" data-i18n-alt="client.izburg" loading="lazy" decoding="async"/></li>
-      <li><img class="client-logo client-logo--tones" src="homepage/clients/vietsovpetro.webp" alt="Vietsovpetro" loading="lazy" decoding="async"/></li>
-      <li><img class="client-logo" src="homepage/clients/gyldendal-astra.webp" alt="Gyldendal Astra" loading="lazy" decoding="async"/></li>
-    </ul>
-  </section>
-
   <!-- ABOUT ME -->
   <section id="about">
     <div class="about-container">
@@ -3809,6 +3791,32 @@ html:has(#testimonial-viewer[open]) {
         <span data-i18n="about.art">Drawings, Paintings &amp; Digital artworks</span><span aria-hidden="true">↗</span>
       </button>
     </div>
+  </section>
+
+  <section class="home-section home-clients" aria-labelledby="clients-title">
+    <h2 id="clients-title" data-i18n="home.clients">My clients</h2>
+    <svg class="client-logo-filters" aria-hidden="true" width="0" height="0">
+      <defs>
+        <filter id="logo-ink" color-interpolation-filters="sRGB">
+          <feFlood flood-color="#393737"/>
+          <feComposite in2="SourceAlpha" operator="in"/>
+        </filter>
+        <filter id="logo-ink-tones" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.55 -.55 -.15 0 1.24"/>
+          <feComposite in2="SourceAlpha" operator="in" result="tones"/>
+          <feFlood flood-color="#393737"/>
+          <feComposite in2="tones" operator="in"/>
+        </filter>
+      </defs>
+    </svg>
+    <ul class="home-slots home-slots--logo" role="list">
+      <li><img class="client-logo" src="homepage/clients/cutters.webp" alt="Cutters" loading="lazy" decoding="async"/></li>
+      <li><img class="client-logo client-logo--large" src="homepage/clients/shades-of-bloom.webp" alt="Shades of Bloom" loading="lazy" decoding="async"/></li>
+      <li><img class="client-logo" src="homepage/clients/kazremenergo.webp" alt="Kazremenergo" loading="lazy" decoding="async"/></li>
+      <li><img class="client-logo" src="homepage/clients/izburg.webp" alt="Izburg" data-i18n-alt="client.izburg" loading="lazy" decoding="async"/></li>
+      <li><img class="client-logo client-logo--tones" src="homepage/clients/vietsovpetro.webp" alt="Vietsovpetro" loading="lazy" decoding="async"/></li>
+      <li><img class="client-logo" src="homepage/clients/gyldendal-astra.webp" alt="Gyldendal Astra" loading="lazy" decoding="async"/></li>
+    </ul>
   </section>
 
   <!-- BRAND LEVEL CTA -->
@@ -5278,7 +5286,7 @@ const WATERCOLOR_DESSERTS_GALLERY_ROWS = [
 ];
 
 const TYPE_SHIFT_GALLERY_ROWS = [
-  { cols: 2, rowClass: 'draftt-gallery-row--type-shift-posters', items: [{ src: 'Type Shift/poster-original-1.webp' }, { src: 'Type Shift/poster-original-2.webp' }] },
+  { cols: 2, items: [{ src: 'Type Shift/poster-original-1.webp' }, { src: 'Type Shift/poster-original-2.webp' }] },
   { cols: 1, items: [{ src: 'Type Shift/billboard-original.webp' }] },
   { cols: 2, items: [{ src: 'Type Shift/ticket-mockup.webp' }, { src: 'Type Shift/tickets-original.webp' }] },
   { cols: 1, items: [{ src: 'Type Shift/festival-map.webp' }] },
@@ -5311,95 +5319,6 @@ function portfolioSrc(path) {
   return encodeURI(path);
 }
 
-const matchSizeRows = new Set();
-let matchSizeRaf = 0;
-
-function purgeDisconnectedMatchSizeRows() {
-  for (const row of matchSizeRows) {
-    if (!row.isConnected) matchSizeRows.delete(row);
-  }
-}
-
-function scheduleMatchSizeRelayout() {
-  if (isPinchZoomed()) return;
-  purgeDisconnectedMatchSizeRows();
-  cancelAnimationFrame(matchSizeRaf);
-  matchSizeRaf = requestAnimationFrame(() => {
-    if (isPinchZoomed()) return;
-    matchSizeRows.forEach((row) => {
-      if (row.isConnected && typeof row._matchSizeApply === 'function') {
-        row._matchSizeApply();
-      }
-    });
-  });
-}
-
-if (!window._matchSizeResizeBound) {
-  window._matchSizeResizeBound = true;
-  window.addEventListener('resize', scheduleMatchSizeRelayout, { passive: true });
-  window.visualViewport?.addEventListener('resize', scheduleMatchSizeRelayout, { passive: true });
-}
-
-function equalizeDrafttMatchSizeRow(rowEl) {
-  const imgs = [...rowEl.querySelectorAll('.draftt-gallery-media img')];
-  if (imgs.length < 2) return;
-  const apply = () => {
-    const heights = imgs.map((img) => {
-      const colW = img.parentElement?.clientWidth || img.clientWidth;
-      if (!colW || !img.naturalWidth) return null;
-      return (img.naturalHeight / img.naturalWidth) * colW;
-    }).filter((h) => h != null);
-    if (heights.length < 2) return;
-
-    const isThisismeDuo = rowEl.classList.contains('draftt-gallery-row--thisisme-duo');
-    let targetH;
-    if (isThisismeDuo) {
-      const headImg = imgs[1];
-      const colW = headImg.parentElement?.clientWidth || headImg.clientWidth;
-      if (!colW || !headImg.naturalWidth) return;
-      targetH = (headImg.naturalHeight / headImg.naturalWidth) * colW;
-    } else {
-      const scale = parseFloat(rowEl.dataset.matchScale) || 1;
-      targetH = Math.min(...heights) * scale;
-    }
-    imgs.forEach((img, idx) => {
-      img.style.width = 'auto';
-      img.style.maxWidth = '100%';
-      img.style.height = `${targetH}px`;
-      img.style.maxHeight = `${targetH}px`;
-      img.style.objectFit = 'contain';
-      img.style.objectPosition = isThisismeDuo
-        ? (idx === 0 ? 'left bottom' : 'right bottom')
-        : 'center bottom';
-      img.style.margin = isThisismeDuo ? '0' : '0 auto';
-      img.style.display = 'block';
-    });
-    rowEl.querySelectorAll('.draftt-gallery-media').forEach((media, idx) => {
-      media.style.minHeight = `${targetH}px`;
-      media.style.alignItems = 'flex-end';
-      if (isThisismeDuo) {
-        media.style.justifyContent = idx === 0 ? 'flex-start' : 'flex-end';
-      }
-    });
-  };
-  rowEl._matchSizeApply = apply;
-  let pending = 0;
-  imgs.forEach((img) => {
-    if (img.complete && img.naturalWidth) return;
-    pending += 1;
-    img.addEventListener('load', () => {
-      pending -= 1;
-      if (pending === 0) apply();
-    }, { once: true });
-  });
-  apply();
-  requestAnimationFrame(apply);
-  if (!rowEl._matchSizeRegistered) {
-    rowEl._matchSizeRegistered = true;
-    matchSizeRows.add(rowEl);
-  }
-}
-
 function buildPortfolioGallery(projectId, title) {
   const rows = PORTFOLIO_GALLERIES[projectId];
   if (!rows) return;
@@ -5407,7 +5326,6 @@ function buildPortfolioGallery(projectId, title) {
     const rowEl = document.createElement('div');
     rowEl.className = `draftt-gallery-row draftt-gallery-row--${row.cols}` +
       (row.rowClass ? ` ${row.rowClass}` : '');
-    if (row.matchScale) rowEl.dataset.matchScale = String(row.matchScale);
     row.items.forEach((item, i) => {
       const fig = document.createElement('figure');
       const isVideo = item.type === 'video' || (item.src && /\.(mp4|webm|ogg)$/i.test(item.src));
@@ -5472,9 +5390,6 @@ function buildPortfolioGallery(projectId, title) {
       rowEl.appendChild(fig);
     });
     mGallery.appendChild(rowEl);
-    if (row.rowClass === 'draftt-gallery-row--match-size') {
-      equalizeDrafttMatchSizeRow(rowEl);
-    }
   });
 }
 
@@ -5499,7 +5414,6 @@ function setModalGallery(card, title) {
     (projectId === '15' ? ' modal-gallery--bloom' : '') +
     (projectId === '16' ? ' modal-gallery--fleurballet' : '') +
     (projectId === '18' ? ' modal-gallery--malu' : '');
-  purgeDisconnectedMatchSizeRows();
   mGallery.innerHTML = '';
 
   if (isPortfolio) {
