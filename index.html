@@ -3389,18 +3389,34 @@ html:has(#testimonial-viewer[open]) {
   .home-slots--logo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-resource-grid { grid-template-columns: minmax(0, 1fr); }
 }
-#m-gallery {
-  --case-image-height: clamp(220px, 38vw, 460px);
+#m-gallery .gallery-image-row,
+#m-gallery .draftt-gallery-item--pair .draftt-gallery-media {
+  display: flex;
+  gap: clamp(6px, 1.15vw, 14px);
 }
-#m-gallery .draftt-gallery-item img,
-#m-gallery .modal-gallery-img {
-  box-sizing: border-box;
+#m-gallery .gallery-image-row > figure,
+#m-gallery .draftt-gallery-item--pair img {
+  flex: var(--gallery-image-ratio, 1) 1 0px;
+  min-width: 0;
+}
+#m-gallery .gallery-image-row img,
+#m-gallery .draftt-gallery-item--pair img {
   width: 100%;
   max-width: 100%;
-  height: var(--case-image-height);
-  max-height: none;
-  aspect-ratio: auto;
+  height: auto;
   object-fit: contain;
+}
+#m-gallery .gallery-portrait-pair > figure {
+  flex: 1 1 0px;
+}
+#m-gallery .gallery-portrait-pair img {
+  aspect-ratio: 3 / 4;
+}
+#m-gallery .gallery-portrait-pair > figure:first-child img {
+  object-position: right center;
+}
+#m-gallery .gallery-portrait-pair > figure:last-child img {
+  object-position: left center;
 }
 </style>
 </head>
@@ -5326,6 +5342,12 @@ function buildPortfolioGallery(projectId, title) {
     const rowEl = document.createElement('div');
     rowEl.className = `draftt-gallery-row draftt-gallery-row--${row.cols}` +
       (row.rowClass ? ` ${row.rowClass}` : '');
+    const singleImages = row.items.length > 1 && row.items.every((item) =>
+      !item.images && item.type !== 'video' && item.src && !/\.(mp4|webm|ogg)$/i.test(item.src)
+    );
+    if (singleImages) rowEl.classList.add('gallery-image-row');
+    if (projectId === '19' && singleImages) rowEl.classList.add('gallery-portrait-pair');
+
     row.items.forEach((item, i) => {
       const fig = document.createElement('figure');
       const isVideo = item.type === 'video' || (item.src && /\.(mp4|webm|ogg)$/i.test(item.src));
@@ -5383,6 +5405,14 @@ function buildPortfolioGallery(projectId, title) {
           img.src = portfolioSrc(im.src);
           img.alt = title;
           img.loading = rowIndex === 0 && i === 0 && j === 0 ? 'eager' : 'lazy';
+          const tile = singleImages ? fig : (isPair ? img : null);
+          if (tile) {
+            const setRatio = () => {
+              if (img.naturalHeight) tile.style.setProperty('--gallery-image-ratio', img.naturalWidth / img.naturalHeight);
+            };
+            img.addEventListener('load', setRatio, { once: true });
+            setRatio();
+          }
           media.appendChild(img);
         });
       }
