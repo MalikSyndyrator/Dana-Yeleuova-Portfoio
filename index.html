@@ -3418,6 +3418,10 @@ html:has(#testimonial-viewer[open]) {
 #m-gallery .gallery-portrait-pair > figure:last-child img {
   object-position: left center;
 }
+#m-gallery .gallery-portrait-fill.gallery-portrait-pair > figure img {
+  object-fit: cover;
+  object-position: center;
+}
 </style>
 </head>
 <body>
@@ -5304,9 +5308,9 @@ const WATERCOLOR_DESSERTS_GALLERY_ROWS = [
 const TYPE_SHIFT_GALLERY_ROWS = [
   { cols: 2, items: [{ src: 'Type Shift/poster-original-1.webp' }, { src: 'Type Shift/poster-original-2.webp' }] },
   { cols: 1, items: [{ src: 'Type Shift/billboard-original.webp' }] },
-  { cols: 2, items: [{ src: 'Type Shift/ticket-mockup.webp' }, { src: 'Type Shift/tickets-original.webp' }] },
+  { cols: 2, rowClass: 'gallery-portrait-fill', items: [{ src: 'Type Shift/ticket-mockup.webp' }, { src: 'Type Shift/tickets-original.webp' }] },
   { cols: 1, items: [{ src: 'Type Shift/festival-map.webp' }] },
-  { cols: 2, items: [{ src: 'Type Shift/poster-mockup.webp' }, { src: 'Type Shift/billboard-mockup.webp' }] }
+  { cols: 2, rowClass: 'gallery-portrait-fill', items: [{ src: 'Type Shift/poster-mockup.webp' }, { src: 'Type Shift/billboard-mockup.webp' }] }
 ];
 
 const PORTFOLIO_GALLERIES = {
@@ -5544,7 +5548,7 @@ cards.forEach(card => {
         scale: 1.0, duration: 1.2, ease: "expo.out"
       }, "-=0.8");
     }
-    tlModal.fromTo(['.modal-gallery-img', '.draftt-gallery-item'], {
+    tlModal.fromTo(['.modal-gallery-img', '.draftt-gallery-row'], {
       y: 40, opacity: 0
     }, {
       y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "expo.out"
