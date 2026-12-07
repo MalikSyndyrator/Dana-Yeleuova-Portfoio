@@ -1029,33 +1029,23 @@ body.project-modal-open nav {
   transition: opacity 0.5s ease;
 }
 
-.project-card-rest,
-.project-card-hover{
+.project-card-rest{
   position: absolute;
   inset: 0;
   z-index: 3;
   padding: 22px 24px;
   pointer-events: none;
-}
-
-.project-card-rest{
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  opacity: 1;
-  transition: opacity 0.5s ease;
 }
-
 .project-card-hover{
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  margin-top: 8px;
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transform: translateY(4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
-
 .project-card-overlay-title{
   font-family: 'Libre Baskerville', serif;
   font-size: clamp(16px, 1.5vw, 22px);
@@ -1064,7 +1054,7 @@ body.project-modal-open nav {
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: #fff;
-  max-width: 70%;
+  max-width: 100%;
 }
 
 .project-card-overlay-year{
@@ -1082,14 +1072,10 @@ body.project-modal-open nav {
   color: rgba(255,255,255,0.55);
 }
 
-.project-card-hover .project-card-overlay-title{
-  max-width: 100%;
-  margin-top: 8px;
-}
 
 .project-card-overlay-services{
   list-style: none;
-  margin-top: 16px;
+  margin-top: 8px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1114,11 +1100,7 @@ body.project-modal-open nav {
   }
   .project-card:hover .project-card-shade,
   .project-card:focus-visible .project-card-shade{
-    opacity: 0.9;
-  }
-  .project-card:hover .project-card-rest,
-  .project-card:focus-visible .project-card-rest{
-    opacity: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,.68), rgba(0,0,0,.08) 80%);
   }
   .project-card:hover .project-card-hover,
   .project-card:focus-visible .project-card-hover{
@@ -3425,6 +3407,28 @@ html:has(#testimonial-viewer[open]) {
   object-fit: cover;
   object-position: center;
 }
+@media (max-width: 767px) {
+  #m-gallery .gallery-row-with-portrait,
+  #m-gallery .gallery-portrait-pair,
+  #m-gallery .draftt-gallery-item--pair .gallery-media-with-portrait {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  #m-gallery .gallery-row-with-portrait > figure,
+  #m-gallery .gallery-media-with-portrait img {
+    flex: none;
+  }
+  #m-gallery .gallery-row-with-portrait img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+}
 </style>
 </head>
 <body>
@@ -3599,10 +3603,10 @@ html:has(#testimonial-viewer[open]) {
                    data-role="Event Print Design"
                    data-software="Photoshop, Illustrator, InDesign"
                    data-year="2026"
-                   data-img="Type Shift/ticket-mockup.webp"
+                   data-img="Type Shift/poster-mockup.webp"
                    data-gallery="portfolio"
                    data-desc="Print design for Type Shift, a game development festival. The project includes posters, a billboard, a festival ticket and a printed event map.">
-            <img class="project-img" src="Type Shift/ticket-mockup.webp" alt="Type Shift festival ticket held in a hand" data-i18n-alt="project.19.alt"/>
+            <img class="project-img" src="Type Shift/poster-mockup.webp" alt="Type Shift festival poster mockup" data-i18n-alt="project.19.alt"/>
           </article>
           <div class="project-card-footer">
             <div>
@@ -4098,7 +4102,7 @@ const I18N = {
     'work.branding': 'Branding / Logos',
     'work.event-print': 'Print Design for Events',
     'project.19.meta': 'Festival print design',
-    'project.19.alt': 'Type Shift festival ticket held in a hand',
+    'project.19.alt': 'Type Shift festival poster mockup',
     'work.cafe-menus': 'Café Menus',
     'work.book-brand-illustration': 'Book and Brand Illustration',
     'home.greeting': 'Hi, I’m Dana Yeleuova',
@@ -4240,7 +4244,7 @@ const I18N = {
     'work.branding': 'Брендинг / лого',
     'work.event-print': 'Принт-дизайны для ивентов',
     'project.19.meta': 'Принт-дизайн для фестиваля',
-    'project.19.alt': 'Билет фестиваля Type Shift в руке',
+    'project.19.alt': 'Мокап постера фестиваля Type Shift',
     'work.cafe-menus': 'Меню для кафе',
     'work.book-brand-illustration': 'Иллюстрации книг и брендов',
     'home.greeting': 'Привет, я Дана Елеуова',
@@ -4937,19 +4941,11 @@ cards.forEach((card) => {
   const rest = document.createElement('div');
   rest.className = 'project-card-rest';
   rest.innerHTML =
-    `<h3 class="project-card-overlay-title">${escapeHtml(title)}</h3>` +
+    `<div><h3 class="project-card-overlay-title">${escapeHtml(title)}</h3>` +
+    `<div class="project-card-hover"><p class="project-card-overlay-cat">${escapeHtml(category)}</p>` +
+    `<ul class="project-card-overlay-services">${services.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ul></div></div>` +
     `<span class="project-card-overlay-year">/${escapeHtml(year)}</span>`;
   tilt.appendChild(rest);
-
-  const hover = document.createElement('div');
-  hover.className = 'project-card-hover';
-  hover.innerHTML =
-    `<p class="project-card-overlay-cat">${escapeHtml(category)}</p>` +
-    `<h3 class="project-card-overlay-title">${escapeHtml(title)}</h3>` +
-    `<ul class="project-card-overlay-services">${services.map((s) =>
-      `<li>${escapeHtml(s)}</li>`
-    ).join('')}</ul>`;
-  tilt.appendChild(hover);
 });
 
 /* Kenes 3D tilt — gsap.quickTo, desktop only */
@@ -5407,13 +5403,17 @@ function buildPortfolioGallery(projectId, title) {
           img.alt = title;
           img.loading = rowIndex === 0 && i === 0 && j === 0 ? 'eager' : 'lazy';
           const tile = singleImages ? fig : (isPair ? img : null);
-          if (tile) {
-            const setRatio = () => {
-              if (img.naturalHeight) tile.style.setProperty('--gallery-image-ratio', img.naturalWidth / img.naturalHeight);
-            };
-            img.addEventListener('load', setRatio, { once: true });
-            setRatio();
-          }
+          const setRatio = () => {
+            if (!img.naturalHeight) return;
+            const ratio = img.naturalWidth / img.naturalHeight;
+            if (tile) tile.style.setProperty('--gallery-image-ratio', ratio);
+            if (ratio < 1) {
+              rowEl.classList.add('gallery-row-with-portrait');
+              if (isPair) media.classList.add('gallery-media-with-portrait');
+            }
+          };
+          img.addEventListener('load', setRatio, { once: true });
+          setRatio();
           media.appendChild(img);
         });
       }
