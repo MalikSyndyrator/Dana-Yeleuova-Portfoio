@@ -2992,8 +2992,11 @@ body.project-modal-open .modal-close-btn--project::after {
 @media (hover: hover) and (pointer: fine) {
   html:not(.gsap-unavailable, :has(#project-search-dialog[open], #testimonial-viewer[open])),
   html:not(.gsap-unavailable, :has(#project-search-dialog[open], #testimonial-viewer[open])) *,
+  html:has(#dialog-cursor-layer:popover-open),
+  html:has(#dialog-cursor-layer:popover-open) *,
   html:not(.gsap-unavailable, :has(#project-search-dialog[open], #testimonial-viewer[open])) *::before,
-  html:not(.gsap-unavailable, :has(#project-search-dialog[open], #testimonial-viewer[open])) *::after {
+  html:not(.gsap-unavailable, :has(#project-search-dialog[open], #testimonial-viewer[open])) *::after,
+  html:has(#dialog-cursor-layer:popover-open) dialog::backdrop {
     cursor: none !important;
   }
 }
@@ -3568,8 +3571,36 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]) body,
 #testimonial-viewer::backdrop {
   cursor: default;
 }
-html:has(#project-search-dialog[open], #testimonial-viewer[open]) :is(#cursor-dot, #cursor-ring) {
+html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dialog-cursor-layer:popover-open)) :is(#cursor-dot, #cursor-ring) {
   visibility: hidden;
+}
+#dialog-cursor-layer {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  pointer-events: none;
+}
+#dialog-cursor-layer::backdrop {
+  pointer-events: none;
+}
+#dialog-cursor-layer #cursor-ring {
+  box-shadow: 0 0 0 1px rgba(25, 20, 17, .45);
+}
+#dialog-cursor-layer #cursor-dot {
+  box-shadow: 0 0 0 1px rgba(25, 20, 17, .45);
+}
+#project-search-dialog {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+#project-search-dialog::-webkit-scrollbar {
+  display: none;
 }
 </style>
 </head>
@@ -7178,6 +7209,45 @@ document.querySelectorAll('.work-group').forEach((group) => {
     nav.classList.toggle('is-over-hero', entry.isIntersecting);
   }, { rootMargin: '-56px 0px 0px 0px' });
   observer.observe(hero);
+})();
+</script>
+<script>
+(() => {
+  const pointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const layer = document.createElement('div');
+  if (typeof layer.showPopover !== 'function') return;
+  layer.id = 'dialog-cursor-layer';
+  layer.setAttribute('popover', 'manual');
+  layer.setAttribute('aria-hidden', 'true');
+
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  const home = ring.parentNode;
+  const anchor = ring.nextSibling;
+  const dialogs = document.querySelectorAll('#project-search-dialog, #testimonial-viewer');
+  let activeDialog = null;
+
+  function syncCursorLayer() {
+    const next = pointer.matches && !document.documentElement.classList.contains('gsap-unavailable')
+      ? [...dialogs].find((dialog) => dialog.open) || null
+      : null;
+    if (next === activeDialog) return;
+    if (layer.matches(':popover-open')) layer.hidePopover();
+    activeDialog = next;
+    if (next) {
+      next.append(layer);
+      layer.append(dot, ring);
+      layer.showPopover();
+    } else {
+      home.insertBefore(dot, anchor);
+      home.insertBefore(ring, anchor);
+      layer.remove();
+    }
+  }
+
+  const observer = new MutationObserver(syncCursorLayer);
+  dialogs.forEach((dialog) => observer.observe(dialog, { attributes: true, attributeFilter: ['open'] }));
+  pointer.addEventListener('change', syncCursorLayer);
 })();
 </script>
 </body>
