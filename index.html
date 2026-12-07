@@ -1161,12 +1161,6 @@ body.project-modal-open nav {
   letter-spacing: 0.05em;
   margin-top: 4px;
 }
-.project-card-num {
-  font-family: 'Libre Baskerville', serif;
-  font-size: 11px;
-  color: #444;
-  font-weight: 700;
-}
 
 /* Contact nav scrolls to footer (#contact) */
 .contact-sup {
@@ -1390,27 +1384,15 @@ body.project-modal-open:has(#artist-modal.project-modal--site) .modal-close-btn-
 body.project-modal-open:has(#education-modal.project-modal--site) .modal-close-btn--project::after {
   background: #191919;
 }
-#project-modal.project-modal--site .modal-num,
 #project-modal.project-modal--site .modal-title,
-#project-modal.project-modal--site .modal-meta-val,
 #project-modal.project-modal--site .modal-content-rich,
 #project-modal.project-modal--site .modal-desc-p,
 #project-modal.project-modal--site #m-software,
 #project-modal.project-modal--site #m-year,
-#artist-modal.project-modal--site .modal-num,
 #artist-modal.project-modal--site .modal-title,
 #artist-modal.project-modal--site .artist-modal-intro,
 #artist-modal.project-modal--site .artist-section-title {
   color: #393737;
-}
-#project-modal.project-modal--site .modal-meta-label {
-  color: #666;
-}
-#project-modal.project-modal--site .modal-meta-list {
-  border-top-color: var(--rule);
-}
-#project-modal.project-modal--site .modal-meta-item {
-  border-bottom-color: var(--rule-soft);
 }
 .modal-close-btn {
   background: none;
@@ -1476,13 +1458,6 @@ body.project-modal-open .modal-close-btn--project::after {
 .modal-header {
   margin-bottom: 60px;
 }
-.modal-num {
-  font-family: 'Libre Baskerville', serif;
-  font-size: 14px;
-  color: inherit;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
 .modal-title {
   font-family: 'Libre Baskerville', serif;
   font-size: clamp(40px, 6vw, 80px);
@@ -1490,42 +1465,21 @@ body.project-modal-open .modal-close-btn--project::after {
   text-transform: uppercase;
   line-height: 1;
 }
-.modal-layout {
+.modal-project-summary {
+  max-width: 720px;
+  margin-inline-start: auto;
+}
+.modal-project-facts {
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 80px;
-  align-items: start;
+  gap: 12px;
+  margin: 0 0 30px;
 }
-.modal-meta-list {
-  list-style: none;
-  border-top: 1px solid var(--rule-on-dark);
+.modal-project-facts dt {
+  font-size: .75em;
+  font-weight: 700;
 }
-.modal-meta-item {
-  display: grid;
-  grid-template-columns: minmax(72px, auto) minmax(0, 1fr);
-  gap: 20px 32px;
-  align-items: start;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--rule-on-dark-soft);
-  font-size: 13px;
-}
-.modal-meta-item:last-child {
-  border-bottom: none;
-}
-.modal-meta-label {
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  flex-shrink: 0;
-  padding-top: 2px;
-}
-.modal-meta-val {
-  font-weight: 500;
-  text-align: right;
-  line-height: 1.45;
-  min-width: 0;
-  justify-self: end;
-  max-width: 100%;
+.modal-project-facts dd {
+  margin: 0;
 }
 .modal-content-rich {
   font-size: 18px;
@@ -2385,16 +2339,8 @@ body.project-modal-open .modal-close-btn--project::after {
   #project-modal {
     padding: 96px var(--page-gutter) 64px;
   }
-  .modal-layout {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
   .modal-header {
     margin-bottom: 40px;
-  }
-  .modal-meta-val {
-    text-align: left;
-    justify-self: start;
   }
   .modal-hero-img-wrap {
     margin: 40px 0;
@@ -2787,11 +2733,6 @@ body.project-modal-open .modal-close-btn--project::after {
   .modal-header {
     margin-bottom: 32px;
   }
-  .modal-meta-item {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    padding: 16px 0;
-  }
   .modal-content-rich {
     font-size: 16px;
   }
@@ -2974,10 +2915,6 @@ body.project-modal-open .modal-close-btn--project::after {
   #artist-modal,
   #education-modal {
     padding: 100px var(--page-gutter) 64px;
-  }
-  .modal-layout {
-    grid-template-columns: minmax(200px, 1fr) 1.35fr;
-    gap: 52px;
   }
   .modal-gallery {
     grid-template-columns: repeat(2, 1fr);
@@ -3574,7 +3511,6 @@ html:has(#testimonial-viewer[open]) {
           <h2 class="project-card-title">Athena</h2>
           <p class="project-card-meta" data-i18n="project.03.meta">Fitness studio</p>
         </div>
-        <span class="project-card-num">01</span>
       </div>
     </div>
         <div class="project-card-wrapper">
@@ -3596,7 +3532,6 @@ html:has(#testimonial-viewer[open]) {
           <h2 class="project-card-title">Fleur Ballet</h2>
           <p class="project-card-meta" data-i18n="project.16.meta">Ballet studio</p>
         </div>
-        <span class="project-card-num">02</span>
       </div>
     </div>
         <div class="project-card-wrapper">
@@ -3618,7 +3553,6 @@ html:has(#testimonial-viewer[open]) {
           <h2 class="project-card-title">Shades of Bloom</h2>
           <p class="project-card-meta" data-i18n="project.15.meta">Flower farm</p>
         </div>
-        <span class="project-card-num">03</span>
       </div>
     </div>
       </div>
@@ -3632,6 +3566,8 @@ html:has(#testimonial-viewer[open]) {
           <article class="project-card project-card--color proj-ar-4-5" data-project="19"
                    data-title="Type Shift"
                    data-role="Event Print Design"
+                   data-software="Photoshop, Illustrator, InDesign"
+                   data-year="2026"
                    data-img="Type Shift/poster-original-1.webp"
                    data-gallery="portfolio"
                    data-desc="Print design for Type Shift, a game development festival. The project includes posters, a billboard, a festival ticket and a printed event map.">
@@ -3642,7 +3578,6 @@ html:has(#testimonial-viewer[open]) {
               <h2 class="project-card-title">Type Shift</h2>
               <p class="project-card-meta" data-i18n="project.19.meta">Festival print design</p>
             </div>
-            <span class="project-card-num">04</span>
           </div>
         </div>
       </div>
@@ -3675,7 +3610,6 @@ html:has(#testimonial-viewer[open]) {
           <h2 class="project-card-title">Matcha Verde</h2>
           <p class="project-card-meta" data-i18n="project.13.meta">Matcha café</p>
         </div>
-        <span class="project-card-num">05</span>
       </div>
     </div>
         <div class="project-card-wrapper">
@@ -3697,7 +3631,6 @@ html:has(#testimonial-viewer[open]) {
           <h2 class="project-card-title">Malu Bakery</h2>
           <p class="project-card-meta" data-i18n="project.18.meta">Bakery</p>
         </div>
-        <span class="project-card-num">06</span>
       </div>
     </div>
         <div class="project-card-wrapper">
@@ -3719,7 +3652,6 @@ html:has(#testimonial-viewer[open]) {
           <h2 class="project-card-title" data-i18n="project.17.title">Watercolor desserts series</h2>
           <p class="project-card-meta" data-i18n="project.17.meta">Watercolor illustration</p>
         </div>
-        <span class="project-card-num">07</span>
       </div>
     </div>
       </div>
@@ -3752,7 +3684,6 @@ html:has(#testimonial-viewer[open]) {
           <h2 class="project-card-title">FIORA</h2>
           <p class="project-card-meta" data-i18n="project.14.meta">Flower shop</p>
         </div>
-        <span class="project-card-num">08</span>
       </div>
     </div>
         <div class="project-card-wrapper">
@@ -3774,7 +3705,6 @@ html:has(#testimonial-viewer[open]) {
           <h2 class="project-card-title">This Is Me</h2>
           <p class="project-card-meta" data-i18n="project.06.meta">Illustrated book</p>
         </div>
-        <span class="project-card-num">09</span>
       </div>
     </div>
         <div class="project-card-wrapper">
@@ -3796,7 +3726,6 @@ html:has(#testimonial-viewer[open]) {
           <h2 class="project-card-title" data-i18n="project.17.title">Watercolor desserts series</h2>
           <p class="project-card-meta" data-i18n="project.17.meta">Watercolor illustration</p>
         </div>
-        <span class="project-card-num">10</span>
       </div>
     </div>
       </div>
@@ -3909,37 +3838,21 @@ html:has(#testimonial-viewer[open]) {
 <div id="project-modal">
   <div class="modal-container">
     <header class="modal-header">
-      <div class="modal-num" id="m-num">01</div>
       <h1 class="modal-title" id="m-title">Draftt</h1>
     </header>
 
-    <div class="modal-layout">
-      <!-- Р›РµРІР°СЏ РєРѕР»РѕРЅРєР° СЃ РїР°СЂР°РјРµС‚СЂР°РјРё -->
-      <aside>
-        <ul class="modal-meta-list">
-          <li class="modal-meta-item">
-            <span class="modal-meta-label" data-i18n="modal.client">Client</span>
-            <span class="modal-meta-val" id="m-client">—</span>
-          </li>
-          <li class="modal-meta-item">
-            <span class="modal-meta-label" data-i18n="modal.role">Role</span>
-            <span class="modal-meta-val" id="m-role">—</span>
-          </li>
-          <li class="modal-meta-item">
-            <span class="modal-meta-label" data-i18n="modal.software">Software</span>
-            <span class="modal-meta-val" id="m-software">—</span>
-          </li>
-          <li class="modal-meta-item">
-            <span class="modal-meta-label" data-i18n="modal.year">Year</span>
-            <span class="modal-meta-val" id="m-year">2024</span>
-          </li>
-        </ul>
-      </aside>
-
-      <!-- РџСЂР°РІР°СЏ РєРѕР»РѕРЅРєР° СЃ РѕРїРёСЃР°РЅРёРµРј -->
-      <div class="modal-content-rich">
-        <div class="modal-desc-p" id="m-desc"></div>
-      </div>
+    <div class="modal-content-rich modal-project-summary">
+      <div class="modal-desc-p" id="m-desc"></div>
+      <dl class="modal-project-facts">
+        <div>
+          <dt data-i18n="modal.software">Software</dt>
+          <dd id="m-software">—</dd>
+        </div>
+        <div>
+          <dt data-i18n="modal.year">Year</dt>
+          <dd id="m-year">—</dd>
+        </div>
+      </dl>
     </div>
 
     <!-- Р—Р°РіР»СѓС€РєР° РіР»Р°РІРЅРѕРіРѕ С„РѕС‚Рѕ -->
@@ -4597,23 +4510,16 @@ function applyProjectLang() {
 function fillProjectModalCopy(card) {
   if (!card) return;
   lastOpenedProjectCard = card;
-  const id = card.getAttribute('data-project');
-  const ru = PROJECT_RU[id];
-  const mTitle = document.getElementById('m-title');
-  const mClient = document.getElementById('m-client');
-  const mRole = document.getElementById('m-role');
-  const mDesc = document.getElementById('m-desc');
-  if (siteLang === 'ru' && ru) {
-    if (mTitle) mTitle.textContent = ru.title;
-    if (mClient) mClient.textContent = ru.client;
-    if (mRole) mRole.textContent = ru.role;
-    if (mDesc) mDesc.innerHTML = ru.descHtml || '';
+  const ru = siteLang === 'ru' ? PROJECT_RU[card.dataset.project] : null;
+  document.getElementById('m-title').textContent = ru?.title || card.dataset.title || '';
+  const description = document.getElementById('m-desc');
+  if (ru?.descHtml) {
+    description.innerHTML = ru.descHtml;
   } else {
-    if (mTitle) mTitle.textContent = card.getAttribute('data-title') || '';
-    if (mClient) mClient.textContent = card.getAttribute('data-client') || '';
-    if (mRole) mRole.textContent = card.getAttribute('data-role') || '';
-    if (mDesc) mDesc.textContent = card.getAttribute('data-desc') || '';
+    description.textContent = ru?.desc || card.dataset.desc || '';
   }
+  document.getElementById('m-software').textContent = card.dataset.software || '—';
+  document.getElementById('m-year').textContent = card.dataset.year || '—';
 }
 
 function fitAboutToPhoto() {
@@ -4755,15 +4661,6 @@ function runWithoutGsap() {
     card.addEventListener('click', () => {
       if (!projectModal) return;
       if (PHONE_MQ.matches && casesSwipeMoved) return;
-      const set = (id, attr) => {
-        const node = document.getElementById(id);
-        if (node) node.textContent = card.getAttribute(attr) || '—';
-      };
-      set('m-title', 'data-title');
-      set('m-client', 'data-client');
-      set('m-role', 'data-role');
-      set('m-software', 'data-software');
-      set('m-year', 'data-year');
       fillProjectModalCopy(card);
       const mImg = document.getElementById('m-img');
       const imgUrl = card.getAttribute('data-img');
@@ -5102,13 +4999,6 @@ if (ring) {
 const modal = document.getElementById('project-modal');
 const closeBtn = document.getElementById('modal-close');
 
-const mNum = document.getElementById('m-num');
-const mTitle = document.getElementById('m-title');
-const mClient = document.getElementById('m-client');
-const mRole = document.getElementById('m-role');
-const mSoftware = document.getElementById('m-software');
-const mYear = document.getElementById('m-year');
-const mDesc = document.getElementById('m-desc');
 const mImg = document.getElementById('m-img');
 const mGallery = document.getElementById('m-gallery');
 const modalHeroWrap = document.querySelector('.modal-hero-img-wrap');
@@ -5643,20 +5533,10 @@ cards.forEach(card => {
     resetDesktopCursorState();
 
     const projectId = card.getAttribute('data-project');
-    const displayNum = card.closest('.project-card-wrapper')
-      ?.querySelector('.project-card-num')?.textContent?.trim();
     const title = card.getAttribute('data-title');
-    const client = card.getAttribute('data-client');
-    const role = card.getAttribute('data-role');
-    const software = card.getAttribute('data-software');
-    const year = card.getAttribute('data-year');
-    const desc = card.getAttribute('data-desc');
     const imgUrl = card.getAttribute('data-img');
 
-    mNum.textContent = displayNum || projectId;
     fillProjectModalCopy(card);
-    if (mSoftware) mSoftware.textContent = software || '—';
-    if (mYear) mYear.textContent = year || '—';
     mImg.src = portfolioSrc(imgUrl);
     setModalGallery(card, title);
     lockPageScroll();
@@ -5665,9 +5545,7 @@ cards.forEach(card => {
     if (touchModalMotion) {
       gsap.killTweensOf([
         modal,
-        '.modal-num',
         '.modal-title',
-        '.modal-meta-item',
         '.modal-content-rich',
         '.modal-gallery-img',
         '.draftt-gallery-item'
@@ -5676,9 +5554,7 @@ cards.forEach(card => {
       resetProjectModalScroll();
       showProjectCloseBtn(0);
       gsap.set([
-        '.modal-num',
         '.modal-title',
-        '.modal-meta-item',
         '.modal-content-rich',
         '.modal-gallery-img',
         '.draftt-gallery-item'
@@ -5703,16 +5579,11 @@ cards.forEach(card => {
       duration: 0.8,
       ease: "reveal"
     })
-    .fromTo(['.modal-num', '.modal-title'], {
+    .fromTo('.modal-title', {
       y: 40, opacity: 0
     }, {
       y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: "expo.out"
     }, "-=0.4")
-    .fromTo('.modal-meta-item', {
-      y: 20, opacity: 0
-    }, {
-      y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: "expo.out"
-    }, "-=0.3")
     .fromTo('.modal-content-rich', {
       y: 20, opacity: 0
     }, {
