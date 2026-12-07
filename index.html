@@ -4097,6 +4097,13 @@ const I18N = {
     'meta.description': 'Graphic designer portfolio — curated works in branding, editorial, and visual identity.',
     'meta.ogAlt': 'Want to get in touch?',
     'name.full': 'Dana Yeleuova',
+    'project.13.services': 'Logo Design, Illustration, Brand Identity, Business Card Design, Menu Design, Packaging Design, Sticker Design',
+    'project.15.services': 'Logo Design, Illustrations, Print Design (Flower Care), Sticker Design',
+    'project.16.services': 'Brand Identity, Print & Social Media Design, Logo Design, Gift Card Design, Business Card Design',
+    'project.17.services': 'Watercolor Illustration, Menu Design',
+    'project.19.services': 'Poster Design, Ticket Design, Event Map Design, Billboard Design',
+    'project.03.services': 'Logo Design, Brand Identity, Print Design, Merch Design, Membership Card Design, Welcome Card Design',
+    'project.06.services': 'Illustration, Character Design, Book Layout Design',
     'work.previous': 'Previous projects',
     'work.next': 'Next projects',
     'work.branding': 'Branding / Logos',
@@ -4239,6 +4246,13 @@ const I18N = {
     'meta.description': 'Портфолио графического дизайнера — брендинг, editorial и визуальная айдентика.',
     'meta.ogAlt': 'Хотите написать мне?',
     'name.full': 'Дана Елеуова',
+    'project.13.services': 'Дизайн логотипа, Иллюстрация, Айдентика бренда, Дизайн визитки, Дизайн меню, Дизайн упаковки, Дизайн стикеров',
+    'project.15.services': 'Дизайн логотипа, Иллюстрации, Принт-дизайн (памятка по уходу за цветами), Дизайн стикеров',
+    'project.16.services': 'Айдентика бренда, Принт-дизайн и дизайн для соцсетей, Дизайн логотипа, Дизайн подарочной карты, Дизайн визитки',
+    'project.17.services': 'Акварельная иллюстрация, Дизайн меню',
+    'project.19.services': 'Дизайн постеров, Дизайн билетов, Дизайн карты мероприятия, Дизайн билборда',
+    'project.03.services': 'Дизайн логотипа, Айдентика бренда, Принт-дизайн, Дизайн мерча, Дизайн клубной карты, Дизайн приветственной открытки',
+    'project.06.services': 'Иллюстрация, Дизайн персонажей, Вёрстка книги',
     'work.previous': 'Предыдущие работы',
     'work.next': 'Следующие работы',
     'work.branding': 'Брендинг / лого',
@@ -4508,6 +4522,12 @@ function updateLangToggle() {
   btn.setAttribute('aria-label', siteLang === 'en' ? t('nav.toRu') : t('nav.toEn'));
 }
 
+function projectHoverServices(card) {
+  const key = 'project.' + card.dataset.project + '.services';
+  const labels = I18N[siteLang][key] || card.dataset.role || '';
+  return labels.split(',').map((label) => label.trim()).filter(Boolean);
+}
+
 function applyProjectLang() {
   document.querySelectorAll('.project-card[data-project]').forEach((card) => {
     if (!card._enCopy) {
@@ -4539,7 +4559,7 @@ function applyProjectLang() {
     if (cat) cat.textContent = metaText;
     const services = card.querySelector('.project-card-overlay-services');
     if (services) {
-      services.innerHTML = role.split(',').map((s) => '<li>' + s.trim().replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>').join('');
+      services.innerHTML = projectHoverServices(card).map((label) => `<li>${escapeHtml(label)}</li>`).join('');
     }
   });
 }
@@ -4922,10 +4942,9 @@ cards.forEach((card) => {
 
   const title = card.getAttribute('data-title') || '';
   const year = card.getAttribute('data-year') || '';
-  const role = card.getAttribute('data-role') || '';
   const metaEl = card.closest('.project-card-wrapper')?.querySelector('.project-card-meta');
   const category = (metaEl?.textContent || '').split('·')[0].trim() || 'Project';
-  const services = role.split(',').map((s) => s.trim()).filter(Boolean);
+  const services = projectHoverServices(card);
 
   const tilt = document.createElement('div');
   tilt.className = 'project-card-tilt';
