@@ -2990,10 +2990,10 @@ body.project-modal-open .modal-close-btn--project::after {
 
 /* Desktop — всегда кастомный курсор, без системного pointer */
 @media (hover: hover) and (pointer: fine) {
-  html:not(.gsap-unavailable),
-  html:not(.gsap-unavailable) *,
-  html:not(.gsap-unavailable) *::before,
-  html:not(.gsap-unavailable) *::after {
+  html:not(.gsap-unavailable, :has(#project-search-dialog[open], #testimonial-viewer[open])),
+  html:not(.gsap-unavailable, :has(#project-search-dialog[open], #testimonial-viewer[open])) *,
+  html:not(.gsap-unavailable, :has(#project-search-dialog[open], #testimonial-viewer[open])) *::before,
+  html:not(.gsap-unavailable, :has(#project-search-dialog[open], #testimonial-viewer[open])) *::after {
     cursor: none !important;
   }
 }
@@ -3562,6 +3562,14 @@ html:has(#project-search-dialog[open]) {
   outline: 1px solid currentColor;
   outline-offset: -2px;
   border-radius: 50%;
+}
+html:has(#project-search-dialog[open], #testimonial-viewer[open]) body,
+#project-search-dialog::backdrop,
+#testimonial-viewer::backdrop {
+  cursor: default;
+}
+html:has(#project-search-dialog[open], #testimonial-viewer[open]) :is(#cursor-dot, #cursor-ring) {
+  visibility: hidden;
 }
 </style>
 </head>
