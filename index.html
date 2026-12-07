@@ -3429,6 +3429,113 @@ html:has(#testimonial-viewer[open]) {
     object-position: center;
   }
 }
+.project-search-strip {
+  max-width: 470px;
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+.project-search-strip label,
+#project-search-heading {
+  display: block;
+  margin-bottom: 8px;
+  font: 700 15px/1.3 'Libre Baskerville', serif;
+}
+.project-search-strip input,
+#project-search-query {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid rgba(57, 55, 55, .4);
+  border-radius: 999px;
+  color: #393737;
+  background: transparent;
+  cursor: text;
+  font: 16px/1.3 'Alice', serif;
+}
+.project-search-strip input::placeholder,
+#project-search-query::placeholder {
+  color: rgba(57, 55, 55, .55);
+}
+html:has(#project-search-dialog[open]) {
+  overflow: hidden;
+}
+#project-search-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(760px, calc(100% - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #393737;
+  cursor: default;
+  overscroll-behavior: contain;
+}
+#project-search-dialog::backdrop {
+  background: rgba(0, 0, 0, .66);
+}
+.project-search-close-row {
+  display: flex;
+  justify-content: flex-end;
+}
+.project-search-close {
+  padding: 10px 12px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #fcf6e4;
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+.project-search-panel {
+  background: #fcf6e4;
+  padding: clamp(14px, 4vw, 30px);
+  border-radius: 16px;
+}
+#project-search-status {
+  margin-top: 16px;
+}
+#project-search-results:not(:empty) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.project-search-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 0 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.project-search-result img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.project-search-result strong,
+.project-search-result span {
+  padding-inline: 10px;
+  overflow-wrap: anywhere;
+}
+.project-search-result span { font-size: 13px; }
+.project-search-result:focus-visible,
+.project-search-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
 </style>
 </head>
 <body>
@@ -3466,7 +3573,7 @@ html:has(#testimonial-viewer[open]) {
     <li class="nav-work-wrapper">
       <a href="#" id="work-nav-trigger" data-i18n="nav.work">Work</a>
       <ul class="work-dropdown" id="work-dropdown">
-        <li class="work-dropdown-label" data-i18n="work.branding">Branding / Logos</li>
+        <li class="work-dropdown-label" data-i18n="work.branding">Branding/Logo design</li>
         <li><a href="#" data-project-target="03">Athena</a></li>
         <li><a href="#" data-project-target="16">Fleur Ballet</a></li>
         <li><a href="#" data-project-target="15">Shades of Bloom</a></li>
@@ -3518,9 +3625,24 @@ html:has(#testimonial-viewer[open]) {
        РЎР•РўРљРђ РџР РћР•РљРўРћР’ (РљР»РёРє РѕС‚РєСЂС‹РІР°РµС‚ РїСЂРѕРµРєС‚)
        в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ -->
   <main id="grid">
+    <div class="project-search-strip" id="project-search-strip" hidden>
+      <label for="project-search" data-i18n="search.label">Search what you want</label>
+      <input type="text" inputmode="search" enterkeyhint="search" id="project-search" autocomplete="off" placeholder="e.g. business card design" data-i18n-placeholder="search.example" aria-haspopup="dialog" aria-controls="project-search-dialog"/>
+    </div>
+    <dialog id="project-search-dialog" aria-labelledby="project-search-heading">
+      <form method="dialog" class="project-search-close-row">
+        <button type="submit" class="project-search-close" data-i18n="modal.close">Close</button>
+      </form>
+      <div class="project-search-panel">
+        <label id="project-search-heading" for="project-search-query" data-i18n="search.label">Search what you want</label>
+        <input type="text" inputmode="search" enterkeyhint="search" id="project-search-query" autocomplete="off" placeholder="e.g. business card design" data-i18n-placeholder="search.example" autofocus/>
+        <p id="project-search-status" role="status"></p>
+        <div id="project-search-results"></div>
+      </div>
+    </dialog>
     <section class="work-group" id="branding" aria-labelledby="branding-title">
       <header class="work-group-header">
-        <h2 id="branding-title" data-i18n="work.branding">Branding / Logos</h2>
+        <h2 id="branding-title" data-i18n="work.branding">Branding/Logo design</h2>
         <div class="work-group-controls" hidden>
           <button type="button" class="work-arrow" data-step="-1" aria-controls="branding-projects" aria-label="Previous projects" data-i18n-aria="work.previous">←</button>
           <button type="button" class="work-arrow" data-step="1" aria-controls="branding-projects" aria-label="Next projects" data-i18n-aria="work.next">→</button>
@@ -4106,7 +4228,11 @@ const I18N = {
     'project.06.services': 'Illustration, Character Design, Book Layout Design',
     'work.previous': 'Previous projects',
     'work.next': 'Next projects',
-    'work.branding': 'Branding / Logos',
+    'work.branding': 'Branding/Logo design',
+    'search.label': 'Search what you want',
+    'search.example': 'e.g. business card design',
+    'search.none': 'No projects found',
+    'search.empty': 'Enter a keyword to find projects',
     'work.event-print': 'Print Design for Events',
     'project.19.meta': 'Festival print design',
     'project.19.alt': 'Type Shift festival poster mockup',
@@ -4256,6 +4382,10 @@ const I18N = {
     'work.previous': 'Предыдущие работы',
     'work.next': 'Следующие работы',
     'work.branding': 'Брендинг / лого',
+    'search.label': 'Поиск по кейсам',
+    'search.example': 'например дизайн визиток',
+    'search.none': 'Кейсы не найдены',
+    'search.empty': 'Введи ключевое слово, чтобы найти кейсы',
     'work.event-print': 'Принт-дизайны для ивентов',
     'project.19.meta': 'Принт-дизайн для фестиваля',
     'project.19.alt': 'Мокап постера фестиваля Type Shift',
@@ -4633,6 +4763,10 @@ function applyLang(fromUser) {
     el.setAttribute('aria-label', t(el.dataset.i18nAria));
   });
 
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+
   const aboutLabel = document.querySelector('.about-read-more-label');
   const aboutBox = document.getElementById('about-text-collapsible');
   if (aboutLabel && aboutBox) {
@@ -4660,6 +4794,89 @@ function applyLang(fromUser) {
   if (fromUser) document.dispatchEvent(new CustomEvent('site-langchange'));
 }
 
+function initProjectSearch() {
+  const dialog = document.getElementById('project-search-dialog');
+  if (typeof dialog.showModal !== 'function') return;
+
+  const strip = document.getElementById('project-search-strip');
+  const input = document.getElementById('project-search');
+  const query = document.getElementById('project-search-query');
+  const results = document.getElementById('project-search-results');
+  const status = document.getElementById('project-search-status');
+  const cards = [...document.querySelectorAll('#grid .project-card[data-project]')];
+  const projects = [...new Map(cards.map((card) => [card.dataset.project, card])).values()];
+  strip.hidden = false;
+
+  function normalize(value) {
+    return value.toLowerCase().replace(/ё/g, 'е')
+      .replace(/визит[а-я]*/g, 'визит')
+      .replace(/[^a-zа-я0-9]+/g, ' ').trim();
+  }
+
+  function renderResults() {
+    input.value = query.value;
+    const words = normalize(query.value).split(' ').filter(Boolean);
+    const matches = words.length ? projects.filter((card) => {
+      const id = card.dataset.project;
+      const key = 'project.' + id + '.services';
+      const text = normalize([
+        card.dataset.title, card._enCopy?.title, PROJECT_RU[id]?.title,
+        I18N.en[key] || card._enCopy?.role, I18N.ru[key] || PROJECT_RU[id]?.role,
+        projectHoverServices(card).join(' ')
+      ].filter(Boolean).join(' '));
+      return words.every((word) => text.includes(word));
+    }) : [];
+
+    status.textContent = t(words.length ? 'search.none' : 'search.empty');
+    status.hidden = matches.length > 0;
+    results.replaceChildren(...matches.map((card) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'project-search-result';
+      const image = document.createElement('img');
+      const thumbnail = card.querySelector('.project-img');
+      image.src = thumbnail.currentSrc || thumbnail.src;
+      image.alt = '';
+      const title = document.createElement('strong');
+      title.textContent = card.dataset.title;
+      const services = document.createElement('span');
+      services.textContent = projectHoverServices(card).join(' · ');
+      button.append(image, title, services);
+      button.addEventListener('click', () => {
+        dialog.close();
+        casesSwipeMoved = false;
+        card.click();
+      });
+      return button;
+    }));
+  }
+
+  function openSearch() {
+    if (dialog.open) return;
+    query.value = input.value;
+    renderResults();
+    dialog.showModal();
+    query.setSelectionRange(query.value.length, query.value.length);
+  }
+
+  input.addEventListener('input', (event) => {
+    if (!event.isComposing && input.value.trim()) openSearch();
+  });
+  input.addEventListener('compositionend', () => {
+    if (input.value.trim()) openSearch();
+  });
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.isComposing) openSearch();
+  });
+  query.addEventListener('input', renderResults);
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  document.addEventListener('site-langchange', () => {
+    if (dialog.open) renderResults();
+  });
+}
+
 function setSiteLang(lang) {
   if (lang !== 'en' && lang !== 'ru') return;
   if (lang === siteLang) return;
@@ -4668,7 +4885,10 @@ function setSiteLang(lang) {
   applyLang(true);
 }
 
+const PHONE_MQ = window.matchMedia('(max-width: 767px)');
+let casesSwipeMoved = false;
 applyLang(false);
+initProjectSearch();
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => fitAboutToPhoto());
 }
@@ -4913,12 +5133,10 @@ function resetDesktopCursorState() {
    3. PROJECT CARDS — Kenes hover (blur + details) + 3D tilt
 ─────────────────────────────────────────────────────────────────────────── */
 const cards = document.querySelectorAll('.project-card');
-const PHONE_MQ = window.matchMedia('(max-width: 767px)');
 const IPAD_MQ = window.matchMedia('(min-width: 768px) and (max-width: 1366px)');
 const TABLET_MQ = window.matchMedia('(max-width: 1366px)');
 const FINE_CARD_MQ = window.matchMedia('(hover: hover) and (pointer: fine)');
 const CARD_REDUCED_MQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-let casesSwipeMoved = false;
 let casesSwipeStartX = 0;
 
 function isTabletCardColorMode() {
