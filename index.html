@@ -1029,33 +1029,23 @@ body.project-modal-open nav {
   transition: opacity 0.5s ease;
 }
 
-.project-card-rest,
-.project-card-hover{
+.project-card-rest{
   position: absolute;
   inset: 0;
   z-index: 3;
   padding: 22px 24px;
   pointer-events: none;
-}
-
-.project-card-rest{
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  opacity: 1;
-  transition: opacity 0.5s ease;
 }
-
 .project-card-hover{
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  margin-top: 8px;
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transform: translateY(4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
-
 .project-card-overlay-title{
   font-family: 'Libre Baskerville', serif;
   font-size: clamp(16px, 1.5vw, 22px);
@@ -1064,7 +1054,7 @@ body.project-modal-open nav {
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: #fff;
-  max-width: 70%;
+  max-width: 100%;
 }
 
 .project-card-overlay-year{
@@ -1082,14 +1072,10 @@ body.project-modal-open nav {
   color: rgba(255,255,255,0.55);
 }
 
-.project-card-hover .project-card-overlay-title{
-  max-width: 100%;
-  margin-top: 8px;
-}
 
 .project-card-overlay-services{
   list-style: none;
-  margin-top: 16px;
+  margin-top: 8px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1114,11 +1100,7 @@ body.project-modal-open nav {
   }
   .project-card:hover .project-card-shade,
   .project-card:focus-visible .project-card-shade{
-    opacity: 0.9;
-  }
-  .project-card:hover .project-card-rest,
-  .project-card:focus-visible .project-card-rest{
-    opacity: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,.68), rgba(0,0,0,.08) 80%);
   }
   .project-card:hover .project-card-hover,
   .project-card:focus-visible .project-card-hover{
@@ -1160,12 +1142,6 @@ body.project-modal-open nav {
   color: #777;
   letter-spacing: 0.05em;
   margin-top: 4px;
-}
-.project-card-num {
-  font-family: 'Libre Baskerville', serif;
-  font-size: 11px;
-  color: #444;
-  font-weight: 700;
 }
 
 /* Contact nav scrolls to footer (#contact) */
@@ -1390,27 +1366,15 @@ body.project-modal-open:has(#artist-modal.project-modal--site) .modal-close-btn-
 body.project-modal-open:has(#education-modal.project-modal--site) .modal-close-btn--project::after {
   background: #191919;
 }
-#project-modal.project-modal--site .modal-num,
 #project-modal.project-modal--site .modal-title,
-#project-modal.project-modal--site .modal-meta-val,
 #project-modal.project-modal--site .modal-content-rich,
 #project-modal.project-modal--site .modal-desc-p,
 #project-modal.project-modal--site #m-software,
 #project-modal.project-modal--site #m-year,
-#artist-modal.project-modal--site .modal-num,
 #artist-modal.project-modal--site .modal-title,
 #artist-modal.project-modal--site .artist-modal-intro,
 #artist-modal.project-modal--site .artist-section-title {
   color: #393737;
-}
-#project-modal.project-modal--site .modal-meta-label {
-  color: #666;
-}
-#project-modal.project-modal--site .modal-meta-list {
-  border-top-color: var(--rule);
-}
-#project-modal.project-modal--site .modal-meta-item {
-  border-bottom-color: var(--rule-soft);
 }
 .modal-close-btn {
   background: none;
@@ -1476,13 +1440,6 @@ body.project-modal-open .modal-close-btn--project::after {
 .modal-header {
   margin-bottom: 60px;
 }
-.modal-num {
-  font-family: 'Libre Baskerville', serif;
-  font-size: 14px;
-  color: inherit;
-  font-weight: 700;
-  margin-bottom: 12px;
-}
 .modal-title {
   font-family: 'Libre Baskerville', serif;
   font-size: clamp(40px, 6vw, 80px);
@@ -1490,42 +1447,20 @@ body.project-modal-open .modal-close-btn--project::after {
   text-transform: uppercase;
   line-height: 1;
 }
-.modal-layout {
+.modal-project-summary {
+  max-width: 720px;
+}
+.modal-project-facts {
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 80px;
-  align-items: start;
+  gap: 12px;
+  margin: 0 0 30px;
 }
-.modal-meta-list {
-  list-style: none;
-  border-top: 1px solid var(--rule-on-dark);
+.modal-project-facts dt {
+  font-size: .75em;
+  font-weight: 700;
 }
-.modal-meta-item {
-  display: grid;
-  grid-template-columns: minmax(72px, auto) minmax(0, 1fr);
-  gap: 20px 32px;
-  align-items: start;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--rule-on-dark-soft);
-  font-size: 13px;
-}
-.modal-meta-item:last-child {
-  border-bottom: none;
-}
-.modal-meta-label {
-  color: #666;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  flex-shrink: 0;
-  padding-top: 2px;
-}
-.modal-meta-val {
-  font-weight: 500;
-  text-align: right;
-  line-height: 1.45;
-  min-width: 0;
-  justify-self: end;
-  max-width: 100%;
+.modal-project-facts dd {
+  margin: 0;
 }
 .modal-content-rich {
   font-size: 18px;
@@ -2385,16 +2320,8 @@ body.project-modal-open .modal-close-btn--project::after {
   #project-modal {
     padding: 96px var(--page-gutter) 64px;
   }
-  .modal-layout {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
   .modal-header {
     margin-bottom: 40px;
-  }
-  .modal-meta-val {
-    text-align: left;
-    justify-self: start;
   }
   .modal-hero-img-wrap {
     margin: 40px 0;
@@ -2762,7 +2689,7 @@ body.project-modal-open .modal-close-btn--project::after {
     word-break: break-word;
   }
   .brand-level {
-    padding: 64px var(--page-gutter) 56px;
+    padding: 64px var(--page-gutter) max(132px, 19svh);
   }
   .brand-level-title {
     font-size: clamp(24px, 7vw, 36px);
@@ -2786,11 +2713,6 @@ body.project-modal-open .modal-close-btn--project::after {
   }
   .modal-header {
     margin-bottom: 32px;
-  }
-  .modal-meta-item {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    padding: 16px 0;
   }
   .modal-content-rich {
     font-size: 16px;
@@ -2975,10 +2897,6 @@ body.project-modal-open .modal-close-btn--project::after {
   #education-modal {
     padding: 100px var(--page-gutter) 64px;
   }
-  .modal-layout {
-    grid-template-columns: minmax(200px, 1fr) 1.35fr;
-    gap: 52px;
-  }
   .modal-gallery {
     grid-template-columns: repeat(2, 1fr);
     gap: 22px;
@@ -3106,6 +3024,544 @@ html[lang="ru"] .nav-logo,
 html[lang="ru"] #loader-name {
   font-family: 'Libre Baskerville', serif !important;
 }
+/* Portfolio homepage */
+#main-wrapper {
+  padding-top: 0;
+}
+#hero {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+nav.is-over-hero {
+  background: linear-gradient(rgba(25, 20, 17, .65), transparent);
+}
+nav.is-over-hero .nav-logo,
+nav.is-over-hero .nav-links > li > a,
+nav.is-over-hero .nav-lang-toggle {
+  color: #fcf6e4;
+}
+nav.is-over-hero .nav-links > li > a::after,
+nav.is-over-hero .nav-lang-opt.is-active::after {
+  background: #fcf6e4;
+}
+.hero-banner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #e8e0d0;
+}
+.hero-banner picture {
+  position: absolute;
+  inset: 0;
+}
+.hero-banner-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-banner-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-banner-name {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: radial-gradient(ellipse at center, rgba(25, 20, 17, .14), transparent 70%);
+  color: #fffaf0;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .6);
+  text-align: center;
+  font: 700 clamp(28px, 6vw, 88px)/1.07 'Libre Baskerville', serif;
+  letter-spacing: -.045em;
+  pointer-events: none;
+}
+.hero-banner-toggle {
+  z-index: 1;
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 20px;
+  background: #fcf6e4;
+  color: #393737;
+  font: inherit;
+  cursor: pointer;
+}
+.home-section {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: clamp(36px, 7vw, 88px) var(--page-gutter, 48px);
+}
+.home-section h1,
+.home-section h2 {
+  font-family: 'Libre Baskerville', serif;
+  font-weight: 400;
+  font-size: clamp(26px, 4vw, 52px);
+  line-height: 1.2;
+}
+.home-section p {
+  max-width: 55ch;
+  margin: 14px auto 0;
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.55;
+}
+.home-intro,
+.home-clients,
+.home-testimonials {
+  text-align: center;
+}
+.home-testimonials {
+  padding-bottom: 0;
+}
+.home-clients {
+  padding-bottom: 0;
+}
+.brand-level-email {
+  display: inline-grid;
+  place-items: center;
+  min-height: 48px;
+  max-width: 100%;
+  margin-top: 22px;
+  padding: 12px clamp(18px, 4vw, 36px);
+  border: 1px solid #393737;
+  border-radius: 999px;
+  background: #393737;
+  color: #fcf6e4;
+  font-size: clamp(16px, 2vw, 20px);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.brand-level-email:hover {
+  background: #fcf6e4;
+  color: #393737;
+}
+.about-resource-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 800px;
+  margin: clamp(24px, 5vw, 56px) auto 0;
+}
+.about-resource {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 66px;
+  padding: 14px clamp(16px, 3vw, 28px);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: #e8e0d0;
+  color: #393737;
+  font: 400 clamp(16px, 2vw, 21px)/1.3 'Alice', serif;
+  text-align: left;
+  cursor: pointer;
+}
+.about-resource:hover { background: #e0d5c1; }
+.about-resource:focus-visible,
+.brand-level-email:focus-visible {
+  outline: 2px solid #393737;
+  outline-offset: 4px;
+}
+#contact .brand-level-socials .social-icon-link {
+  width: auto;
+  height: auto;
+  padding: 8px;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+/* Horizontal work collections */
+#grid {
+  display: block;
+  padding: 8px var(--page-gutter, 48px) clamp(28px, 6vw, 72px);
+}
+.work-group + .work-group {
+  margin-top: clamp(24px, 4vw, 48px);
+}
+.work-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.work-group-header h2 {
+  font: 700 clamp(17px, 2.4vw, 26px)/1.25 'Libre Baskerville', serif;
+  overflow-wrap: anywhere;
+}
+.work-group-controls:not([hidden]) {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+.work-arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid #393737;
+  border-radius: 50%;
+  color: #fcf6e4;
+  background: #393737;
+  cursor: pointer;
+  font: 700 28px/1 system-ui, sans-serif;
+}
+.work-arrow:hover:not([aria-disabled="true"]) {
+  background: #5a5146;
+}
+.work-arrow[aria-disabled="true"] { opacity: .35; cursor: default; }
+.work-arrow:focus-visible, .work-track:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.work-track {
+  display: flex;
+  gap: clamp(12px, 2vw, 24px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding: 8px 0;
+  scrollbar-width: none;
+}
+.work-track::-webkit-scrollbar {
+  display: none;
+}
+.work-track .project-card-wrapper {
+  flex: 0 0 54%;
+  min-width: 0;
+  opacity: 1;
+  transform: none;
+  scroll-snap-align: start;
+}
+.work-track .project-card {
+  aspect-ratio: 16 / 10;
+}
+.work-track .project-card-title {
+  overflow-wrap: anywhere;
+}
+.work-empty {
+  height: clamp(54px, 9vw, 96px);
+  margin-top: 12px;
+  border: 1px dashed var(--rule);
+  border-radius: 14px;
+}
+.home-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 22px);
+  margin-top: clamp(18px, 3vw, 36px);
+}
+.home-slots--testimonial {
+  --review-gap: clamp(10px, 2vw, 22px);
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: max(174px, calc((100% - 2 * var(--review-gap)) / 3));
+  gap: var(--review-gap);
+  max-width: 840px;
+  margin-inline: auto;
+  padding: 3px 3px 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 3px;
+  scrollbar-width: thin;
+}
+.testimonial-image {
+  display: block;
+  scroll-snap-align: start;
+  cursor: zoom-in;
+}
+.testimonial-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+html:has(#testimonial-viewer[open]) {
+  overflow: hidden;
+}
+#testimonial-viewer {
+  position: fixed;
+  inset: 0;
+  width: min(calc(80dvh + 36px), calc(100vw - 16px));
+  max-width: none;
+  max-height: 100dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+#testimonial-viewer::backdrop {
+  background: rgba(0, 0, 0, .66);
+}
+.testimonial-viewer-close {
+  display: block;
+  margin: 0 0 8px auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: #fcf6e4;
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+.testimonial-viewer-close:hover,
+.testimonial-viewer-close:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#testimonial-viewer img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: calc(100dvh - 76px);
+  height: auto;
+  object-fit: contain;
+}
+.home-slots--logo {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 820px;
+  margin-inline: auto;
+}
+.client-logo-filters {
+  position: absolute;
+  pointer-events: none;
+}
+.home-slots--logo {
+  list-style: none;
+}
+.home-slots--logo li {
+  position: relative;
+  aspect-ratio: 2 / 1;
+}
+.client-logo {
+  position: absolute;
+  inset: 9% 8%;
+  width: 84%;
+  height: 82%;
+  object-fit: contain;
+  filter: url(#logo-ink);
+}
+.client-logo--large {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.12);
+}
+.client-logo--tones {
+  filter: url(#logo-ink-tones);
+}
+@media (max-width: 767px) {
+  .work-track .project-card-wrapper { flex-basis: 82%; }
+  .home-slots--logo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-resource-grid { grid-template-columns: minmax(0, 1fr); }
+}
+#m-gallery .gallery-image-row,
+#m-gallery .draftt-gallery-item--pair .draftt-gallery-media {
+  display: flex;
+  gap: clamp(6px, 1.15vw, 14px);
+}
+#m-gallery .gallery-image-row > figure,
+#m-gallery .draftt-gallery-item--pair img {
+  flex: var(--gallery-image-ratio, 1) 1 0px;
+  min-width: 0;
+}
+#m-gallery .gallery-image-row img,
+#m-gallery .draftt-gallery-item--pair img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+#m-gallery .gallery-portrait-pair > figure {
+  flex: 1 1 0px;
+}
+#m-gallery .gallery-portrait-pair img {
+  aspect-ratio: 3 / 4;
+}
+#m-gallery .gallery-portrait-pair > figure:first-child img {
+  object-position: right center;
+}
+#m-gallery .gallery-portrait-pair > figure:last-child img {
+  object-position: left center;
+}
+#m-gallery .gallery-portrait-fill.gallery-portrait-pair > figure img {
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width: 767px) {
+  #m-gallery .gallery-row-with-portrait,
+  #m-gallery .gallery-portrait-pair,
+  #m-gallery .draftt-gallery-item--pair .gallery-media-with-portrait {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  #m-gallery .gallery-row-with-portrait > figure,
+  #m-gallery .gallery-media-with-portrait img {
+    flex: none;
+  }
+  #m-gallery .gallery-row-with-portrait img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
+  }
+}
+.project-search-strip {
+  max-width: 470px;
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+.project-search-strip label,
+#project-search-heading {
+  display: block;
+  margin-bottom: 8px;
+  font: 700 15px/1.3 'Libre Baskerville', serif;
+}
+.project-search-strip input,
+#project-search-query {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid rgba(57, 55, 55, .4);
+  border-radius: 999px;
+  color: #393737;
+  background: transparent;
+  cursor: text;
+  font: 16px/1.3 'Alice', serif;
+}
+.project-search-strip input::placeholder,
+#project-search-query::placeholder {
+  color: rgba(57, 55, 55, .55);
+}
+html:has(#project-search-dialog[open]) {
+  overflow: hidden;
+}
+#project-search-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(760px, calc(100% - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #393737;
+  cursor: default;
+  overscroll-behavior: contain;
+}
+#project-search-dialog::backdrop {
+  background: rgba(0, 0, 0, .66);
+}
+.project-search-close-row {
+  display: flex;
+  justify-content: flex-end;
+}
+.project-search-close {
+  padding: 10px 12px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #fcf6e4;
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+.project-search-panel {
+  background: #fcf6e4;
+  padding: clamp(14px, 4vw, 30px);
+  border-radius: 16px;
+}
+#project-search-status {
+  margin-top: 16px;
+}
+#project-search-results:not(:empty) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.project-search-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 0 0 10px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.project-search-result img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.project-search-result strong,
+.project-search-result span {
+  padding-inline: 10px;
+  overflow-wrap: anywhere;
+}
+.project-search-result span { font-size: 13px; }
+.project-search-result:focus-visible,
+.project-search-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+#contact .brand-level-title,
+#contact .brand-level-socials {
+  opacity: 1;
+  transform: none;
+}
+.testimonial-viewer-stage {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: clamp(2px, 1vw, 12px);
+}
+.testimonial-viewer-arrow {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #fcf6e4;
+  font: 700 28px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.testimonial-viewer-arrow:hover,
+.testimonial-viewer-arrow:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: -2px;
+  border-radius: 50%;
+}
 </style>
 </head>
 <body>
@@ -3130,7 +3586,7 @@ html[lang="ru"] #loader-name {
 <!-- в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ
      РќРђР’РР“РђР¦РРЇ
      в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ -->
-<nav>
+<nav class="is-over-hero">
   <div class="nav-logo">Dana Yeleuova</div>
   <ul class="nav-links" id="nav-menu">
     <li class="nav-lang-item">
@@ -3143,16 +3599,20 @@ html[lang="ru"] #loader-name {
     <li class="nav-work-wrapper">
       <a href="#" id="work-nav-trigger" data-i18n="nav.work">Work</a>
       <ul class="work-dropdown" id="work-dropdown">
-        <li class="work-dropdown-label" data-i18n="nav.branding">Branding</li>
-        <li><a href="#" data-project-target="18">Malu Bakery</a></li>
-        <li><a href="#" data-project-target="14">FIORA</a></li>
-        <li><a href="#" data-project-target="15">Shades of Bloom</a></li>
-        <li><a href="#" data-project-target="16">Fleur Ballet</a></li>
-        <li><a href="#" data-project-target="13">Matcha Verde</a></li>
+        <li class="work-dropdown-label" data-i18n="work.branding">Branding/Logo design</li>
         <li><a href="#" data-project-target="03">Athena</a></li>
-        <li class="work-dropdown-label" data-i18n="nav.illustration">Illustration</li>
-        <li><a href="#" data-project-target="17" data-i18n="project.17.title">Watercolor desserts series</a></li>
+        <li><a href="#" data-project-target="16">Fleur Ballet</a></li>
+        <li><a href="#" data-project-target="15">Shades of Bloom</a></li>
+        <li class="work-dropdown-label" data-i18n="work.event-print">Print Design for Events</li>
+        <li><a href="#" data-project-target="19">Type Shift</a></li>
+        <li class="work-dropdown-label" data-i18n="work.cafe-menus">Café Menus</li>
+        <li><a href="#" data-project-target="13">Matcha Verde</a></li>
+        <li><a href="#" data-project-target="18">Malu Bakery</a></li>
+        <li><a href="#" data-work-group="cafe-menus" data-project-target="17" data-i18n="project.17.title">Watercolor desserts series</a></li>
+        <li class="work-dropdown-label" data-i18n="work.book-brand-illustration">Book and Brand Illustration</li>
+        <li><a href="#" data-work-group="book-brand-illustration" data-project-target="17" data-i18n="project.17.title">Watercolor desserts series</a></li>
         <li><a href="#" data-project-target="06">This Is Me</a></li>
+        <li><a href="#" data-project-target="14">FIORA</a></li>
       </ul>
     </li>
     <li><a href="#" id="about-nav-trigger" data-i18n="nav.about">About</a></li>
@@ -3169,164 +3629,53 @@ html[lang="ru"] #loader-name {
 <div id="main-wrapper">
   
   <!-- HERO РЎР•РљР¦РРЇ -->
-  <section id="hero">
-    <div class="hero-inner">
-      <div class="hero-text">
-        <div class="hero-title-wrap">
-          <h1 class="hero-title">
-            <span class="hero-title-lead">
-              <span data-i18n="hero.lead">Let me elevate your</span><span class="hero-your" data-i18n="hero.your"></span>
-            </span>
-            <span class="hero-rotate" aria-live="polite">
-              <span class="hero-rotate-word">caffe</span>
-            </span>
-            <span class="hero-brand" data-i18n="hero.brand">brand.</span>
-          </h1>
-        </div>
-        <div class="hero-subtitle-wrap">
-          <p class="hero-subtitle">
-            <button class="cat-link hero-cat-item" data-scroll-to="about" data-i18n="hero.dana">DANA</button>
-            <span class="hero-cat-sep">|</span>
-            <button class="cat-link hero-cat-item" data-scroll-to="graphic-designer" data-i18n="hero.gd">Graphic Designer</button>
-            <span class="hero-cat-sep">|</span>
-            <button class="cat-link hero-cat-item" data-scroll-to="illustrator" data-i18n="hero.illustrator">Illustrator</button>
-          </p>
-        </div>
-      </div>
+  <section id="hero" aria-labelledby="hero-banner-name">
+    <div class="hero-banner">
+      <picture>
+        <source media="(max-width: 767px)" srcset="homepage/postcard-mobile-poster.webp"/>
+        <img class="hero-banner-poster" src="homepage/postcard-loop-poster.webp" alt="" fetchpriority="high"/>
+      </picture>
+      <template id="hero-motion">
+        <video class="hero-banner-video" data-desktop-src="homepage/postcard-loop.mp4" data-mobile-src="homepage/postcard-mobile.mp4" muted loop playsinline hidden aria-hidden="true"></video>
+        <button class="hero-banner-toggle" type="button" hidden data-i18n="hero.pause">Pause animation</button>
+      </template>
+      <p class="hero-banner-name" id="hero-banner-name">Dana Does Design</p>
     </div>
+  </section>
+  <section class="home-section home-intro">
+    <h1 id="home-intro-title" data-i18n="home.greeting">Hi, I’m Dana Yeleuova</h1>
+    <p data-i18n="home.intro">I’m a graphic designer with a university degree and a drive to create. I’ve worked with clients around the world for nearly three years. My clients trust my creative vision to help their brands leave a lasting impression.</p>
   </section>
 
   <!-- в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ
        РЎР•РўРљРђ РџР РћР•РљРўРћР’ (РљР»РёРє РѕС‚РєСЂС‹РІР°РµС‚ РїСЂРѕРµРєС‚)
        в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ -->
   <main id="grid">
-    <header class="section-intro" id="cat-graphic-designer">
-      <h2 class="section-intro-title" data-i18n="branding.title">Branding</h2>
-      <p class="section-intro-text"><span class="section-intro-line" data-i18n="branding.intro1">Explore a selection of my branding projects: from logo systems and visual identities to packaging, print materials, social media design.</span><br/><span data-i18n="branding.intro2">All created to help businesses communicate clearly and build a consistent visual presence :)</span></p>
-    </header>
-    <div class="section-cases" id="branding-cases">
-    <!-- ══ КАРТОЧКА 1 — Malu Bakery ══ -->
-    <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="18"
-               data-title="Malu Bakery"
-               data-client="PERSONAL PROJECT"
-               data-role="Illustration, Print &amp; Visual Design"
-               data-software="Procreate, Illustrator, Figma, InDesign"
-               data-year="2026"
-               data-img="malu/post-15.webp"
-               data-gallery="portfolio"
-               data-desc="Malu Bakery is a cozy little bakery concept built around the feeling of homemade pastries, warm mornings and tiny everyday joys. For Malu, I created the visual identity, logo, series of hand-drawn illustrations &amp; a small collection of print designs, with a little mouse baker at the heart of the brand. Warm colors, hand-drawn details and a fresh pastries — everything is meant to feel friendly, imperfect and homemade.">
-        <img class="project-img"
-             src="malu/post-15.webp"
-             alt="Malu Bakery — brand identity" data-i18n-alt="project.18.alt"/>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">Malu Bakery</h2>
-          <p class="project-card-meta" data-i18n="project.18.meta">Bakery</p>
-        </div>
-        <span class="project-card-num">01</span>
-      </div>
+    <div class="project-search-strip" id="project-search-strip" hidden>
+      <label for="project-search" data-i18n="search.label">Search what you want</label>
+      <input type="text" inputmode="search" enterkeyhint="search" id="project-search" autocomplete="off" placeholder="e.g. business card design" data-i18n-placeholder="search.example" aria-haspopup="dialog" aria-controls="project-search-dialog"/>
     </div>
-
-    <!-- ══ КАРТОЧКА 2 — FIORA ══ -->
-    <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="14"
-               data-title="FIORA"
-               data-client="FIORA flower shop"
-               data-role="Illustrator, Print designer, Maskot design, Brand Identity"
-               data-software="Procreate, Figma, InDesign"
-               data-year="2026"
-               data-img="FIORA/post-14.webp"
-               data-gallery="portfolio"
-               data-desc="FIORA is a flower shop that speaks with their cute visuals and their cartoonish character — flower bunny. The project includes a full visual identity system for a boutique flower shop with a soft coquette aesthetic and a bunny mascot. Deliverables include logo design, mascot illustration, packaging, printed materials, social media templates, in-store graphics, and seasonal campaign assets. The goal is to create a sweet, memorable, and emotionally warm brand experience across both physical and digital touchpoints.">
-        <img class="project-img"
-             src="FIORA/post-14.webp"
-             alt="FIORA — flower shop brand identity" data-i18n-alt="project.14.alt"/>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">FIORA</h2>
-          <p class="project-card-meta" data-i18n="project.14.meta">Flower shop</p>
-        </div>
-        <span class="project-card-num">02</span>
+    <dialog id="project-search-dialog" aria-labelledby="project-search-heading">
+      <form method="dialog" class="project-search-close-row">
+        <button type="submit" class="project-search-close" data-i18n="modal.close">Close</button>
+      </form>
+      <div class="project-search-panel">
+        <label id="project-search-heading" for="project-search-query" data-i18n="search.label">Search what you want</label>
+        <input type="text" inputmode="search" enterkeyhint="search" id="project-search-query" autocomplete="off" placeholder="e.g. business card design" data-i18n-placeholder="search.example" autofocus/>
+        <p id="project-search-status" role="status"></p>
+        <div id="project-search-results"></div>
       </div>
-    </div>
-
-    <!-- ══ КАРТОЧКА 2 — Shades of Bloom ══ -->
-    <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="15"
-               data-title="Shades of Bloom"
-               data-client="Shades of Bloom"
-               data-role="Brand Identity, Illustrations, Print designs"
-               data-software="Procreate, Figma, InDesign"
-               data-year="2026"
-               data-img="Bloom/post-14.webp"
-               data-gallery="portfolio"
-               data-desc="A small branding project for Shades of Bloom — a beautiful farm-grown flower brand specialising in seasonal blooms and dahlias. I discovered the founder’s bouquets through Reels and immediately felt inspired to create a visual identity that would reflect their softness, charm and handmade character. As a brand owner didn't have any designer from the start, it was created practically from the scratch through a collaborative briefing and with love &lt;3">
-        <img class="project-img"
-             src="Bloom/post-14.webp"
-             alt="Shades of Bloom — flower brand identity" data-i18n-alt="project.15.alt"/>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">Shades of Bloom</h2>
-          <p class="project-card-meta" data-i18n="project.15.meta">Flower farm</p>
+    </dialog>
+    <section class="work-group" id="branding" aria-labelledby="branding-title">
+      <header class="work-group-header">
+        <h2 id="branding-title" data-i18n="work.branding">Branding/Logo design</h2>
+        <div class="work-group-controls" hidden>
+          <button type="button" class="work-arrow" data-step="-1" aria-controls="branding-projects" aria-label="Previous projects" data-i18n-aria="work.previous">←</button>
+          <button type="button" class="work-arrow" data-step="1" aria-controls="branding-projects" aria-label="Next projects" data-i18n-aria="work.next">→</button>
         </div>
-        <span class="project-card-num">03</span>
-      </div>
-    </div>
-
-    <!-- ══ КАРТОЧКА 3 — Fleur Ballet ══ -->
-    <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="16"
-               data-title="Fleur Ballet"
-               data-client="FLEUR BALLET"
-               data-role="Brand Identity, Print &amp; Social Media Design"
-               data-software="Illustrator, Figma, InDesign"
-               data-year="2026"
-               data-img="Fleur Ballet/post-09.webp"
-               data-gallery="portfolio"
-               data-desc="FLEUR BALLET is a visual identity created for an adult ballet studio. The goal was to challenge the idea that ballet belongs only to childhood and present it as an elegant and welcoming practice that can be started at any age. Inspired by softness, movement and grace, the identity combines a delicate monogram, expressive floral imagery and refined typography. The system extends across printed materials, membership and gift cards, merchandise and social media, creating a graceful yet distinctive experience at every touchpoint.">
-        <img class="project-img"
-             src="Fleur Ballet/post-09.webp"
-             alt="Fleur Ballet — brand identity" data-i18n-alt="project.16.alt"/>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">Fleur Ballet</h2>
-          <p class="project-card-meta" data-i18n="project.16.meta">Ballet studio</p>
-        </div>
-        <span class="project-card-num">04</span>
-      </div>
-    </div>
-
-    <!-- ══ КАРТОЧКА 4 — Matcha Verde ══ -->
-    <div class="project-card-wrapper">
-      <article class="project-card project-card--color proj-ar-4-5" data-project="13"
-               data-title="Matcha Verde"
-               data-client="MATCHA VERDE"
-               data-role="Illustrator, Print designer, Maskot design, Brand Identity"
-               data-software="Procreate, Figma, InDesign"
-               data-year="2026"
-               data-img="Matcha verde/post-13.webp"
-               data-gallery="portfolio"
-               data-desc="MATCHA VERDE is a café identity created for a local matcha, coffee and soft bakery spot. The goal was to design a bright, flexible and memorable visual system for a coffee shop that feels comfortable and warm. Local cafés often rely on generic minimal branding and disconnected printed materials. The challenge was to create a visual identity that feels friendly and instantly recognizable across every customer touchpoint.">
-        <img class="project-img"
-             src="Matcha verde/post-13.webp"
-             alt="Matcha Verde — café brand identity" data-i18n-alt="project.13.alt"/>
-      </article>
-      <div class="project-card-footer">
-        <div>
-          <h2 class="project-card-title">Matcha Verde</h2>
-          <p class="project-card-meta" data-i18n="project.13.meta">Matcha café</p>
-        </div>
-        <span class="project-card-num">05</span>
-      </div>
-    </div>
-
-    <!-- ══ КАРТОЧКА 5 — Athena ══ -->
-    <div class="project-card-wrapper">
+      </header>
+      <div class="work-track" id="branding-projects" tabindex="0" role="group" aria-labelledby="branding-title">
+        <div class="project-card-wrapper">
       <article class="project-card project-card--color proj-ar-4-5" data-project="03"
                data-title="Athena"
                data-client="Athena gym (study-case)"
@@ -3345,18 +3694,129 @@ html[lang="ru"] #loader-name {
           <h2 class="project-card-title">Athena</h2>
           <p class="project-card-meta" data-i18n="project.03.meta">Fitness studio</p>
         </div>
-        <span class="project-card-num">06</span>
       </div>
     </div>
+        <div class="project-card-wrapper">
+      <article class="project-card project-card--color proj-ar-4-5" data-project="16"
+               data-title="Fleur Ballet"
+               data-client="FLEUR BALLET"
+               data-role="Brand Identity, Print &amp; Social Media Design"
+               data-software="Illustrator, Figma, InDesign"
+               data-year="2026"
+               data-img="Fleur Ballet/post-09.webp"
+               data-gallery="portfolio"
+               data-desc="FLEUR BALLET is a visual identity created for an adult ballet studio. The goal was to challenge the idea that ballet belongs only to childhood and present it as an elegant and welcoming practice that can be started at any age. Inspired by softness, movement and grace, the identity combines a delicate monogram, expressive floral imagery and refined typography. The system extends across printed materials, membership and gift cards, merchandise and social media, creating a graceful yet distinctive experience at every touchpoint.">
+        <img class="project-img"
+             src="Fleur Ballet/post-09.webp"
+             alt="Fleur Ballet — brand identity" data-i18n-alt="project.16.alt"/>
+      </article>
+      <div class="project-card-footer">
+        <div>
+          <h2 class="project-card-title">Fleur Ballet</h2>
+          <p class="project-card-meta" data-i18n="project.16.meta">Ballet studio</p>
+        </div>
+      </div>
     </div>
-
-    <header class="section-intro" id="cat-illustrator">
-      <h2 class="section-intro-title" data-i18n="illustration.title">Illustration</h2>
-      <p class="section-intro-text"><span class="section-intro-line" data-i18n="illustration.intro">Explore a selection of my illustration projects — from book illustrations to character designs, custom artworks and visual storytelling for brands.</span></p>
-    </header>
-    <div class="section-cases" id="illustration-cases">
-    <!-- ══ КАРТОЧКА — Watercolor desserts series ══ -->
-    <div class="project-card-wrapper">
+        <div class="project-card-wrapper">
+      <article class="project-card project-card--color proj-ar-4-5" data-project="15"
+               data-title="Shades of Bloom"
+               data-client="Shades of Bloom"
+               data-role="Brand Identity, Illustrations, Print designs"
+               data-software="Procreate, Figma, InDesign"
+               data-year="2026"
+               data-img="Bloom/post-14.webp"
+               data-gallery="portfolio"
+               data-desc="A small branding project for Shades of Bloom — a beautiful farm-grown flower brand specialising in seasonal blooms and dahlias. I discovered the founder’s bouquets through Reels and immediately felt inspired to create a visual identity that would reflect their softness, charm and handmade character. As a brand owner didn't have any designer from the start, it was created practically from the scratch through a collaborative briefing and with love &lt;3">
+        <img class="project-img"
+             src="Bloom/post-14.webp"
+             alt="Shades of Bloom — flower brand identity" data-i18n-alt="project.15.alt"/>
+      </article>
+      <div class="project-card-footer">
+        <div>
+          <h2 class="project-card-title">Shades of Bloom</h2>
+          <p class="project-card-meta" data-i18n="project.15.meta">Flower farm</p>
+        </div>
+      </div>
+    </div>
+      </div>
+    </section>
+    <section class="work-group" id="event-print" aria-labelledby="event-print-title">
+      <header class="work-group-header">
+        <h2 id="event-print-title" data-i18n="work.event-print">Print Design for Events</h2>
+      </header>
+      <div class="work-track" id="event-print-projects" tabindex="0" role="group" aria-labelledby="event-print-title">
+        <div class="project-card-wrapper">
+          <article class="project-card project-card--color proj-ar-4-5" data-project="19"
+                   data-title="Type Shift"
+                   data-role="Event Print Design"
+                   data-software="Photoshop, Illustrator, InDesign"
+                   data-year="2026"
+                   data-img="Type Shift/poster-mockup.webp"
+                   data-gallery="portfolio"
+                   data-desc="Print design for Type Shift, a game development festival. The project includes posters, a billboard, a festival ticket and a printed event map.">
+            <img class="project-img" src="Type Shift/poster-mockup.webp" alt="Type Shift festival poster mockup" data-i18n-alt="project.19.alt"/>
+          </article>
+          <div class="project-card-footer">
+            <div>
+              <h2 class="project-card-title">Type Shift</h2>
+              <p class="project-card-meta" data-i18n="project.19.meta">Festival print design</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="work-group" id="cafe-menus" aria-labelledby="cafe-menus-title">
+      <header class="work-group-header">
+        <h2 id="cafe-menus-title" data-i18n="work.cafe-menus">Café Menus</h2>
+        <div class="work-group-controls" hidden>
+          <button type="button" class="work-arrow" data-step="-1" aria-controls="cafe-menus-projects" aria-label="Previous projects" data-i18n-aria="work.previous">←</button>
+          <button type="button" class="work-arrow" data-step="1" aria-controls="cafe-menus-projects" aria-label="Next projects" data-i18n-aria="work.next">→</button>
+        </div>
+      </header>
+      <div class="work-track" id="cafe-menus-projects" tabindex="0" role="group" aria-labelledby="cafe-menus-title">
+        <div class="project-card-wrapper">
+      <article class="project-card project-card--color proj-ar-4-5" data-project="13"
+               data-title="Matcha Verde"
+               data-client="MATCHA VERDE"
+               data-role="Illustrator, Print designer, Maskot design, Brand Identity"
+               data-software="Procreate, Figma, InDesign"
+               data-year="2026"
+               data-img="Matcha verde/post-13.webp"
+               data-gallery="portfolio"
+               data-desc="MATCHA VERDE is a café identity created for a local matcha, coffee and soft bakery spot. The goal was to design a bright, flexible and memorable visual system for a coffee shop that feels comfortable and warm. Local cafés often rely on generic minimal branding and disconnected printed materials. The challenge was to create a visual identity that feels friendly and instantly recognizable across every customer touchpoint.">
+        <img class="project-img"
+             src="Matcha verde/post-13.webp"
+             alt="Matcha Verde — café brand identity" data-i18n-alt="project.13.alt"/>
+      </article>
+      <div class="project-card-footer">
+        <div>
+          <h2 class="project-card-title">Matcha Verde</h2>
+          <p class="project-card-meta" data-i18n="project.13.meta">Matcha café</p>
+        </div>
+      </div>
+    </div>
+        <div class="project-card-wrapper">
+      <article class="project-card project-card--color proj-ar-4-5" data-project="18"
+               data-title="Malu Bakery"
+               data-client="PERSONAL PROJECT"
+               data-role="Illustration, Print &amp; Visual Design"
+               data-software="Procreate, Illustrator, Figma, InDesign"
+               data-year="2026"
+               data-img="malu/post-15.webp"
+               data-gallery="portfolio"
+               data-desc="Malu Bakery is a cozy little bakery concept built around the feeling of homemade pastries, warm mornings and tiny everyday joys. For Malu, I created the visual identity, logo, series of hand-drawn illustrations &amp; a small collection of print designs, with a little mouse baker at the heart of the brand. Warm colors, hand-drawn details and a fresh pastries — everything is meant to feel friendly, imperfect and homemade.">
+        <img class="project-img"
+             src="malu/post-15.webp"
+             alt="Malu Bakery — brand identity" data-i18n-alt="project.18.alt"/>
+      </article>
+      <div class="project-card-footer">
+        <div>
+          <h2 class="project-card-title">Malu Bakery</h2>
+          <p class="project-card-meta" data-i18n="project.18.meta">Bakery</p>
+        </div>
+      </div>
+    </div>
+        <div class="project-card-wrapper">
       <article class="project-card project-card--color proj-ar-4-5" data-project="17"
                data-title="Watercolor desserts series"
                data-client="PERSONAL PROJECT"
@@ -3375,11 +3835,41 @@ html[lang="ru"] #loader-name {
           <h2 class="project-card-title" data-i18n="project.17.title">Watercolor desserts series</h2>
           <p class="project-card-meta" data-i18n="project.17.meta">Watercolor illustration</p>
         </div>
-        <span class="project-card-num">07</span>
       </div>
     </div>
-    <!-- ══ КАРТОЧКА — This Is Me ══ -->
-    <div class="project-card-wrapper">
+      </div>
+    </section>
+    <section class="work-group" id="book-brand-illustration" aria-labelledby="book-brand-illustration-title">
+      <header class="work-group-header">
+        <h2 id="book-brand-illustration-title" data-i18n="work.book-brand-illustration">Book and Brand Illustration</h2>
+        <div class="work-group-controls" hidden>
+          <button type="button" class="work-arrow" data-step="-1" aria-controls="book-brand-illustration-projects" aria-label="Previous projects" data-i18n-aria="work.previous">←</button>
+          <button type="button" class="work-arrow" data-step="1" aria-controls="book-brand-illustration-projects" aria-label="Next projects" data-i18n-aria="work.next">→</button>
+        </div>
+      </header>
+      <div class="work-track" id="book-brand-illustration-projects" tabindex="0" role="group" aria-labelledby="book-brand-illustration-title">
+        <div class="project-card-wrapper">
+      <article class="project-card project-card--color proj-ar-4-5" data-project="17"
+               data-title="Watercolor desserts series"
+               data-client="PERSONAL PROJECT"
+               data-role="Watercolor Illustration, Print &amp; Visual Design"
+               data-software="Watercolor"
+               data-year="2026"
+               data-img="Watercolor desserts/post-19.webp"
+               data-gallery="portfolio"
+               data-desc="This series is a collection of hand-painted food illustrations created for a fictional café-bakery. The project explores how traditional watercolor can bring warmth, personality and a handcrafted character to contemporary hospitality visuals. Inspired by pastries, coffee, berries and everyday café rituals, the series combines soft textures, imperfect brushwork and natural color variations. The goal was to create imagery that feels inviting, tactile and slightly nostalgic while remaining versatile enough to work across different café touchpoints.">
+        <img class="project-img"
+             src="Watercolor desserts/post-19.webp"
+             alt="Watercolor desserts series — illustration" data-i18n-alt="project.17.alt"/>
+      </article>
+      <div class="project-card-footer">
+        <div>
+          <h2 class="project-card-title" data-i18n="project.17.title">Watercolor desserts series</h2>
+          <p class="project-card-meta" data-i18n="project.17.meta">Watercolor illustration</p>
+        </div>
+      </div>
+    </div>
+        <div class="project-card-wrapper">
       <article class="project-card project-card--color proj-ar-4-5" data-project="06"
                data-title="This Is Me"
                data-client="Academy Assignment"
@@ -3398,23 +3888,58 @@ html[lang="ru"] #loader-name {
           <h2 class="project-card-title">This Is Me</h2>
           <p class="project-card-meta" data-i18n="project.06.meta">Illustrated book</p>
         </div>
-        <span class="project-card-num">06</span>
       </div>
     </div>
+        <div class="project-card-wrapper">
+      <article class="project-card project-card--color proj-ar-4-5" data-project="14"
+               data-title="FIORA"
+               data-client="FIORA flower shop"
+               data-role="Illustrator, Print designer, Maskot design, Brand Identity"
+               data-software="Procreate, Figma, InDesign"
+               data-year="2026"
+               data-img="FIORA/post-14.webp"
+               data-gallery="portfolio"
+               data-desc="FIORA is a flower shop that speaks with their cute visuals and their cartoonish character — flower bunny. The project includes a full visual identity system for a boutique flower shop with a soft coquette aesthetic and a bunny mascot. Deliverables include logo design, mascot illustration, packaging, printed materials, social media templates, in-store graphics, and seasonal campaign assets. The goal is to create a sweet, memorable, and emotionally warm brand experience across both physical and digital touchpoints.">
+        <img class="project-img"
+             src="FIORA/post-14.webp"
+             alt="FIORA — flower shop brand identity" data-i18n-alt="project.14.alt"/>
+      </article>
+      <div class="project-card-footer">
+        <div>
+          <h2 class="project-card-title">FIORA</h2>
+          <p class="project-card-meta" data-i18n="project.14.meta">Flower shop</p>
+        </div>
+      </div>
     </div>
-
+      </div>
+    </section>
   </main>
 
 
-  <!-- WANT TO CTA -->
-  <section id="want-cta" class="want-cta">
-    <h2 class="want-cta-title">
-      <span class="want-cta-static" data-i18n="want.static">Want to</span>
-      <span class="want-cta-rotate" aria-live="polite">
-        <span class="want-cta-rotate-word">get in touch?</span>
-      </span>
-    </h2>
+  <section class="home-section home-testimonials" aria-labelledby="testimonials-title">
+    <h2 id="testimonials-title" data-i18n="home.testimonials">Testimonials</h2>
+    <div class="home-slots home-slots--testimonial" tabindex="0" role="group" aria-labelledby="testimonials-title">
+      <a class="testimonial-image" href="homepage/reviews/1.webp">
+        <img src="homepage/reviews/1.webp" alt="Client testimonial 1" data-i18n-alt="home.testimonial1" width="1080" height="1350" loading="lazy" decoding="async"/>
+      </a>
+      <a class="testimonial-image" href="homepage/reviews/2.webp">
+        <img src="homepage/reviews/2.webp" alt="Client testimonial 2" data-i18n-alt="home.testimonial2" width="1080" height="1350" loading="lazy" decoding="async"/>
+      </a>
+      <a class="testimonial-image" href="homepage/reviews/3.webp">
+        <img src="homepage/reviews/3.webp" alt="Client testimonial 3" data-i18n-alt="home.testimonial3" width="1080" height="1350" loading="lazy" decoding="async"/>
+      </a>
+    </div>
   </section>
+  <dialog id="testimonial-viewer" aria-labelledby="testimonials-title">
+    <form method="dialog">
+      <button type="submit" class="testimonial-viewer-close" data-i18n="modal.close" autofocus>Close</button>
+    </form>
+    <div class="testimonial-viewer-stage">
+      <button type="button" class="testimonial-viewer-arrow" data-step="-1" aria-label="Previous testimonial" data-i18n-aria="home.previousTestimonial">←</button>
+      <img alt=""/>
+      <button type="button" class="testimonial-viewer-arrow" data-step="1" aria-label="Next testimonial" data-i18n-aria="home.nextTestimonial">→</button>
+    </div>
+  </dialog>
 
   <!-- ABOUT ME -->
   <section id="about">
@@ -3429,46 +3954,63 @@ html[lang="ru"] #loader-name {
         <h3 class="about-subtitle" data-i18n="about.subtitle">Graphic Designer &amp; Illustrator</h3>
         <div class="about-text-collapsible" id="about-text-collapsible">
           <p class="about-text" data-i18n="about.p1">
-            I am an independent graphic designer working with brands worldwide. I create strong, thoughtful and visually compelling design systems that help brands communicate with empathy and connect with their audiences.
+            I design visual identities, illustrations and print materials that make brands and events feel inviting and memorable. I want every interaction, from browsing a menu to arriving at an event, to feel thoughtful and easy.
           </p>
           <p class="about-text" data-i18n="about.p2">
-            My educational background combines fine arts and graphic design. That is why the trendy phrase &ldquo;Design is not about a pretty picture&rdquo; had never make sense to me. Good design is both strategic and aesthetically powerful: it creates a clear, functional structure while making the brand memorable and desirable.
+            My path took me from art school to university, with eleven years of drawing along the way. Exploring different cultures continues to shape how I see and design.
           </p>
-          <p class="about-text" data-i18n="about.p3">
-            That balance is the core of my work.
-          </p>
-          <div class="about-text about-text-links">
-            <p class="about-link-line"><span data-i18n="about.lookEdu">Take a look at my</span> <a href="#" id="education-trigger" class="about-edu-link" data-i18n="about.edu">Education, Skills &amp; Experience</a></p>
-            <p class="about-link-line"><span data-i18n="about.lookArt">Take a look at my</span> <a href="#" id="artist-trigger" class="about-edu-link" data-i18n="about.art">Drawings, Paintings &amp; Digital artworks</a></p>
-          </div>
         </div>
         <button type="button" class="about-read-more" id="about-read-more" aria-expanded="false" aria-controls="about-text-collapsible">
           <span class="about-read-more-label" data-i18n="about.readMore">Read more</span>
         </button>
       </div>
     </div>
+    <div class="about-resource-grid">
+      <button type="button" class="about-resource" id="education-trigger">
+        <span data-i18n="about.edu">My résumé</span><span aria-hidden="true">↗</span>
+      </button>
+      <button type="button" class="about-resource" id="artist-trigger">
+        <span data-i18n="about.art">Drawings, Paintings &amp; Digital artworks</span><span aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="home-section home-clients" aria-labelledby="clients-title">
+    <h2 id="clients-title" data-i18n="home.clients">My clients</h2>
+    <svg class="client-logo-filters" aria-hidden="true" width="0" height="0">
+      <defs>
+        <filter id="logo-ink" color-interpolation-filters="sRGB">
+          <feFlood flood-color="#393737"/>
+          <feComposite in2="SourceAlpha" operator="in"/>
+        </filter>
+        <filter id="logo-ink-tones" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.55 -.55 -.15 0 1.24"/>
+          <feComposite in2="SourceAlpha" operator="in" result="tones"/>
+          <feFlood flood-color="#393737"/>
+          <feComposite in2="tones" operator="in"/>
+        </filter>
+      </defs>
+    </svg>
+    <ul class="home-slots home-slots--logo" role="list">
+      <li><img class="client-logo" src="homepage/clients/cutters.webp" alt="Cutters" loading="lazy" decoding="async"/></li>
+      <li><img class="client-logo client-logo--large" src="homepage/clients/shades-of-bloom.webp" alt="Shades of Bloom" loading="lazy" decoding="async"/></li>
+      <li><img class="client-logo" src="homepage/clients/kazremenergo.webp" alt="Kazremenergo" loading="lazy" decoding="async"/></li>
+      <li><img class="client-logo" src="homepage/clients/izburg.webp" alt="Izburg" data-i18n-alt="client.izburg" loading="lazy" decoding="async"/></li>
+      <li><img class="client-logo client-logo--tones" src="homepage/clients/vietsovpetro.webp" alt="Vietsovpetro" loading="lazy" decoding="async"/></li>
+      <li><img class="client-logo" src="homepage/clients/gyldendal-astra.webp" alt="Gyldendal Astra" loading="lazy" decoding="async"/></li>
+    </ul>
   </section>
 
   <!-- BRAND LEVEL CTA -->
   <section id="contact" class="brand-level">
-    <p class="brand-level-steps" data-i18n="contact.steps">Book a call → Tell your story → Make a brief</p>
-    <h2 class="brand-level-title" data-i18n="contact.title">Bring your brand to another level</h2>
-    <button type="button" class="start-project-btn" id="start-project-btn" data-email="danayel97@gmail.com" aria-label="Copy email danayel97@gmail.com" data-i18n-aria="contact.copyAria">
-      <span class="start-project-btn-track">
-        <span class="start-project-label start-project-label--default" data-i18n="contact.start">Start a project</span>
-        <span class="start-project-label start-project-label--hover">danayel97@gmail.com</span>
-        <span class="start-project-label start-project-label--copied" data-i18n="contact.copied">Copied!</span>
-      </span>
-    </button>
+    <h2 class="brand-level-title" data-i18n="home.contact">Get in touch</h2>
+    <a class="brand-level-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=danayel97%40gmail.com" target="_blank" rel="noopener noreferrer">danayel97@gmail.com</a>
     <div class="brand-level-socials">
-      <a href="https://www.instagram.com/dana_does_design/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg>
+      <a href="https://www.instagram.com/dana_does_design/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram">Instagram
       </a>
-      <a href="https://www.behance.net/ps_seed79st" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Behance">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-behance" viewBox="0 0 16 16"><path d="M4.654 3c.461 0 .887.035 1.278.14.39.07.711.216.996.391s.497.426.641.747c.14.32.216.711.216 1.137 0 .496-.106.922-.356 1.242-.215.32-.566.606-.997.817.606.176 1.067.496 1.348.922s.461.957.461 1.563c0 .496-.105.922-.285 1.278a2.3 2.3 0 0 1-.782.887c-.32.215-.711.39-1.137.496a5.3 5.3 0 0 1-1.278.176L0 12.803V3zm-.285 3.978c.39 0 .71-.105.957-.285.246-.18.355-.497.355-.887 0-.216-.035-.426-.105-.567a1 1 0 0 0-.32-.355 1.8 1.8 0 0 0-.461-.176c-.176-.035-.356-.035-.567-.035H2.17v2.31c0-.005 2.2-.005 2.2-.005zm.105 4.193c.215 0 .426-.035.606-.07.176-.035.356-.106.496-.216s.25-.215.356-.39c.07-.176.14-.391.14-.641 0-.496-.14-.852-.426-1.102-.285-.215-.676-.32-1.137-.32H2.17v2.734h2.305zm6.858-.035q.428.427 1.278.426c.39 0 .746-.106 1.032-.286q.426-.32.53-.64h1.74c-.286.851-.712 1.457-1.278 1.848-.566.355-1.243.566-2.06.566a4.1 4.1 0 0 1-1.527-.285 2.8 2.8 0 0 1-1.137-.782 2.85 2.85 0 0 1-.712-1.172c-.175-.461-.25-.957-.25-1.528 0-.531.07-1.032.25-1.493.18-.46.426-.852.747-1.207.32-.32.711-.606 1.137-.782a4 4 0 0 1 1.493-.285c.606 0 1.137.105 1.598.355.46.25.817.532 1.102.958.285.39.496.851.641 1.348.07.496.105.996.07 1.563h-5.15c0 .58.21 1.11.496 1.396m2.24-3.732c-.25-.25-.642-.391-1.103-.391-.32 0-.566.07-.781.176s-.356.25-.496.39a.96.96 0 0 0-.25.497c-.036.175-.07.32-.07.46h3.196c-.07-.526-.25-.882-.497-1.132zm-3.127-3.728h3.978v.957h-3.978z"/></svg>
+      <a href="https://www.behance.net/ps_seed79st" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Behance">Behance
       </a>
-      <a href="https://t.me/yoitsdana" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Telegram">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-telegram" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8.287 5.906q-1.168.486-4.666 2.01-.567.225-.595.442c-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294q.39.01.868-.32 3.269-2.206 3.374-2.23c.05-.012.12-.026.166.016s.042.12.037.141c-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8 8 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629q.14.092.27.187c.331.236.63.448.997.414.214-.02.435-.22.547-.82.265-1.417.786-4.486.906-5.751a1.4 1.4 0 0 0-.013-.315.34.34 0 0 0-.114-.217.53.53 0 0 0-.31-.093c-.3.005-.763.166-2.984 1.09"/></svg>
+      <a href="https://t.me/yoitsdana" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Telegram">Telegram
       </a>
     </div>
   </section>
@@ -3483,37 +4025,21 @@ html[lang="ru"] #loader-name {
 <div id="project-modal">
   <div class="modal-container">
     <header class="modal-header">
-      <div class="modal-num" id="m-num">01</div>
       <h1 class="modal-title" id="m-title">Draftt</h1>
     </header>
 
-    <div class="modal-layout">
-      <!-- Р›РµРІР°СЏ РєРѕР»РѕРЅРєР° СЃ РїР°СЂР°РјРµС‚СЂР°РјРё -->
-      <aside>
-        <ul class="modal-meta-list">
-          <li class="modal-meta-item">
-            <span class="modal-meta-label" data-i18n="modal.client">Client</span>
-            <span class="modal-meta-val" id="m-client">—</span>
-          </li>
-          <li class="modal-meta-item">
-            <span class="modal-meta-label" data-i18n="modal.role">Role</span>
-            <span class="modal-meta-val" id="m-role">—</span>
-          </li>
-          <li class="modal-meta-item">
-            <span class="modal-meta-label" data-i18n="modal.software">Software</span>
-            <span class="modal-meta-val" id="m-software">—</span>
-          </li>
-          <li class="modal-meta-item">
-            <span class="modal-meta-label" data-i18n="modal.year">Year</span>
-            <span class="modal-meta-val" id="m-year">2024</span>
-          </li>
-        </ul>
-      </aside>
-
-      <!-- РџСЂР°РІР°СЏ РєРѕР»РѕРЅРєР° СЃ РѕРїРёСЃР°РЅРёРµРј -->
-      <div class="modal-content-rich">
-        <div class="modal-desc-p" id="m-desc"></div>
-      </div>
+    <div class="modal-content-rich modal-project-summary">
+      <div class="modal-desc-p" id="m-desc"></div>
+      <dl class="modal-project-facts">
+        <div>
+          <dt data-i18n="modal.software">Software</dt>
+          <dd id="m-software">—</dd>
+        </div>
+        <div>
+          <dt data-i18n="modal.year">Year</dt>
+          <dd id="m-year">—</dd>
+        </div>
+      </dl>
     </div>
 
     <!-- Р—Р°РіР»СѓС€РєР° РіР»Р°РІРЅРѕРіРѕ С„РѕС‚Рѕ -->
@@ -3723,6 +4249,40 @@ const I18N = {
     'meta.description': 'Graphic designer portfolio — curated works in branding, editorial, and visual identity.',
     'meta.ogAlt': 'Want to get in touch?',
     'name.full': 'Dana Yeleuova',
+    'project.13.services': 'Logo Design, Illustration, Brand Identity, Business Card Design, Menu Design, Packaging Design, Sticker Design',
+    'project.15.services': 'Logo Design, Illustrations, Print Design (Flower Care), Sticker Design',
+    'project.16.services': 'Brand Identity, Print & Social Media Design, Logo Design, Gift Card Design, Business Card Design',
+    'project.17.services': 'Watercolor Illustration, Menu Design',
+    'project.19.services': 'Poster Design, Ticket Design, Event Map Design, Billboard Design',
+    'project.03.services': 'Logo Design, Brand Identity, Print Design, Merch Design, Membership Card Design, Welcome Card Design',
+    'project.06.services': 'Illustration, Character Design, Book Layout Design',
+    'work.previous': 'Previous projects',
+    'work.next': 'Next projects',
+    'work.branding': 'Branding/Logo design',
+    'search.label': 'Search what you want',
+    'search.example': 'e.g. business card design',
+    'search.none': 'No projects found',
+    'search.empty': 'Enter a keyword to find projects',
+    'work.event-print': 'Print Design for Events',
+    'project.19.meta': 'Festival print design',
+    'project.19.alt': 'Type Shift festival poster mockup',
+    'work.cafe-menus': 'Café Menus',
+    'work.book-brand-illustration': 'Book and Brand Illustration',
+    'home.greeting': 'Hi, I’m Dana Yeleuova',
+    'home.intro': 'I’m a graphic designer with a university degree and a drive to create. I’ve worked with clients around the world for nearly three years. My clients trust my creative vision to help their brands leave a lasting impression.',
+    'home.testimonials': 'Testimonials',
+    'home.previousTestimonial': 'Previous testimonial',
+    'home.nextTestimonial': 'Next testimonial',
+    'home.testimonial1': 'Client testimonial 1',
+    'home.testimonial2': 'Client testimonial 2',
+    'home.testimonial3': 'Client testimonial 3',
+
+    'home.clients': 'My clients',
+    'client.izburg': 'Izburg',
+
+    'home.contact': 'Get in touch',
+    'hero.pause': 'Pause animation',
+    'hero.play': 'Play animation',
     'loader.name': 'Dana',
     'loader.sub': 'Graphic Designer',
     'nav.work': 'Work',
@@ -3762,12 +4322,12 @@ const I18N = {
     'project.06.alt': 'This Is Me — illustration',
     'want.static': 'Want to',
     'about.subtitle': 'Graphic Designer & Illustrator',
-    'about.p1': 'I am an independent graphic designer working with brands worldwide. I create strong, thoughtful and visually compelling design systems that help brands communicate with empathy and connect with their audiences.',
-    'about.p2': 'My educational background combines fine arts and graphic design. That is why the trendy phrase “Design is not about a pretty picture” had never make sense to me. Good design is both strategic and aesthetically powerful: it creates a clear, functional structure while making the brand memorable and desirable.',
-    'about.p3': 'That balance is the core of my work.',
-    'about.lookEdu': 'Take a look at my',
+    'about.p1': 'I design visual identities, illustrations and print materials that make brands and events feel inviting and memorable. I want every interaction, from browsing a menu to arriving at an event, to feel thoughtful and easy.',
+    'about.p2': 'My path took me from art school to university, with eleven years of drawing along the way. Exploring different cultures continues to shape how I see and design.',
+
+
     'about.lookArt': 'Take a look at my',
-    'about.edu': 'Education, Skills & Experience',
+    'about.edu': 'My résumé',
     'about.art': 'Drawings, Paintings & Digital artworks',
     'about.readMore': 'Read more',
     'about.readLess': 'Read less',
@@ -3844,6 +4404,40 @@ const I18N = {
     'meta.description': 'Портфолио графического дизайнера — брендинг, editorial и визуальная айдентика.',
     'meta.ogAlt': 'Хотите написать мне?',
     'name.full': 'Дана Елеуова',
+    'project.13.services': 'Дизайн логотипа, Иллюстрация, Айдентика бренда, Дизайн визитки, Дизайн меню, Дизайн упаковки, Дизайн стикеров',
+    'project.15.services': 'Дизайн логотипа, Иллюстрации, Принт-дизайн (памятка по уходу за цветами), Дизайн стикеров',
+    'project.16.services': 'Айдентика бренда, Принт-дизайн и дизайн для соцсетей, Дизайн логотипа, Дизайн подарочной карты, Дизайн визитки',
+    'project.17.services': 'Акварельная иллюстрация, Дизайн меню',
+    'project.19.services': 'Дизайн постеров, Дизайн билетов, Дизайн карты мероприятия, Дизайн билборда',
+    'project.03.services': 'Дизайн логотипа, Айдентика бренда, Принт-дизайн, Дизайн мерча, Дизайн клубной карты, Дизайн приветственной открытки',
+    'project.06.services': 'Иллюстрация, Дизайн персонажей, Вёрстка книги',
+    'work.previous': 'Предыдущие работы',
+    'work.next': 'Следующие работы',
+    'work.branding': 'Брендинг / лого',
+    'search.label': 'Поиск по кейсам',
+    'search.example': 'например дизайн визиток',
+    'search.none': 'Кейсы не найдены',
+    'search.empty': 'Введи ключевое слово, чтобы найти кейсы',
+    'work.event-print': 'Принт-дизайны для ивентов',
+    'project.19.meta': 'Принт-дизайн для фестиваля',
+    'project.19.alt': 'Мокап постера фестиваля Type Shift',
+    'work.cafe-menus': 'Меню для кафе',
+    'work.book-brand-illustration': 'Иллюстрации книг и брендов',
+    'home.greeting': 'Привет, я Дана Елеуова',
+    'home.intro': 'Я диз с высшим образованием и жаждой творить. Уже около трёх лет я работаю с клиентами по всему миру. Мои клиенты доверяют моему видению, чтобы их бренды оставляли незабываемые впечатления.',
+    'home.testimonials': 'Отзывы',
+    'home.previousTestimonial': 'Предыдущий отзыв',
+    'home.nextTestimonial': 'Следующий отзыв',
+    'home.testimonial1': 'Отзыв клиента 1',
+    'home.testimonial2': 'Отзыв клиента 2',
+    'home.testimonial3': 'Отзыв клиента 3',
+
+    'home.clients': 'Мои клиенты',
+    'client.izburg': 'Избург',
+
+    'home.contact': 'Связаться со мной',
+    'hero.pause': 'Приостановить анимацию',
+    'hero.play': 'Воспроизвести анимацию',
     'loader.name': 'Дана',
     'loader.sub': 'Графический дизайнер',
     'nav.work': 'Работы',
@@ -3883,12 +4477,12 @@ const I18N = {
     'project.06.alt': 'This Is Me — иллюстрация',
     'want.static': 'Хотите',
     'about.subtitle': 'Графический дизайнер и иллюстратор',
-    'about.p1': 'Я независимый графический дизайнер и сотрудничаю с брендами по всему миру. Я создаю выразительные, продуманные и визуально притягательные дизайн-системы, которые помогают компаниям говорить на языке эмпатии и выстраивать искреннюю связь со своей аудиторией.',
-    'about.p2': 'Мой бэкграунд объединяет академическое изобразительное искусство и графический дизайн. Именно поэтому популярная фраза «Дизайн — это не про красивую картинку» никогда не находила у меня отклика. Хороший дизайн одновременно стратегичен и эстетически силен: он задает четкую, функциональную структуру и в то же время делает бренд запоминающимся и желанным.',
-    'about.p3': 'Этот баланс — основа всего, что я делаю.',
-    'about.lookEdu': 'Посмотрите моё',
+    'about.p1': 'Я создаю айдентику, иллюстрации и печатные материалы для брендов и событий. Мне важно, чтобы каждое взаимодействие было приятным и запоминалось — от первого взгляда на меню до впечатления от самого события.',
+    'about.p2': 'Мой путь прошёл от художественной школы до университета, и 11 лет я посвятила рисованию. Знакомство с разными культурами помогает мне по-новому смотреть на привычные вещи и находить идеи для дизайна.',
+
+
     'about.lookArt': 'Посмотрите мои',
-    'about.edu': 'образование, навыки и опыт',
+    'about.edu': 'Моё резюме',
     'about.art': 'рисунки, живопись и цифровые работы',
     'about.readMore': 'Читать дальше',
     'about.readLess': 'Свернуть',
@@ -3973,6 +4567,12 @@ const WANT_PHRASES = {
 };
 
 const PROJECT_RU = {
+  '19': {
+    title: 'Type Shift',
+    client: '',
+    role: 'Принт-дизайн для фестиваля',
+    desc: 'Печатные материалы для фестиваля разработчиков игр Type Shift: постеры, билборд, билет и карта фестиваля.'
+  },
   '18': {
     title: 'Malu Bakery',
     client: 'Личный проект',
@@ -4086,6 +4686,12 @@ function updateLangToggle() {
   btn.setAttribute('aria-label', siteLang === 'en' ? t('nav.toRu') : t('nav.toEn'));
 }
 
+function projectHoverServices(card) {
+  const key = 'project.' + card.dataset.project + '.services';
+  const labels = I18N[siteLang][key] || card.dataset.role || '';
+  return labels.split(',').map((label) => label.trim()).filter(Boolean);
+}
+
 function applyProjectLang() {
   document.querySelectorAll('.project-card[data-project]').forEach((card) => {
     if (!card._enCopy) {
@@ -4117,7 +4723,7 @@ function applyProjectLang() {
     if (cat) cat.textContent = metaText;
     const services = card.querySelector('.project-card-overlay-services');
     if (services) {
-      services.innerHTML = role.split(',').map((s) => '<li>' + s.trim().replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>').join('');
+      services.innerHTML = projectHoverServices(card).map((label) => `<li>${escapeHtml(label)}</li>`).join('');
     }
   });
 }
@@ -4125,34 +4731,16 @@ function applyProjectLang() {
 function fillProjectModalCopy(card) {
   if (!card) return;
   lastOpenedProjectCard = card;
-  const id = card.getAttribute('data-project');
-  const ru = PROJECT_RU[id];
-  const mTitle = document.getElementById('m-title');
-  const mClient = document.getElementById('m-client');
-  const mRole = document.getElementById('m-role');
-  const mDesc = document.getElementById('m-desc');
-  if (siteLang === 'ru' && ru) {
-    if (mTitle) mTitle.textContent = ru.title;
-    if (mClient) mClient.textContent = ru.client;
-    if (mRole) mRole.textContent = ru.role;
-    if (mDesc) mDesc.innerHTML = ru.descHtml || '';
+  const ru = siteLang === 'ru' ? PROJECT_RU[card.dataset.project] : null;
+  document.getElementById('m-title').textContent = ru?.title || card.dataset.title || '';
+  const description = document.getElementById('m-desc');
+  if (ru?.descHtml) {
+    description.innerHTML = ru.descHtml;
   } else {
-    if (mTitle) mTitle.textContent = card.getAttribute('data-title') || '';
-    if (mClient) mClient.textContent = card.getAttribute('data-client') || '';
-    if (mRole) mRole.textContent = card.getAttribute('data-role') || '';
-    if (mDesc) mDesc.textContent = card.getAttribute('data-desc') || '';
+    description.textContent = ru?.desc || card.dataset.desc || '';
   }
-}
-
-function applyStartProjectAria() {
-  const btn = document.getElementById('start-project-btn');
-  if (!btn) return;
-  const email = btn.getAttribute('data-email') || 'danayel97@gmail.com';
-  const phone = window.matchMedia('(max-width: 767px)').matches;
-  const key = btn.classList.contains('is-copied')
-    ? 'contact.copiedAria'
-    : (phone ? 'contact.emailAria' : 'contact.copyAria');
-  btn.setAttribute('aria-label', t(key).replace('{email}', email));
+  document.getElementById('m-software').textContent = card.dataset.software || '—';
+  document.getElementById('m-year').textContent = card.dataset.year || '—';
 }
 
 function fitAboutToPhoto() {
@@ -4205,6 +4793,14 @@ function applyLang(fromUser) {
     el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
   });
 
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    el.setAttribute('aria-label', t(el.dataset.i18nAria));
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+
   const aboutLabel = document.querySelector('.about-read-more-label');
   const aboutBox = document.getElementById('about-text-collapsible');
   if (aboutLabel && aboutBox) {
@@ -4217,25 +4813,102 @@ function applyLang(fromUser) {
   if (wantWord) wantWord.textContent = getWantCtaPhrases()[0];
 
   applyProjectLang();
-  applyStartProjectAria();
   updateLangToggle();
 
   document.querySelectorAll('.draftt-gallery-video-play').forEach((btn) => {
     btn.textContent = t('modal.play');
     btn.setAttribute('aria-label', t('modal.playVideo'));
   });
-  document.querySelectorAll('.cases-carousel-dots').forEach((dots) => {
-    dots.setAttribute('aria-label', t('modal.projects'));
-    dots.querySelectorAll('.cases-carousel-dot').forEach((dot, i) => {
-      dot.setAttribute('aria-label', t('modal.goToProject').replace('{n}', String(i + 1)));
-    });
-  });
+
 
   if (lastOpenedProjectCard) fillProjectModalCopy(lastOpenedProjectCard);
 
   requestAnimationFrame(fitAboutToPhoto);
 
   if (fromUser) document.dispatchEvent(new CustomEvent('site-langchange'));
+}
+
+function initProjectSearch() {
+  const dialog = document.getElementById('project-search-dialog');
+  if (typeof dialog.showModal !== 'function') return;
+
+  const strip = document.getElementById('project-search-strip');
+  const input = document.getElementById('project-search');
+  const query = document.getElementById('project-search-query');
+  const results = document.getElementById('project-search-results');
+  const status = document.getElementById('project-search-status');
+  const cards = [...document.querySelectorAll('#grid .project-card[data-project]')];
+  const projects = [...new Map(cards.map((card) => [card.dataset.project, card])).values()];
+  strip.hidden = false;
+
+  function normalize(value) {
+    return value.toLowerCase().replace(/ё/g, 'е')
+      .replace(/визит[а-я]*/g, 'визит')
+      .replace(/[^a-zа-я0-9]+/g, ' ').trim();
+  }
+
+  function renderResults() {
+    input.value = query.value;
+    const words = normalize(query.value).split(' ').filter(Boolean);
+    const matches = words.length ? projects.filter((card) => {
+      const id = card.dataset.project;
+      const key = 'project.' + id + '.services';
+      const text = normalize([
+        card.dataset.title, card._enCopy?.title, PROJECT_RU[id]?.title,
+        I18N.en[key] || card._enCopy?.role, I18N.ru[key] || PROJECT_RU[id]?.role,
+        projectHoverServices(card).join(' ')
+      ].filter(Boolean).join(' '));
+      return words.every((word) => text.includes(word));
+    }) : [];
+
+    status.textContent = t(words.length ? 'search.none' : 'search.empty');
+    status.hidden = matches.length > 0;
+    results.replaceChildren(...matches.map((card) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'project-search-result';
+      const image = document.createElement('img');
+      const thumbnail = card.querySelector('.project-img');
+      image.src = thumbnail.currentSrc || thumbnail.src;
+      image.alt = '';
+      const title = document.createElement('strong');
+      title.textContent = card.dataset.title;
+      const services = document.createElement('span');
+      services.textContent = projectHoverServices(card).join(' · ');
+      button.append(image, title, services);
+      button.addEventListener('click', () => {
+        dialog.close();
+        casesSwipeMoved = false;
+        card.click();
+      });
+      return button;
+    }));
+  }
+
+  function openSearch() {
+    if (dialog.open) return;
+    query.value = input.value;
+    renderResults();
+    dialog.showModal();
+    query.setSelectionRange(query.value.length, query.value.length);
+  }
+
+  input.addEventListener('input', (event) => {
+    if (!event.isComposing && input.value.trim()) openSearch();
+  });
+  input.addEventListener('compositionend', () => {
+    if (input.value.trim()) openSearch();
+  });
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.isComposing) openSearch();
+  });
+  query.addEventListener('input', renderResults);
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  document.addEventListener('site-langchange', () => {
+    if (dialog.open) renderResults();
+  });
 }
 
 function setSiteLang(lang) {
@@ -4246,7 +4919,10 @@ function setSiteLang(lang) {
   applyLang(true);
 }
 
+const PHONE_MQ = window.matchMedia('(max-width: 767px)');
+let casesSwipeMoved = false;
 applyLang(false);
+initProjectSearch();
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => fitAboutToPhoto());
 }
@@ -4286,6 +4962,7 @@ function runWithoutGsap() {
 
   const openEl = (el) => {
     if (!el) return;
+    el.hidden = false;
     el.style.display = 'block';
     el.style.opacity = '1';
     lockScroll(true);
@@ -4295,15 +4972,6 @@ function runWithoutGsap() {
     card.addEventListener('click', () => {
       if (!projectModal) return;
       if (PHONE_MQ.matches && casesSwipeMoved) return;
-      const set = (id, attr) => {
-        const node = document.getElementById(id);
-        if (node) node.textContent = card.getAttribute(attr) || '—';
-      };
-      set('m-title', 'data-title');
-      set('m-client', 'data-client');
-      set('m-role', 'data-role');
-      set('m-software', 'data-software');
-      set('m-year', 'data-year');
       fillProjectModalCopy(card);
       const mImg = document.getElementById('m-img');
       const imgUrl = card.getAttribute('data-img');
@@ -4499,12 +5167,10 @@ function resetDesktopCursorState() {
    3. PROJECT CARDS — Kenes hover (blur + details) + 3D tilt
 ─────────────────────────────────────────────────────────────────────────── */
 const cards = document.querySelectorAll('.project-card');
-const PHONE_MQ = window.matchMedia('(max-width: 767px)');
 const IPAD_MQ = window.matchMedia('(min-width: 768px) and (max-width: 1366px)');
 const TABLET_MQ = window.matchMedia('(max-width: 1366px)');
 const FINE_CARD_MQ = window.matchMedia('(hover: hover) and (pointer: fine)');
 const CARD_REDUCED_MQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-let casesSwipeMoved = false;
 let casesSwipeStartX = 0;
 
 function isTabletCardColorMode() {
@@ -4528,10 +5194,9 @@ cards.forEach((card) => {
 
   const title = card.getAttribute('data-title') || '';
   const year = card.getAttribute('data-year') || '';
-  const role = card.getAttribute('data-role') || '';
   const metaEl = card.closest('.project-card-wrapper')?.querySelector('.project-card-meta');
   const category = (metaEl?.textContent || '').split('·')[0].trim() || 'Project';
-  const services = role.split(',').map((s) => s.trim()).filter(Boolean);
+  const services = projectHoverServices(card);
 
   const tilt = document.createElement('div');
   tilt.className = 'project-card-tilt';
@@ -4547,19 +5212,11 @@ cards.forEach((card) => {
   const rest = document.createElement('div');
   rest.className = 'project-card-rest';
   rest.innerHTML =
-    `<h3 class="project-card-overlay-title">${escapeHtml(title)}</h3>` +
+    `<div><h3 class="project-card-overlay-title">${escapeHtml(title)}</h3>` +
+    `<div class="project-card-hover"><p class="project-card-overlay-cat">${escapeHtml(category)}</p>` +
+    `<ul class="project-card-overlay-services">${services.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ul></div></div>` +
     `<span class="project-card-overlay-year">/${escapeHtml(year)}</span>`;
   tilt.appendChild(rest);
-
-  const hover = document.createElement('div');
-  hover.className = 'project-card-hover';
-  hover.innerHTML =
-    `<p class="project-card-overlay-cat">${escapeHtml(category)}</p>` +
-    `<h3 class="project-card-overlay-title">${escapeHtml(title)}</h3>` +
-    `<ul class="project-card-overlay-services">${services.map((s) =>
-      `<li>${escapeHtml(s)}</li>`
-    ).join('')}</ul>`;
-  tilt.appendChild(hover);
 });
 
 /* Kenes 3D tilt — gsap.quickTo, desktop only */
@@ -4642,13 +5299,6 @@ if (ring) {
 const modal = document.getElementById('project-modal');
 const closeBtn = document.getElementById('modal-close');
 
-const mNum = document.getElementById('m-num');
-const mTitle = document.getElementById('m-title');
-const mClient = document.getElementById('m-client');
-const mRole = document.getElementById('m-role');
-const mSoftware = document.getElementById('m-software');
-const mYear = document.getElementById('m-year');
-const mDesc = document.getElementById('m-desc');
 const mImg = document.getElementById('m-img');
 const mGallery = document.getElementById('m-gallery');
 const modalHeroWrap = document.querySelector('.modal-hero-img-wrap');
@@ -4776,22 +5426,18 @@ const MALU_GALLERY_ROWS = [
 ];
 
 const FIORA_GALLERY_ROWS = [
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+  { cols: 2, items: [
     { src: `${FIORA_FOLDER}/post-14.webp`, label: 'Instagram post' },
     { src: `${FIORA_FOLDER}/post-13.webp`, label: 'Instagram post' }
-  ]},
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
-    { src: `${FIORA_FOLDER}/post-15.webp`, label: 'Instagram post' },
-    { src: `${FIORA_FOLDER}/post-16.webp`, label: 'Instagram post' }
-  ]},
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
-    { src: `${FIORA_FOLDER}/post-17.webp`, label: 'Instagram post' },
-    { src: `${FIORA_FOLDER}/post-18.webp`, label: 'Instagram post' }
-  ]},
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+  ] },
+  { cols: 2, items: [
+    { src: `${FIORA_FOLDER}/post-16.webp`, label: 'Instagram post' },
+    { src: `${FIORA_FOLDER}/post-17.webp`, label: 'Instagram post' }
+  ] },
+  { cols: 2, items: [
     { src: `${FIORA_FOLDER}/post-20.webp`, label: 'Instagram post' },
     { src: `${FIORA_FOLDER}/post-19.webp`, label: 'Instagram post' }
-  ]}
+  ] }
 ];
 
 const BLOOM_FOLDER = 'Bloom';
@@ -4814,26 +5460,21 @@ const BLOOM_GALLERY_ROWS = [
 const FLEUR_BALLET_FOLDER = 'Fleur Ballet';
 
 const FLEUR_BALLET_GALLERY_ROWS = [
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+  { cols: 2, items: [
     { src: `${FLEUR_BALLET_FOLDER}/post-09.webp` },
     { src: `${FLEUR_BALLET_FOLDER}/post-04.webp` }
-  ]},
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+  ] },
+  { cols: 1, items: [
+    { src: `${FLEUR_BALLET_FOLDER}/instagram-horizontal.webp` }
+  ] },
+  { cols: 2, items: [
     { src: `${FLEUR_BALLET_FOLDER}/post-06.webp` },
     { src: `${FLEUR_BALLET_FOLDER}/post-30.webp` }
-  ]},
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
-    { src: `${FLEUR_BALLET_FOLDER}/post-31.webp` },
-    { src: `${FLEUR_BALLET_FOLDER}/post-13.webp` }
-  ]},
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
-    { src: `${FLEUR_BALLET_FOLDER}/post-10.webp` },
-    { src: `${FLEUR_BALLET_FOLDER}/post-11.webp` }
-  ]},
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
-    { src: `${FLEUR_BALLET_FOLDER}/post-33.webp` },
-    { src: `${FLEUR_BALLET_FOLDER}/post-34.webp` }
-  ]}
+  ] },
+  { cols: 2, items: [
+    { src: `${FLEUR_BALLET_FOLDER}/post-13.webp` },
+    { src: `${FLEUR_BALLET_FOLDER}/post-10.webp` }
+  ] }
 ];
 
 const SAPAR_GALLERY_ROWS = [
@@ -4928,6 +5569,14 @@ const WATERCOLOR_DESSERTS_GALLERY_ROWS = [
   ]}
 ];
 
+const TYPE_SHIFT_GALLERY_ROWS = [
+  { cols: 2, items: [{ src: 'Type Shift/poster-original-1.webp' }, { src: 'Type Shift/poster-original-2.webp' }] },
+  { cols: 1, items: [{ src: 'Type Shift/billboard-original.webp' }] },
+  { cols: 2, rowClass: 'gallery-portrait-fill', items: [{ src: 'Type Shift/ticket-mockup.webp' }, { src: 'Type Shift/tickets-original.webp' }] },
+  { cols: 1, items: [{ src: 'Type Shift/festival-map.webp' }] },
+  { cols: 2, rowClass: 'gallery-portrait-fill', items: [{ src: 'Type Shift/poster-mockup.webp' }, { src: 'Type Shift/billboard-mockup.webp' }] }
+];
+
 const PORTFOLIO_GALLERIES = {
   '01': DRAFTT_GALLERY_ROWS,
   '02': LINEA_GALLERY_ROWS,
@@ -4942,7 +5591,8 @@ const PORTFOLIO_GALLERIES = {
   '15': BLOOM_GALLERY_ROWS,
   '16': FLEUR_BALLET_GALLERY_ROWS,
   '17': WATERCOLOR_DESSERTS_GALLERY_ROWS,
-  '18': MALU_GALLERY_ROWS
+  '18': MALU_GALLERY_ROWS,
+  '19': TYPE_SHIFT_GALLERY_ROWS
 };
 
 function isPortfolioProject(projectId) {
@@ -4953,95 +5603,6 @@ function portfolioSrc(path) {
   return encodeURI(path);
 }
 
-const matchSizeRows = new Set();
-let matchSizeRaf = 0;
-
-function purgeDisconnectedMatchSizeRows() {
-  for (const row of matchSizeRows) {
-    if (!row.isConnected) matchSizeRows.delete(row);
-  }
-}
-
-function scheduleMatchSizeRelayout() {
-  if (isPinchZoomed()) return;
-  purgeDisconnectedMatchSizeRows();
-  cancelAnimationFrame(matchSizeRaf);
-  matchSizeRaf = requestAnimationFrame(() => {
-    if (isPinchZoomed()) return;
-    matchSizeRows.forEach((row) => {
-      if (row.isConnected && typeof row._matchSizeApply === 'function') {
-        row._matchSizeApply();
-      }
-    });
-  });
-}
-
-if (!window._matchSizeResizeBound) {
-  window._matchSizeResizeBound = true;
-  window.addEventListener('resize', scheduleMatchSizeRelayout, { passive: true });
-  window.visualViewport?.addEventListener('resize', scheduleMatchSizeRelayout, { passive: true });
-}
-
-function equalizeDrafttMatchSizeRow(rowEl) {
-  const imgs = [...rowEl.querySelectorAll('.draftt-gallery-media img')];
-  if (imgs.length < 2) return;
-  const apply = () => {
-    const heights = imgs.map((img) => {
-      const colW = img.parentElement?.clientWidth || img.clientWidth;
-      if (!colW || !img.naturalWidth) return null;
-      return (img.naturalHeight / img.naturalWidth) * colW;
-    }).filter((h) => h != null);
-    if (heights.length < 2) return;
-
-    const isThisismeDuo = rowEl.classList.contains('draftt-gallery-row--thisisme-duo');
-    let targetH;
-    if (isThisismeDuo) {
-      const headImg = imgs[1];
-      const colW = headImg.parentElement?.clientWidth || headImg.clientWidth;
-      if (!colW || !headImg.naturalWidth) return;
-      targetH = (headImg.naturalHeight / headImg.naturalWidth) * colW;
-    } else {
-      const scale = parseFloat(rowEl.dataset.matchScale) || 1;
-      targetH = Math.min(...heights) * scale;
-    }
-    imgs.forEach((img, idx) => {
-      img.style.width = 'auto';
-      img.style.maxWidth = '100%';
-      img.style.height = `${targetH}px`;
-      img.style.maxHeight = `${targetH}px`;
-      img.style.objectFit = 'contain';
-      img.style.objectPosition = isThisismeDuo
-        ? (idx === 0 ? 'left bottom' : 'right bottom')
-        : 'center bottom';
-      img.style.margin = isThisismeDuo ? '0' : '0 auto';
-      img.style.display = 'block';
-    });
-    rowEl.querySelectorAll('.draftt-gallery-media').forEach((media, idx) => {
-      media.style.minHeight = `${targetH}px`;
-      media.style.alignItems = 'flex-end';
-      if (isThisismeDuo) {
-        media.style.justifyContent = idx === 0 ? 'flex-start' : 'flex-end';
-      }
-    });
-  };
-  rowEl._matchSizeApply = apply;
-  let pending = 0;
-  imgs.forEach((img) => {
-    if (img.complete && img.naturalWidth) return;
-    pending += 1;
-    img.addEventListener('load', () => {
-      pending -= 1;
-      if (pending === 0) apply();
-    }, { once: true });
-  });
-  apply();
-  requestAnimationFrame(apply);
-  if (!rowEl._matchSizeRegistered) {
-    rowEl._matchSizeRegistered = true;
-    matchSizeRows.add(rowEl);
-  }
-}
-
 function buildPortfolioGallery(projectId, title) {
   const rows = PORTFOLIO_GALLERIES[projectId];
   if (!rows) return;
@@ -5049,7 +5610,12 @@ function buildPortfolioGallery(projectId, title) {
     const rowEl = document.createElement('div');
     rowEl.className = `draftt-gallery-row draftt-gallery-row--${row.cols}` +
       (row.rowClass ? ` ${row.rowClass}` : '');
-    if (row.matchScale) rowEl.dataset.matchScale = String(row.matchScale);
+    const singleImages = row.items.length > 1 && row.items.every((item) =>
+      !item.images && item.type !== 'video' && item.src && !/\.(mp4|webm|ogg)$/i.test(item.src)
+    );
+    if (singleImages) rowEl.classList.add('gallery-image-row');
+    if (projectId === '19' && singleImages) rowEl.classList.add('gallery-portrait-pair');
+
     row.items.forEach((item, i) => {
       const fig = document.createElement('figure');
       const isVideo = item.type === 'video' || (item.src && /\.(mp4|webm|ogg)$/i.test(item.src));
@@ -5107,6 +5673,18 @@ function buildPortfolioGallery(projectId, title) {
           img.src = portfolioSrc(im.src);
           img.alt = title;
           img.loading = rowIndex === 0 && i === 0 && j === 0 ? 'eager' : 'lazy';
+          const tile = singleImages ? fig : (isPair ? img : null);
+          const setRatio = () => {
+            if (!img.naturalHeight) return;
+            const ratio = img.naturalWidth / img.naturalHeight;
+            if (tile) tile.style.setProperty('--gallery-image-ratio', ratio);
+            if (ratio < 1) {
+              rowEl.classList.add('gallery-row-with-portrait');
+              if (isPair) media.classList.add('gallery-media-with-portrait');
+            }
+          };
+          img.addEventListener('load', setRatio, { once: true });
+          setRatio();
           media.appendChild(img);
         });
       }
@@ -5114,9 +5692,6 @@ function buildPortfolioGallery(projectId, title) {
       rowEl.appendChild(fig);
     });
     mGallery.appendChild(rowEl);
-    if (row.rowClass === 'draftt-gallery-row--match-size') {
-      equalizeDrafttMatchSizeRow(rowEl);
-    }
   });
 }
 
@@ -5141,7 +5716,6 @@ function setModalGallery(card, title) {
     (projectId === '15' ? ' modal-gallery--bloom' : '') +
     (projectId === '16' ? ' modal-gallery--fleurballet' : '') +
     (projectId === '18' ? ' modal-gallery--malu' : '');
-  purgeDisconnectedMatchSizeRows();
   mGallery.innerHTML = '';
 
   if (isPortfolio) {
@@ -5174,20 +5748,10 @@ cards.forEach(card => {
     resetDesktopCursorState();
 
     const projectId = card.getAttribute('data-project');
-    const displayNum = card.closest('.project-card-wrapper')
-      ?.querySelector('.project-card-num')?.textContent?.trim();
     const title = card.getAttribute('data-title');
-    const client = card.getAttribute('data-client');
-    const role = card.getAttribute('data-role');
-    const software = card.getAttribute('data-software');
-    const year = card.getAttribute('data-year');
-    const desc = card.getAttribute('data-desc');
     const imgUrl = card.getAttribute('data-img');
 
-    mNum.textContent = displayNum || projectId;
     fillProjectModalCopy(card);
-    if (mSoftware) mSoftware.textContent = software || '—';
-    if (mYear) mYear.textContent = year || '—';
     mImg.src = portfolioSrc(imgUrl);
     setModalGallery(card, title);
     lockPageScroll();
@@ -5196,9 +5760,7 @@ cards.forEach(card => {
     if (touchModalMotion) {
       gsap.killTweensOf([
         modal,
-        '.modal-num',
         '.modal-title',
-        '.modal-meta-item',
         '.modal-content-rich',
         '.modal-gallery-img',
         '.draftt-gallery-item'
@@ -5207,9 +5769,7 @@ cards.forEach(card => {
       resetProjectModalScroll();
       showProjectCloseBtn(0);
       gsap.set([
-        '.modal-num',
         '.modal-title',
-        '.modal-meta-item',
         '.modal-content-rich',
         '.modal-gallery-img',
         '.draftt-gallery-item'
@@ -5234,16 +5794,11 @@ cards.forEach(card => {
       duration: 0.8,
       ease: "reveal"
     })
-    .fromTo(['.modal-num', '.modal-title'], {
+    .fromTo('.modal-title', {
       y: 40, opacity: 0
     }, {
       y: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: "expo.out"
     }, "-=0.4")
-    .fromTo('.modal-meta-item', {
-      y: 20, opacity: 0
-    }, {
-      y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: "expo.out"
-    }, "-=0.3")
     .fromTo('.modal-content-rich', {
       y: 20, opacity: 0
     }, {
@@ -5261,7 +5816,7 @@ cards.forEach(card => {
         scale: 1.0, duration: 1.2, ease: "expo.out"
       }, "-=0.8");
     }
-    tlModal.fromTo(['.modal-gallery-img', '.draftt-gallery-item'], {
+    tlModal.fromTo(['.modal-gallery-img', '.draftt-gallery-row'], {
       y: 40, opacity: 0
     }, {
       y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "expo.out"
@@ -5416,17 +5971,6 @@ tl.to('#loader-name', {
 .to('.nav-links li > a, .nav-lang-toggle', {
   opacity: 1, y: 0,
   stagger: d(0.08), duration: d(0.5), ease: 'expo.out'
-}, `-=${d(0.45)}`)
-.to('.hero-title', {
-  y: '0%', duration: d(1.0), ease: 'reveal',
-  onComplete: () => {
-    const wrap = document.querySelector('.hero-title-wrap');
-    if (wrap) wrap.style.overflow = 'visible';
-    startHeroWordRotate();
-  }
-}, `-=${d(0.5)}`)
-.to('.hero-cat-item, .hero-cat-sep', {
-  opacity: 1, y: 0, duration: d(0.6), stagger: d(0.1), ease: 'expo.out'
 }, `-=${d(0.45)}`)
 .add(() => {
   ScrollTrigger.refresh();
@@ -5711,179 +6255,6 @@ window.addEventListener('resize', () => {
    6. ПЛАВНАЯ АНИМАЦИЯ ПОЯВЛЕНИЯ КАРТОЧЕК И РАЗДЕЛОВ ПРИ СКРОЛЛЕ
 ─────────────────────────────────────────────────────────────────────────── */
 
-// Hero → Branding: smooth handoff on scroll
-const brandingIntro = document.getElementById('cat-graphic-designer');
-const illustrationIntro = document.getElementById('cat-illustrator');
-const brandingCards = [];
-const illustrationCards = [];
-
-if (brandingIntro && illustrationIntro) {
-  const brandingCasesEl = document.getElementById('branding-cases');
-  if (brandingCasesEl) {
-    brandingCards.push(...brandingCasesEl.querySelectorAll('.project-card-wrapper'));
-  } else {
-    let node = brandingIntro.nextElementSibling;
-    while (node && node !== illustrationIntro) {
-      if (node.classList.contains('project-card-wrapper')) brandingCards.push(node);
-      node = node.nextElementSibling;
-    }
-  }
-  const illustrationCasesEl = document.getElementById('illustration-cases');
-  if (illustrationCasesEl) {
-    illustrationCards.push(...illustrationCasesEl.querySelectorAll('.project-card-wrapper'));
-  } else {
-    let node = illustrationIntro.nextElementSibling;
-    while (node && node.classList.contains('project-card-wrapper')) {
-      illustrationCards.push(node);
-      node = node.nextElementSibling;
-    }
-  }
-}
-
-if (!prefersReducedMotion) {
-  gsap.timeline({
-    scrollTrigger: {
-      trigger: '#hero',
-      start: 'top top',
-      end: 'bottom 35%',
-      scrub: 1.1
-    }
-  })
-  .fromTo('.hero-inner',
-    { opacity: 1, y: 0 },
-    { opacity: 0.12, y: -80, ease: 'none' },
-    0
-  );
-
-  // Branding intro appear after hero
-  if (brandingIntro) {
-    const title = brandingIntro.querySelector('.section-intro-title');
-    const text = brandingIntro.querySelector('.section-intro-text');
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: brandingIntro,
-        start: 'top 88%',
-        end: 'top 52%',
-        scrub: 1
-      }
-    });
-    if (title) {
-      tl.fromTo(title,
-        { opacity: 0, y: 36 },
-        { opacity: 1, y: 0, ease: 'none' },
-        0
-      );
-    }
-    if (text) {
-      tl.fromTo(text,
-        { opacity: 0, y: 28 },
-        { opacity: 1, y: 0, ease: 'none' },
-        0.12
-      );
-    }
-    tl.fromTo(brandingIntro,
-      { borderBottomColor: 'rgba(57, 55, 55, 0)' },
-      { borderBottomColor: 'rgba(57, 55, 55, 0.28)', ease: 'none' },
-      0.2
-    );
-  }
-
-  // End of Branding section exits like hero, then Illustration enters
-  if (brandingIntro && illustrationIntro) {
-    const brandingCases = document.getElementById('branding-cases');
-    const illustrationCases = document.getElementById('illustration-cases');
-    const illustrationTextEls = [
-      ...illustrationIntro.querySelectorAll('.section-intro-title, .section-intro-text')
-    ];
-
-    if (brandingCases) {
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: brandingCases,
-          start: 'bottom 75%',
-          end: 'bottom 15%',
-          scrub: 1.1
-        }
-      })
-      .fromTo(brandingCases,
-        { opacity: 1, y: 0 },
-        { opacity: 0.12, y: -80, ease: 'none' },
-        0
-      );
-    }
-
-    // Keep y:0 inline — clearProps would restore CSS translateY(40px) and inflate the gap under the rule
-    if (illustrationCards.length) {
-      gsap.set(illustrationCards, { opacity: 1, y: 0 });
-    }
-    gsap.set(illustrationTextEls, { opacity: 0, y: 64 });
-    if (illustrationCases) {
-      gsap.set(illustrationCases, { opacity: 0, y: 0 });
-    }
-    gsap.set(illustrationIntro, { borderBottomColor: 'rgba(57, 55, 55, 0)' });
-
-    gsap.timeline({
-      scrollTrigger: {
-        trigger: illustrationIntro,
-        start: 'top 85%',
-        end: 'top 25%',
-        scrub: 1.25
-      }
-    })
-    .to(illustrationTextEls, {
-      opacity: 1,
-      y: 0,
-      ease: 'none',
-      stagger: 0.08
-    }, 0)
-    .to(illustrationCases, {
-      opacity: 1,
-      ease: 'none'
-    }, 0.12)
-    .to(illustrationIntro, {
-      borderBottomColor: 'rgba(57, 55, 55, 0.28)',
-      ease: 'none'
-    }, 0.15);
-  }
-
-  // End of Illustration → Want to CTA
-  const wantCta = document.getElementById('want-cta');
-  const illustrationCasesBlock = document.getElementById('illustration-cases');
-  if (illustrationCasesBlock && wantCta) {
-    gsap.timeline({
-      scrollTrigger: {
-        trigger: illustrationCasesBlock,
-        start: 'bottom 75%',
-        end: 'bottom 15%',
-        scrub: 1.1
-      }
-    })
-    .fromTo(illustrationCasesBlock,
-      { opacity: 1, y: 0 },
-      { opacity: 0.12, y: -80, ease: 'none' },
-      0
-    );
-
-    gsap.timeline({
-      scrollTrigger: {
-        trigger: wantCta,
-        start: 'top 85%',
-        end: 'top 40%',
-        scrub: 1.2,
-        onEnter: () => startWantCtaRotate(),
-        onEnterBack: () => startWantCtaRotate()
-      }
-    })
-    .fromTo(wantCta.querySelector('.want-cta-title'),
-      { opacity: 0, y: 48 },
-      { opacity: 1, y: 0, ease: 'none' },
-      0
-    );
-  }
-} else {
-  gsap.set('.section-intro-title, .section-intro-text, .want-cta-title', { opacity: 1, clearProps: 'transform' });
-}
-
 // About / bio — scroll-scrubbed reveal (photo + text)
 const aboutBioTl = gsap.timeline({
   scrollTrigger: {
@@ -5920,8 +6291,8 @@ aboutBioTl
     0.32
   );
 
-// Brand level CTA reveal
-if (!prefersReducedMotion) {
+// Keep the footer fully visible at the end of mobile scroll.
+gsap.matchMedia().add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
   gsap.timeline({
     scrollTrigger: {
       trigger: '#contact',
@@ -5930,17 +6301,12 @@ if (!prefersReducedMotion) {
       scrub: 1.1
     }
   })
-  .fromTo('.brand-level-steps',
-    { opacity: 0, y: 28 },
-    { opacity: 1, y: 0, ease: 'none' },
-    0
-  )
   .fromTo('.brand-level-title',
     { opacity: 0, y: 36 },
     { opacity: 1, y: 0, ease: 'none' },
     0.12
   )
-  .fromTo('.start-project-btn',
+  .fromTo('.brand-level-email',
     { opacity: 0, y: 28 },
     { opacity: 1, y: 0, ease: 'none' },
     0.22
@@ -5950,45 +6316,8 @@ if (!prefersReducedMotion) {
     { opacity: 1, y: 0, ease: 'none' },
     0.3
   );
-} else {
-  gsap.set('.brand-level-steps, .brand-level-title, .start-project-btn, .brand-level-socials', { opacity: 1, clearProps: 'transform' });
-}
+});
 
-
-// Kenes-style card reveal: fade + rise for branding cards only
-// (illustration cards are revealed by the Branding → Illustration handoff above)
-const allCards = brandingCards.length
-  ? brandingCards
-  : Array.from(document.querySelectorAll('.project-card-wrapper'));
-const cardRevealY = FINE_CARD_MQ.matches ? 40 : 0;
-const cardRevealDuration = FINE_CARD_MQ.matches ? 1 : 1.55;
-const cardRevealStagger = FINE_CARD_MQ.matches ? 0.08 : 0.14;
-const cardRevealEase = FINE_CARD_MQ.matches ? 'power3.out' : 'power2.out';
-const cardRevealStart = FINE_CARD_MQ.matches ? 'top 85%' : 'top 92%';
-
-if (prefersReducedMotion) {
-  gsap.set(document.querySelectorAll('.project-card-wrapper'), { opacity: 1, clearProps: 'transform' });
-} else {
-  gsap.set(allCards, cardRevealY ? { opacity: 0, y: cardRevealY } : { opacity: 0, clearProps: 'transform' });
-  ScrollTrigger.batch(allCards, {
-    start: cardRevealStart,
-    once: true,
-    onEnter: (batch) => {
-      gsap.to(batch, {
-        opacity: 1,
-        ...(cardRevealY ? { y: 0 } : {}),
-        duration: cardRevealDuration,
-        stagger: cardRevealStagger,
-        ease: cardRevealEase,
-        force3D: !!cardRevealY,
-        overwrite: 'auto',
-        onComplete: () => {
-          // Keep transforms on branding cards so section-end exit scrub can run like hero
-        }
-      });
-    }
-  });
-}
 
 function refreshScrollLayout() {
   ScrollTrigger.refresh();
@@ -5999,97 +6328,17 @@ window.addEventListener('orientationchange', () => {
   setTimeout(refreshScrollLayout, 280);
 });
 
-/* Mobile cases — horizontal swipe carousel */
-function destroyCasesCarousels() {
-  document.querySelectorAll('.cases-carousel-dots').forEach((el) => el.remove());
-  document.querySelectorAll('.section-cases').forEach((track) => {
-    track.classList.remove('is-carousel');
-    if (track._casesCarouselCleanup) {
-      track._casesCarouselCleanup();
-      track._casesCarouselCleanup = null;
-    }
-  });
-}
-
-function initCasesCarousels() {
-  destroyCasesCarousels();
-  if (!PHONE_MQ.matches) return;
-
-  document.querySelectorAll('.section-cases').forEach((track) => {
-    const cards = [...track.querySelectorAll('.project-card-wrapper')];
-    if (cards.length < 2) return;
-
-    track.classList.add('is-carousel');
-    gsap.set(cards, { opacity: 1, clearProps: 'transform' });
-
-    const dots = document.createElement('div');
-    dots.className = 'cases-carousel-dots';
-    dots.setAttribute('role', 'tablist');
-    dots.setAttribute('aria-label', t('modal.projects'));
-
-    cards.forEach((card, i) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'cases-carousel-dot' + (i === 0 ? ' is-active' : '');
-      dot.setAttribute('aria-label', t('modal.goToProject').replace('{n}', String(i + 1)));
-      dot.addEventListener('click', () => {
-        card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      });
-      dots.appendChild(dot);
-    });
-
-    track.insertAdjacentElement('afterend', dots);
-
-    const syncDots = () => {
-      const trackRect = track.getBoundingClientRect();
-      const centerX = trackRect.left + trackRect.width / 2;
-      let best = 0;
-      let bestDist = Infinity;
-      cards.forEach((card, i) => {
-        const r = card.getBoundingClientRect();
-        const dist = Math.abs(r.left + r.width / 2 - centerX);
-        if (dist < bestDist) {
-          bestDist = dist;
-          best = i;
-        }
-      });
-      dots.querySelectorAll('.cases-carousel-dot').forEach((dot, i) => {
-        dot.classList.toggle('is-active', i === best);
-      });
-    };
-
-    const onScroll = () => {
-      window.requestAnimationFrame(syncDots);
-    };
-
-    const onPointerDown = (e) => {
-      casesSwipeMoved = false;
-      casesSwipeStartX = e.clientX;
-    };
-    const onPointerMove = (e) => {
-      if (Math.abs(e.clientX - casesSwipeStartX) > 12) casesSwipeMoved = true;
-    };
-
-    track.addEventListener('scroll', onScroll, { passive: true });
-    track.addEventListener('pointerdown', onPointerDown, { passive: true });
-    track.addEventListener('pointermove', onPointerMove, { passive: true });
-    track._casesCarouselCleanup = () => {
-      track.removeEventListener('scroll', onScroll);
-      track.removeEventListener('pointerdown', onPointerDown);
-      track.removeEventListener('pointermove', onPointerMove);
-    };
-
-    syncDots();
-  });
-}
-
-initCasesCarousels();
-PHONE_MQ.addEventListener('change', () => {
-  initCasesCarousels();
-  refreshScrollLayout();
-});
-window.addEventListener('orientationchange', () => {
-  setTimeout(initCasesCarousels, 300);
+document.querySelectorAll('.work-track').forEach((track) => {
+  track.addEventListener('pointerdown', (event) => {
+    casesSwipeMoved = false;
+    casesSwipeStartX = event.clientX;
+  }, { passive: true });
+  track.addEventListener('pointermove', (event) => {
+    if (Math.abs(event.clientX - casesSwipeStartX) > 12) casesSwipeMoved = true;
+  }, { passive: true });
+  track.addEventListener('pointercancel', () => {
+    casesSwipeMoved = true;
+  }, { passive: true });
 });
 
 
@@ -6193,11 +6442,14 @@ dropdownLinks.forEach(link => {
     forceCloseDropdown();
 
     const projectId = link.getAttribute('data-project-target');
-    const targetCard = document.querySelector(`.project-card[data-project="${projectId}"]`);
+    const group = link.dataset.workGroup ? document.getElementById(link.dataset.workGroup) : document;
+    const targetCard = group?.querySelector(`.project-card[data-project="${projectId}"]`);
     
     if (targetCard) {
       const cardWrapper = targetCard.closest('.project-card-wrapper');
       
+      const track = cardWrapper.closest('.work-track');
+      if (track) track.scrollLeft += cardWrapper.getBoundingClientRect().left - track.getBoundingClientRect().left;
       smoothScrollTo(cardWrapper, 1.1, 120, () => {
         ScrollTrigger.refresh();
       });
@@ -6565,54 +6817,6 @@ const artistTrigger = document.getElementById('artist-trigger');
 if (artistTrigger) artistTrigger.addEventListener('click', openArtistModal);
 
 /* Start a project — desktop: copy email; phone: open mail app */
-const startProjectBtn = document.getElementById('start-project-btn');
-let startProjectCopiedTimer = null;
-
-async function copyStartProjectEmail() {
-  if (!startProjectBtn) return;
-  const email = startProjectBtn.getAttribute('data-email') || 'danayel97@gmail.com';
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(email);
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = email;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-    }
-    startProjectBtn.classList.add('is-copied');
-    applyStartProjectAria();
-    clearTimeout(startProjectCopiedTimer);
-    startProjectCopiedTimer = window.setTimeout(() => {
-      startProjectBtn.classList.remove('is-copied');
-      applyStartProjectAria();
-    }, 1800);
-  } catch (_) {
-    window.location.href = `mailto:${email}`;
-  }
-}
-
-if (startProjectBtn) {
-  const email = startProjectBtn.getAttribute('data-email') || 'danayel97@gmail.com';
-  const syncStartProjectAria = () => applyStartProjectAria();
-  syncStartProjectAria();
-  PHONE_MQ.addEventListener('change', syncStartProjectAria);
-
-  startProjectBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    if (PHONE_MQ.matches) {
-      window.location.href = `mailto:${email}`;
-      return;
-    }
-    copyStartProjectEmail();
-  });
-}
-
 /* About — read more on mobile */
 const aboutReadMore = document.getElementById('about-read-more');
 const aboutTextCollapsible = document.getElementById('about-text-collapsible');
@@ -6826,6 +7030,144 @@ document.addEventListener('site-langchange', () => {
   requestAnimationFrame(fitAboutToPhoto);
 });
 
+})();
+</script>
+<script>
+(() => {
+  const template = document.getElementById('hero-motion');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reducedMotion.matches) return;
+
+  const media = template.content.cloneNode(true);
+  const video = media.querySelector('video');
+  const button = media.querySelector('button');
+  const phone = window.matchMedia('(max-width: 767px)');
+  const setVideoSource = () => {
+    video.src = phone.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
+  };
+  setVideoSource();
+  template.after(media);
+
+  function syncButton() {
+    const key = video.paused ? 'hero.play' : 'hero.pause';
+    button.dataset.i18n = key;
+    button.textContent = document.documentElement.lang === 'ru'
+      ? (video.paused ? 'Воспроизвести анимацию' : 'Приостановить анимацию')
+      : (video.paused ? 'Play animation' : 'Pause animation');
+  }
+
+  video.addEventListener('playing', () => { video.hidden = false; });
+  video.addEventListener('play', syncButton);
+  video.addEventListener('pause', syncButton);
+  video.addEventListener('error', () => {
+    video.hidden = true;
+    button.hidden = true;
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
+      video.pause();
+      video.hidden = true;
+    }
+  });
+  button.addEventListener('click', () => {
+    if (video.paused) video.play().catch(() => {});
+    else video.pause();
+  });
+  phone.addEventListener('change', () => {
+    const shouldPlay = !video.paused && !reducedMotion.matches;
+    video.hidden = true;
+    setVideoSource();
+    if (shouldPlay) video.play().catch(syncButton);
+    else syncButton();
+  });
+  video.muted = true;
+  video.play().catch(syncButton);
+  button.hidden = false;
+  syncButton();
+})();
+</script>
+<script>
+document.querySelectorAll('.work-group').forEach((group) => {
+  const track = group.querySelector('.work-track');
+  const controls = group.querySelector('.work-group-controls');
+  if (!track || !controls) return;
+  const previous = controls.querySelector('[data-step="-1"]');
+  const next = controls.querySelector('[data-step="1"]');
+  const cards = [...track.children];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const end = () => track.scrollWidth - track.clientWidth;
+
+  function syncControls() {
+    controls.hidden = end() <= 2;
+    previous.setAttribute('aria-disabled', String(track.scrollLeft <= 2));
+    next.setAttribute('aria-disabled', String(track.scrollLeft >= end() - 2));
+  }
+
+  controls.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button || button.getAttribute('aria-disabled') === 'true') return;
+
+    const current = track.scrollLeft;
+    const left = track.getBoundingClientRect().left;
+    const points = cards.map((card) =>
+      Math.min(end(), current + card.getBoundingClientRect().left - left)
+    );
+    const target = button === next
+      ? (points.find((point) => point > current + 2) ?? end())
+      : ([...points].reverse().find((point) => point < current - 2) ?? 0);
+    track.scrollTo({ left: target, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  });
+
+  track.addEventListener('scroll', syncControls, { passive: true });
+  const resize = new ResizeObserver(syncControls);
+  resize.observe(track);
+  syncControls();
+});
+</script>
+<script>
+(() => {
+  const viewer = document.getElementById('testimonial-viewer');
+  if (typeof viewer.showModal !== 'function') return;
+
+  const image = viewer.querySelector('img');
+  const links = [...document.querySelectorAll('.testimonial-image')];
+  let activeIndex = 0;
+
+  function showTestimonial(index) {
+    activeIndex = (index + links.length) % links.length;
+    const link = links[activeIndex];
+    image.src = link.href;
+    image.alt = link.querySelector('img').alt;
+  }
+
+  links.forEach((link, index) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      showTestimonial(index);
+      link.focus({ preventScroll: true });
+      viewer.showModal();
+    });
+  });
+  viewer.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (button?.dataset.step) showTestimonial(activeIndex + Number(button.dataset.step));
+    else if (!button && event.target !== image) viewer.close();
+  });
+  viewer.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showTestimonial(activeIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+})();
+</script>
+<script>
+(() => {
+  const hero = document.getElementById('hero');
+  const nav = document.querySelector('nav.is-over-hero');
+  const observer = new IntersectionObserver(([entry]) => {
+    nav.classList.toggle('is-over-hero', entry.isIntersecting);
+  }, { rootMargin: '-56px 0px 0px 0px' });
+  observer.observe(hero);
 })();
 </script>
 </body>
