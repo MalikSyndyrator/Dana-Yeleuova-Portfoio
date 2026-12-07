@@ -1467,7 +1467,6 @@ body.project-modal-open .modal-close-btn--project::after {
 }
 .modal-project-summary {
   max-width: 720px;
-  margin-inline-start: auto;
 }
 .modal-project-facts {
   display: grid;
@@ -3076,6 +3075,10 @@ nav.is-over-hero .nav-lang-opt.is-active::after {
   overflow: hidden;
   background: #e8e0d0;
 }
+.hero-banner picture {
+  position: absolute;
+  inset: 0;
+}
 .hero-banner-poster {
   width: 100%;
   height: 100%;
@@ -3491,9 +3494,12 @@ html:has(#testimonial-viewer[open]) {
   <!-- HERO РЎР•РљР¦РРЇ -->
   <section id="hero" aria-labelledby="hero-banner-name">
     <div class="hero-banner">
-      <img class="hero-banner-poster" src="homepage/postcard-loop-poster.webp" alt="" fetchpriority="high"/>
+      <picture>
+        <source media="(max-width: 767px)" srcset="homepage/postcard-mobile-poster.webp"/>
+        <img class="hero-banner-poster" src="homepage/postcard-loop-poster.webp" alt="" fetchpriority="high"/>
+      </picture>
       <template id="hero-motion">
-        <video class="hero-banner-video" src="homepage/postcard-loop.mp4" muted loop playsinline hidden aria-hidden="true"></video>
+        <video class="hero-banner-video" data-desktop-src="homepage/postcard-loop.mp4" data-mobile-src="homepage/postcard-mobile.mp4" muted loop playsinline hidden aria-hidden="true"></video>
         <button class="hero-banner-toggle" type="button" hidden data-i18n="hero.pause">Pause animation</button>
       </template>
       <p class="hero-banner-name" id="hero-banner-name">Dana Does Design</p>
@@ -5153,22 +5159,18 @@ const MALU_GALLERY_ROWS = [
 ];
 
 const FIORA_GALLERY_ROWS = [
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+  { cols: 2, items: [
     { src: `${FIORA_FOLDER}/post-14.webp`, label: 'Instagram post' },
     { src: `${FIORA_FOLDER}/post-13.webp`, label: 'Instagram post' }
-  ]},
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
-    { src: `${FIORA_FOLDER}/post-15.webp`, label: 'Instagram post' },
-    { src: `${FIORA_FOLDER}/post-16.webp`, label: 'Instagram post' }
-  ]},
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
-    { src: `${FIORA_FOLDER}/post-17.webp`, label: 'Instagram post' },
-    { src: `${FIORA_FOLDER}/post-18.webp`, label: 'Instagram post' }
-  ]},
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+  ] },
+  { cols: 2, items: [
+    { src: `${FIORA_FOLDER}/post-16.webp`, label: 'Instagram post' },
+    { src: `${FIORA_FOLDER}/post-17.webp`, label: 'Instagram post' }
+  ] },
+  { cols: 2, items: [
     { src: `${FIORA_FOLDER}/post-20.webp`, label: 'Instagram post' },
     { src: `${FIORA_FOLDER}/post-19.webp`, label: 'Instagram post' }
-  ]}
+  ] }
 ];
 
 const BLOOM_FOLDER = 'Bloom';
@@ -5191,26 +5193,21 @@ const BLOOM_GALLERY_ROWS = [
 const FLEUR_BALLET_FOLDER = 'Fleur Ballet';
 
 const FLEUR_BALLET_GALLERY_ROWS = [
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+  { cols: 2, items: [
     { src: `${FLEUR_BALLET_FOLDER}/post-09.webp` },
     { src: `${FLEUR_BALLET_FOLDER}/post-04.webp` }
-  ]},
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
+  ] },
+  { cols: 1, items: [
+    { src: `${FLEUR_BALLET_FOLDER}/instagram-horizontal.webp` }
+  ] },
+  { cols: 2, items: [
     { src: `${FLEUR_BALLET_FOLDER}/post-06.webp` },
     { src: `${FLEUR_BALLET_FOLDER}/post-30.webp` }
-  ]},
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
-    { src: `${FLEUR_BALLET_FOLDER}/post-31.webp` },
-    { src: `${FLEUR_BALLET_FOLDER}/post-13.webp` }
-  ]},
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
-    { src: `${FLEUR_BALLET_FOLDER}/post-10.webp` },
-    { src: `${FLEUR_BALLET_FOLDER}/post-11.webp` }
-  ]},
-  { cols: 2, rowClass: 'draftt-gallery-row--match-size', items: [
-    { src: `${FLEUR_BALLET_FOLDER}/post-33.webp` },
-    { src: `${FLEUR_BALLET_FOLDER}/post-34.webp` }
-  ]}
+  ] },
+  { cols: 2, items: [
+    { src: `${FLEUR_BALLET_FOLDER}/post-13.webp` },
+    { src: `${FLEUR_BALLET_FOLDER}/post-10.webp` }
+  ] }
 ];
 
 const SAPAR_GALLERY_ROWS = [
@@ -6775,6 +6772,11 @@ document.addEventListener('site-langchange', () => {
   const media = template.content.cloneNode(true);
   const video = media.querySelector('video');
   const button = media.querySelector('button');
+  const phone = window.matchMedia('(max-width: 767px)');
+  const setVideoSource = () => {
+    video.src = phone.matches ? video.dataset.mobileSrc : video.dataset.desktopSrc;
+  };
+  setVideoSource();
   template.after(media);
 
   function syncButton() {
@@ -6801,6 +6803,13 @@ document.addEventListener('site-langchange', () => {
   button.addEventListener('click', () => {
     if (video.paused) video.play().catch(() => {});
     else video.pause();
+  });
+  phone.addEventListener('change', () => {
+    const shouldPlay = !video.paused && !reducedMotion.matches;
+    video.hidden = true;
+    setVideoSource();
+    if (shouldPlay) video.play().catch(syncButton);
+    else syncButton();
   });
   video.muted = true;
   video.play().catch(syncButton);
