@@ -2689,7 +2689,7 @@ body.project-modal-open .modal-close-btn--project::after {
     word-break: break-word;
   }
   .brand-level {
-    padding: 64px var(--page-gutter) 56px;
+    padding: 64px var(--page-gutter) max(132px, 19svh);
   }
   .brand-level-title {
     font-size: clamp(24px, 7vw, 36px);
@@ -3299,8 +3299,8 @@ html:has(#testimonial-viewer[open]) {
 #testimonial-viewer {
   position: fixed;
   inset: 0;
-  width: fit-content;
-  max-width: calc(100vw - 28px);
+  width: min(calc(80dvh + 36px), calc(100vw - 16px));
+  max-width: none;
   max-height: 100dvh;
   margin: auto;
   padding: 0;
@@ -3330,9 +3330,9 @@ html:has(#testimonial-viewer[open]) {
 }
 #testimonial-viewer img {
   display: block;
+  width: 100%;
   max-width: 100%;
   max-height: calc(100dvh - 76px);
-  width: auto;
   height: auto;
   object-fit: contain;
 }
@@ -3535,6 +3535,32 @@ html:has(#project-search-dialog[open]) {
 .project-search-close:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -3px;
+}
+#contact .brand-level-title,
+#contact .brand-level-socials {
+  opacity: 1;
+  transform: none;
+}
+.testimonial-viewer-stage {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: clamp(2px, 1vw, 12px);
+}
+.testimonial-viewer-arrow {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #fcf6e4;
+  font: 700 28px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.testimonial-viewer-arrow:hover,
+.testimonial-viewer-arrow:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: -2px;
+  border-radius: 50%;
 }
 </style>
 </head>
@@ -3908,7 +3934,11 @@ html:has(#project-search-dialog[open]) {
     <form method="dialog">
       <button type="submit" class="testimonial-viewer-close" data-i18n="modal.close" autofocus>Close</button>
     </form>
-    <img alt=""/>
+    <div class="testimonial-viewer-stage">
+      <button type="button" class="testimonial-viewer-arrow" data-step="-1" aria-label="Previous testimonial" data-i18n-aria="home.previousTestimonial">←</button>
+      <img alt=""/>
+      <button type="button" class="testimonial-viewer-arrow" data-step="1" aria-label="Next testimonial" data-i18n-aria="home.nextTestimonial">→</button>
+    </div>
   </dialog>
 
   <!-- ABOUT ME -->
@@ -4241,6 +4271,8 @@ const I18N = {
     'home.greeting': 'Hi, I’m Dana Yeleuova',
     'home.intro': 'I’m a graphic designer with a university degree and over two years of international experience. My clients trust me with their brands so they look beautiful and make people feel something special.',
     'home.testimonials': 'Testimonials',
+    'home.previousTestimonial': 'Previous testimonial',
+    'home.nextTestimonial': 'Next testimonial',
     'home.testimonial1': 'Client testimonial 1',
     'home.testimonial2': 'Client testimonial 2',
     'home.testimonial3': 'Client testimonial 3',
@@ -4394,6 +4426,8 @@ const I18N = {
     'home.greeting': 'Привет, я Дана Елеуова',
     'home.intro': 'Я графический дизайнер с высшим образованием и опытом работы по всему миру более 2 лет. Клиенты доверяют мне свои бренды, чтобы они выглядели красиво и вызывали у зрителей особенные эмоции.',
     'home.testimonials': 'Отзывы',
+    'home.previousTestimonial': 'Предыдущий отзыв',
+    'home.nextTestimonial': 'Следующий отзыв',
     'home.testimonial1': 'Отзыв клиента 1',
     'home.testimonial2': 'Отзыв клиента 2',
     'home.testimonial3': 'Отзыв клиента 3',
@@ -6257,8 +6291,8 @@ aboutBioTl
     0.32
   );
 
-// Brand level CTA reveal
-if (!prefersReducedMotion) {
+// Keep the footer fully visible at the end of mobile scroll.
+gsap.matchMedia().add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
   gsap.timeline({
     scrollTrigger: {
       trigger: '#contact',
@@ -6282,9 +6316,7 @@ if (!prefersReducedMotion) {
     { opacity: 1, y: 0, ease: 'none' },
     0.3
   );
-} else {
-  gsap.set('.brand-level-title, .brand-level-email, .brand-level-socials', { opacity: 1, clearProps: 'transform' });
-}
+});
 
 
 function refreshScrollLayout() {
@@ -7098,18 +7130,33 @@ document.querySelectorAll('.work-group').forEach((group) => {
   if (typeof viewer.showModal !== 'function') return;
 
   const image = viewer.querySelector('img');
-  document.querySelectorAll('.testimonial-image').forEach((link) => {
+  const links = [...document.querySelectorAll('.testimonial-image')];
+  let activeIndex = 0;
+
+  function showTestimonial(index) {
+    activeIndex = (index + links.length) % links.length;
+    const link = links[activeIndex];
+    image.src = link.href;
+    image.alt = link.querySelector('img').alt;
+  }
+
+  links.forEach((link, index) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
-      image.src = link.href;
-      image.alt = link.querySelector('img').alt;
+      showTestimonial(index);
       link.focus({ preventScroll: true });
       viewer.showModal();
     });
   });
-  const closeButton = viewer.querySelector('.testimonial-viewer-close');
   viewer.addEventListener('click', (event) => {
-    if (event.target !== image && !closeButton.contains(event.target)) viewer.close();
+    const button = event.target.closest('button');
+    if (button?.dataset.step) showTestimonial(activeIndex + Number(button.dataset.step));
+    else if (!button && event.target !== image) viewer.close();
+  });
+  viewer.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showTestimonial(activeIndex + (event.key === 'ArrowLeft' ? -1 : 1));
   });
 })();
 </script>
