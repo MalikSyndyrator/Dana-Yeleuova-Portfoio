@@ -3659,8 +3659,8 @@ html:not(.works-page) #grid .work-track {
 .works-carousel {
   position: relative;
   aspect-ratio: 2.25;
+  margin-inline: calc(-1 * var(--page-gutter, 48px));
   overflow: hidden;
-  border-radius: 18px;
   background: #e8e0d0;
 }
 .works-carousel img {
@@ -3674,7 +3674,26 @@ html:not(.works-page) #grid .work-track {
   right: 12px;
   bottom: 12px;
   display: flex;
+  align-items: center;
   gap: 8px;
+}
+.works-carousel-controls .work-arrow {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-shadow: 0 1px 5px #191411, 0 0 3px #191411;
+}
+.works-carousel-controls .work-arrow:hover {
+  background: transparent;
+  color: #fff;
+}
+.works-carousel-controls .works-carousel-pause {
+  position: static;
+  min-height: 44px;
+}
+.works-carousel-controls .works-carousel-pause:focus-visible {
+  outline: 2px solid #fcf6e4;
+  outline-offset: 3px;
 }
 .works-page .project-search-strip {
   margin: clamp(24px, 4vw, 44px) 0 18px;
@@ -3943,9 +3962,9 @@ html.gsap-unavailable .home-featured-work .project-card::after {
         <img class="works-slide" alt="" width="1920" height="964" fetchpriority="high"/>
         <img class="works-slide" alt="" width="1920" height="964" aria-hidden="true"/>
         <div class="works-carousel-controls">
-          <button type="button" class="work-arrow works-carousel-pause" aria-label="Pause slideshow" data-i18n-aria="works.pauseCarousel">Ⅱ</button>
           <button type="button" class="work-arrow" data-slide="-1" aria-label="Previous image" data-i18n-aria="works.previous">←</button>
           <button type="button" class="work-arrow" data-slide="1" aria-label="Next image" data-i18n-aria="works.next">→</button>
+          <button type="button" class="hero-banner-toggle works-carousel-pause" data-i18n="hero.pause">Pause animation</button>
         </div>
       </div>
     </section>
@@ -4665,8 +4684,6 @@ const I18N = {
     'project.22.alt': 'Business cards for third coworking',
     'project.22.services': 'Brand Identity, Logo Design, Merch Design, Business Card Design, Cup Design, Branding',
     'project.14.services': 'Illustrator, Print Designer, Mascot Design, Brand Identity, Flower Shop Design',
-    'works.pauseCarousel': 'Pause slideshow',
-    'works.playCarousel': 'Play slideshow',
     'project.21.title': 'Social Media Design for Buondì Café',
     'project.21.meta': 'Social media templates',
     'project.21.alt': 'Buondì Café social media post designs',
@@ -4692,10 +4709,10 @@ const I18N = {
     'works.title': 'Works',
     'works.back': 'Back',
     'works.showAll': 'Show all work',
-    'works.showCategory.branding': 'Show all branding work',
-    'works.showCategory.print': 'Show all print work',
-    'works.showCategory.social': 'Show all social media work',
-    'works.showCategory.events': 'Show all event work',
+    'works.showCategory.branding': 'Show all branding designs',
+    'works.showCategory.print': 'Show all print designs',
+    'works.showCategory.social': 'Show all social media designs',
+    'works.showCategory.events': 'Show all event designs',
     'works.showCategory.illustration': 'Show all illustrations',
     'works.featured': 'Featured projects',
     'works.previous': 'Previous image',
@@ -4860,8 +4877,6 @@ const I18N = {
     'project.22.alt': 'Визитки коворкинга third',
     'project.22.services': 'Айдентика бренда, Дизайн логотипа, Дизайн мерча, Дизайн визиток, Дизайн стаканчиков, Брендинг',
     'project.14.services': 'Иллюстрация, Принт-дизайн, Дизайн маскота, Айдентика бренда, Дизайн для цветочного магазина',
-    'works.pauseCarousel': 'Приостановить слайд-шоу',
-    'works.playCarousel': 'Запустить слайд-шоу',
     'project.21.title': 'Дизайн соцсетей для кафе Бонди',
     'project.21.meta': 'Шаблоны для соцсетей',
     'project.21.alt': 'Дизайн постов для кофейни Buondì',
@@ -5476,10 +5491,9 @@ function initWorksPage() {
   }
 
   function updatePlayback() {
-    const key = playing ? 'works.pauseCarousel' : 'works.playCarousel';
-    pauseButton.dataset.i18nAria = key;
-    pauseButton.setAttribute('aria-label', t(key));
-    pauseButton.textContent = playing ? 'Ⅱ' : '▶';
+    const key = playing ? 'hero.pause' : 'hero.play';
+    pauseButton.dataset.i18n = key;
+    pauseButton.textContent = t(key);
     scheduleSlide();
   }
 
