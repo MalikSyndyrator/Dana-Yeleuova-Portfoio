@@ -3282,23 +3282,14 @@ nav.is-over-hero .nav-lang-opt.is-active::after {
   margin-top: clamp(18px, 3vw, 36px);
 }
 .home-slots--testimonial {
-  --review-gap: clamp(10px, 2vw, 22px);
-  grid-template-columns: none;
-  grid-auto-flow: column;
-  grid-auto-columns: max(174px, calc((100% - 2 * var(--review-gap)) / 3));
-  gap: var(--review-gap);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 22px);
   max-width: 840px;
   margin-inline: auto;
   padding: 3px 3px 8px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 3px;
-  scrollbar-width: thin;
 }
 .testimonial-image {
   display: block;
-  scroll-snap-align: start;
   cursor: zoom-in;
 }
 .testimonial-image img {
@@ -4347,7 +4338,7 @@ html.gsap-unavailable .home-featured-work .project-card::after {
 
   <section class="home-only home-section home-testimonials" aria-labelledby="testimonials-title">
     <h2 id="testimonials-title" data-i18n="home.testimonials">Testimonials</h2>
-    <div class="home-slots home-slots--testimonial" tabindex="0" role="group" aria-labelledby="testimonials-title">
+    <div class="home-slots home-slots--testimonial" role="group" aria-labelledby="testimonials-title">
       <a class="testimonial-image" href="homepage/reviews/1.webp">
         <img src="homepage/reviews/1.webp" alt="Client testimonial 1" data-i18n-alt="home.testimonial1" width="1080" height="1350" loading="lazy" decoding="async"/>
       </a>
