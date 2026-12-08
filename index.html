@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<base href="/"/>
+<script>
+const openingWorks = /^\/works\/?$/.test(location.pathname);
+if (openingWorks) document.documentElement.classList.add('works-page');
+const returningFromWorks = new URLSearchParams(location.search).get('from') === 'works'
+  || (document.referrer && new URL(document.referrer).origin === location.origin
+    && /^\/works\/?$/.test(new URL(document.referrer).pathname));
+if (openingWorks || returningFromWorks) document.documentElement.classList.add('skip-loader');
+</script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
 <script>
@@ -3602,6 +3611,279 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
 #project-search-dialog::-webkit-scrollbar {
   display: none;
 }
+html:not(.works-page) .works-only,
+.works-page .home-only,
+.works-page #grid > .work-group,
+.works-cards [hidden] {
+  display: none !important;
+}
+.works-page #main-wrapper {
+  padding-top: clamp(88px, 11vw, 128px);
+}
+.works-page nav.is-over-hero {
+  background: #fcf6e4;
+}
+.works-page nav.is-over-hero :is(.nav-logo, .nav-links > li > a, .nav-lang-toggle) {
+  color: #393737;
+}
+.nav-logo { text-decoration: none; }
+html:not(.works-page) #grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+html:not(.works-page) #grid .work-group {
+  margin: 0;
+  min-width: 0;
+}
+html:not(.works-page) #grid .work-track {
+  display: block;
+  overflow: visible;
+}
+.works-all-link {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: inline-block;
+  margin-top: 12px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: #393737;
+  color: #fcf6e4;
+  text-decoration: none;
+}
+.works-hero h1 {
+  margin: 0 0 18px;
+  font: 400 clamp(29px, 5vw, 60px)/1.1 'Libre Baskerville', serif;
+  letter-spacing: -.035em;
+}
+.works-carousel {
+  position: relative;
+  aspect-ratio: 2.25;
+  margin-inline: calc(-1 * var(--page-gutter, 48px));
+  overflow: hidden;
+  background: #e8e0d0;
+}
+.works-carousel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.works-carousel-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.works-carousel-controls .work-arrow {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-shadow: 0 1px 5px #191411, 0 0 3px #191411;
+}
+.works-carousel-controls .work-arrow:hover {
+  background: transparent;
+  color: #fff;
+}
+.works-carousel-controls .works-carousel-pause {
+  position: static;
+  min-height: 44px;
+}
+.works-carousel-controls .works-carousel-pause:focus-visible {
+  outline: 2px solid #fcf6e4;
+  outline-offset: 3px;
+}
+.works-page .project-search-strip {
+  margin: clamp(24px, 4vw, 44px) 0 18px;
+}
+.works-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px clamp(14px, 3vw, 36px);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.works-filters button {
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #393737;
+  font: 600 13px/1.2 system-ui, sans-serif;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.works-filters button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: .42em;
+  text-decoration-thickness: 2px;
+}
+.works-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 20px;
+  margin-top: 22px;
+}
+.works-cards .project-card-wrapper {
+  opacity: 1;
+  transform: none;
+  min-width: 0;
+}
+.works-cards .project-card {
+  aspect-ratio: 16 / 10;
+}
+@media (max-width: 900px) {
+  .works-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  html:not(.works-page) #grid,
+  .works-cards { grid-template-columns: minmax(0, 1fr); }
+  .works-carousel { aspect-ratio: 1.65; }
+}
+.skip-loader #loader {
+  display: none !important;
+}
+.skip-loader .nav-logo,
+.skip-loader .nav-links li > a,
+.skip-loader .nav-lang-toggle {
+  opacity: 1;
+  transform: none;
+}
+.home-featured-work {
+  min-width: 0;
+}
+.category-works-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  color: #393737;
+  font-size: .85rem;
+  text-underline-offset: .22em;
+}
+#works-filters { scroll-margin-top: 100px; }
+.home-featured-work > h2 {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+  font: 700 clamp(18px, 2.2vw, 26px)/1.2 'Libre Baskerville', serif;
+}
+.home-featured-work .project-card-footer { margin-top: 9px; }
+.home-featured-work .project-card-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+html.gsap-unavailable .home-featured-work .project-card::after {
+  content: attr(data-title);
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  color: #fff;
+  text-shadow: 0 1px 5px #393737;
+  font: 700 16px/1.2 'Libre Baskerville', serif;
+}
+.home-featured-work .project-card-meta { margin-top: 2px; }
+.home-featured-work .project-card-meta::before { content: '— '; }
+@media (max-width: 620px) {
+  .home-featured-work + .home-featured-work { margin-top: 12px; }
+}
+.home-featured-work .project-card-wrapper {
+  opacity: 1;
+  transform: none;
+}
+.home-featured-work .project-card {
+  aspect-ratio: 16 / 10;
+}
+.works-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 10px;
+  color: #393737;
+  text-decoration: none;
+}
+.works-back:hover { text-decoration: underline; }
+.works-carousel .works-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .7s ease-in-out;
+}
+.works-carousel .works-slide.is-current { opacity: 1; }
+.works-carousel-controls { z-index: 1; }
+.works-filters button { transition: color .18s ease, text-decoration-color .18s ease; }
+.works-filters button:not([aria-pressed="true"]) { color: #766d61; }
+.works-filters button:hover { color: #393737; }
+@media (prefers-reduced-motion: reduce) {
+  .works-carousel .works-slide, .works-filters button { transition: none; }
+}
+.testimonial-image {
+  -webkit-tap-highlight-color: transparent;
+}
+.testimonial-image:focus { outline: none; }
+@media (hover: hover) and (pointer: fine) {
+  .testimonial-image:focus-visible { outline: 2px solid #393737; }
+}
+.image-viewer-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.image-viewer-toolbar .testimonial-viewer-close { margin: 0 0 0 4px; }
+.image-viewer-zoom {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #fcf6e4;
+  font: 24px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.image-viewer-zoom:disabled { opacity: .4; }
+.image-viewer-viewport {
+  height: min(calc(100dvh - 76px), 780px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  align-content: safe center;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+.image-viewer-viewport::-webkit-scrollbar { display: none; }
+#testimonial-viewer .image-viewer-viewport img {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+}
+#testimonial-viewer[data-mode="case"] .testimonial-viewer-stage {
+  grid-template-columns: minmax(0, 1fr);
+}
+#testimonial-viewer[data-mode="case"] .testimonial-viewer-arrow { display: none; }
+@media (max-width: 767px) {
+  #m-gallery img, #m-img { cursor: zoom-in; }
+}
+[data-project="03"] .project-card-overlay-services,
+[data-project="13"] .project-card-overlay-services {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+}
+[data-project="03"] .project-card-overlay-services li,
+[data-project="13"] .project-card-overlay-services li {
+  font-size: clamp(10px, 1.05vw, 13px);
+  line-height: 1.2;
+}
 </style>
 </head>
 <body>
@@ -3627,7 +3909,7 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
      РќРђР’РР“РђР¦РРЇ
      в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ -->
 <nav class="is-over-hero">
-  <div class="nav-logo">Dana Yeleuova</div>
+  <a class="nav-logo" href="/">Dana Yeleuova</a>
   <ul class="nav-links" id="nav-menu">
     <li class="nav-lang-item">
       <button type="button" class="nav-lang-toggle" id="lang-toggle" aria-label="Switch to Russian">
@@ -3636,27 +3918,9 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
         <span class="nav-lang-opt" data-set-lang="ru">RU</span>
       </button>
     </li>
-    <li class="nav-work-wrapper">
-      <a href="#" id="work-nav-trigger" data-i18n="nav.work">Work</a>
-      <ul class="work-dropdown" id="work-dropdown">
-        <li class="work-dropdown-label" data-i18n="work.branding">Branding/Logo design</li>
-        <li><a href="#" data-project-target="03">Athena</a></li>
-        <li><a href="#" data-project-target="16">Fleur Ballet</a></li>
-        <li><a href="#" data-project-target="15">Shades of Bloom</a></li>
-        <li class="work-dropdown-label" data-i18n="work.event-print">Print Design for Events</li>
-        <li><a href="#" data-project-target="19">Type Shift</a></li>
-        <li class="work-dropdown-label" data-i18n="work.cafe-menus">Café Menus</li>
-        <li><a href="#" data-project-target="13">Matcha Verde</a></li>
-        <li><a href="#" data-project-target="18">Malu Bakery</a></li>
-        <li><a href="#" data-work-group="cafe-menus" data-project-target="17" data-i18n="project.17.title">Watercolor desserts series</a></li>
-        <li class="work-dropdown-label" data-i18n="work.book-brand-illustration">Book and Brand Illustration</li>
-        <li><a href="#" data-work-group="book-brand-illustration" data-project-target="17" data-i18n="project.17.title">Watercolor desserts series</a></li>
-        <li><a href="#" data-project-target="06">This Is Me</a></li>
-        <li><a href="#" data-project-target="14">FIORA</a></li>
-      </ul>
-    </li>
-    <li><a href="#" id="about-nav-trigger" data-i18n="nav.about">About</a></li>
-    <li><a href="#" id="contact-nav-trigger" data-i18n="nav.contact">Contact</a></li>
+    <li><a href="/works" id="work-nav-trigger" data-i18n="nav.work">Work</a></li>
+    <li><a href="/#about" id="about-nav-trigger" data-i18n="nav.about">About</a></li>
+    <li><a href="/#contact" id="contact-nav-trigger" data-i18n="nav.contact">Contact</a></li>
   </ul>
 </nav>
 
@@ -3669,7 +3933,7 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
 <div id="main-wrapper">
   
   <!-- HERO РЎР•РљР¦РРЇ -->
-  <section id="hero" aria-labelledby="hero-banner-name">
+  <section class="home-only" id="hero" aria-labelledby="hero-banner-name">
     <div class="hero-banner">
       <picture>
         <source media="(max-width: 767px)" srcset="homepage/postcard-mobile-poster.webp"/>
@@ -3682,7 +3946,7 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
       <p class="hero-banner-name" id="hero-banner-name">Dana Does Design</p>
     </div>
   </section>
-  <section class="home-section home-intro">
+  <section class="home-only home-section home-intro">
     <h1 id="home-intro-title" data-i18n="home.greeting">Hi, I’m Dana Yeleuova</h1>
     <p data-i18n="home.intro">I’m a graphic designer with a university degree and a drive to create. I’ve worked with clients around the world for nearly three years. My clients trust my creative vision to help their brands leave a lasting impression.</p>
   </section>
@@ -3691,7 +3955,20 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
        РЎР•РўРљРђ РџР РћР•РљРўРћР’ (РљР»РёРє РѕС‚РєСЂС‹РІР°РµС‚ РїСЂРѕРµРєС‚)
        в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ -->
   <main id="grid">
-    <div class="project-search-strip" id="project-search-strip" hidden>
+    <section class="works-only works-hero" aria-labelledby="works-title">
+      <a class="works-back" href="/?from=works"><span aria-hidden="true">←</span> <span data-i18n="works.back">Back</span></a>
+      <h1 id="works-title" data-i18n="works.title">Works</h1>
+      <div class="works-carousel" aria-label="Featured projects" data-i18n-aria="works.featured">
+        <img class="works-slide" alt="" width="1920" height="964" fetchpriority="high"/>
+        <img class="works-slide" alt="" width="1920" height="964" aria-hidden="true"/>
+        <div class="works-carousel-controls">
+          <button type="button" class="work-arrow" data-slide="-1" aria-label="Previous image" data-i18n-aria="works.previous">←</button>
+          <button type="button" class="work-arrow" data-slide="1" aria-label="Next image" data-i18n-aria="works.next">→</button>
+          <button type="button" class="hero-banner-toggle works-carousel-pause" data-i18n="hero.pause">Pause animation</button>
+        </div>
+      </div>
+    </section>
+    <div class="project-search-strip works-only" id="project-search-strip" hidden>
       <label for="project-search" data-i18n="search.label">Search what you want</label>
       <input type="text" inputmode="search" enterkeyhint="search" id="project-search" autocomplete="off" placeholder="e.g. business card design" data-i18n-placeholder="search.example" aria-haspopup="dialog" aria-controls="project-search-dialog"/>
     </div>
@@ -3706,6 +3983,15 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
         <div id="project-search-results"></div>
       </div>
     </dialog>
+    <div id="works-filters" class="works-only works-filters" aria-label="Project categories" data-i18n-aria="works.filters">
+      <button type="button" data-work-filter="all" data-i18n="works.filter.all" aria-pressed="true">All</button>
+      <button type="button" data-work-filter="branding" data-i18n="works.filter.branding" aria-pressed="false">Branding</button>
+      <button type="button" data-work-filter="print" data-i18n="works.filter.print" aria-pressed="false">Print</button>
+      <button type="button" data-work-filter="social" data-i18n="works.filter.social" aria-pressed="false">Social media</button>
+      <button type="button" data-work-filter="events" data-i18n="works.filter.events" aria-pressed="false">Events</button>
+      <button type="button" data-work-filter="illustration" data-i18n="works.filter.illustration" aria-pressed="false">Illustration</button>
+    </div>
+    <div class="works-only works-cards" id="works-cards"></div>
     <section class="work-group" id="branding" aria-labelledby="branding-title">
       <header class="work-group-header">
         <h2 id="branding-title" data-i18n="work.branding">Branding/Logo design</h2>
@@ -3835,7 +4121,8 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
         </div>
       </div>
     </div>
-        <div class="project-card-wrapper">
+        <template id="malu-case-template">
+<div class="project-card-wrapper">
       <article class="project-card project-card--color proj-ar-4-5" data-project="18"
                data-title="Malu Bakery"
                data-client="PERSONAL PROJECT"
@@ -3856,6 +4143,7 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
         </div>
       </div>
     </div>
+        </template>
         <div class="project-card-wrapper">
       <article class="project-card project-card--color proj-ar-4-5" data-project="17"
                data-title="Watercolor desserts series"
@@ -3916,12 +4204,12 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
                data-role="Illustrator, Character designer"
                data-software="Procreate, InDesign"
                data-year="2024"
-               data-img="thisisme/main.webp"
+               data-img="thisisme/books2.webp"
                data-gallery="portfolio"
                data-desc="This Is Me is a series of black&amp;white mini-book illustration. The book is telling a story of Death and it’s everyday duty and it’s thoughts about life and human. It is aimed to help people that suffer with grief, making their perception of death as of a part of endless journey, not as an end. I was responsible for the character design and illustrations.">
         <img class="project-img"
-             src="thisisme/main.webp"
-             alt="This Is Me — illustration" data-i18n-alt="project.06.alt"/>
+             src="thisisme/books2.webp"
+             alt="This Is Me — book mockups" data-i18n-alt="project.06.alt"/>
       </article>
       <div class="project-card-footer">
         <div>
@@ -3953,10 +4241,111 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
     </div>
       </div>
     </section>
+    <section class="work-group" aria-labelledby="izburg-collection-title">
+      <header class="work-group-header">
+        <h2 id="izburg-collection-title" data-i18n="works.filter.print">Print</h2>
+      </header>
+      <div class="work-track">
+        <div class="project-card-wrapper">
+          <article class="project-card project-card--color proj-ar-4-5" data-project="20"
+                   data-title="Izburg Real Estate (Catalogue and Social Media)"
+                   data-role="Catalogue Design, Social Media Design, Social Media Post Templates, Editorial Layout, Real Estate Design, Construction Company Design"
+                   data-software="Figma, InDesign"
+                   data-year="2025–2026"
+                   data-img="Izburg/catalogue-cover.webp"
+                   data-gallery="portfolio"
+                   data-desc="I worked with Izburg, a construction and real estate company, during an internship as part of my university studies. I designed Instagram posts and Reels, as well as print catalogues for exhibitions.">
+            <img class="project-img" src="Izburg/catalogue-cover.webp" alt="Izburg real estate catalogue cover" data-i18n-alt="project.20.alt"/>
+          </article>
+          <div class="project-card-footer">
+            <div>
+              <h2 class="project-card-title" data-i18n="project.20.title">Izburg Real Estate (Catalogue and Social Media)</h2>
+              <p class="project-card-meta" data-i18n="project.20.meta">Catalogue and social media design</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="work-group" aria-labelledby="vit-collection-title">
+      <header class="work-group-header">
+        <h2 id="vit-collection-title" data-i18n="works.filter.branding">Branding</h2>
+      </header>
+      <div class="work-track">
+        <div class="project-card-wrapper">
+          <article class="project-card project-card--color proj-ar-4-5" data-project="08"
+                   data-title="Vit insists! Tincture bottles packaging design"
+                   data-role="Packaging Design, Illustration, Logo, Logo Design"
+                   data-software="Procreate (portrait), InDesign"
+                   data-year="2025"
+                   data-img="vitnastaivaet/case-bottle-mockup.webp"
+                   data-gallery="portfolio"
+                   data-desc="A commissioned label design for homemade tinctures made for Russian workers and residents in Vietnam. The setting inspired the nautical theme. The client asked me to draw him in a stern pose to play up the name. In Russian, «настаивать» can mean both to infuse alcohol and to insist or stand one’s ground.">
+            <img class="project-img" src="vitnastaivaet/case-bottle-mockup.webp" alt="Vit insists! tincture bottles and labels" data-i18n-alt="project.08.alt"/>
+          </article>
+          <div class="project-card-footer">
+            <div>
+              <h2 class="project-card-title" data-i18n="project.08.title">Vit insists! Tincture bottles packaging design</h2>
+              <p class="project-card-meta" data-i18n="project.08.meta">Packaging and illustration</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="work-group" aria-labelledby="buondi-collection-title">
+      <header class="work-group-header">
+        <h2 id="buondi-collection-title" data-i18n="works.filter.social">Social media</h2>
+      </header>
+      <div class="work-track">
+        <div class="project-card-wrapper">
+          <article class="project-card project-card--color proj-ar-4-5" data-project="21"
+                   data-title="Social Media Design for Buondì Café"
+                   data-role="Social Media Design, Post Design, Canva, Editable Designs, Café Design"
+                   data-software="Canva"
+                   data-year="2026"
+                   data-img="Buondi Cafe/post-cards.webp"
+                   data-gallery="portfolio"
+                   data-desc="I designed 3:4 social media post templates for Buondì, a modern café in central Florence serving specialty coffee, matcha and pastries. The goal was to capture the café’s bright, contemporary atmosphere and give the team Canva templates they could easily edit after handover.">
+            <img class="project-img" src="Buondi Cafe/post-cards.webp" alt="Buondì Café social media post designs" data-i18n-alt="project.21.alt"/>
+          </article>
+          <div class="project-card-footer">
+            <div>
+              <h2 class="project-card-title" data-i18n="project.21.title">Social Media Design for Buondì Café</h2>
+              <p class="project-card-meta" data-i18n="project.21.meta">Social media templates</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="work-group" aria-labelledby="third-collection-title">
+      <header class="work-group-header">
+        <h2 id="third-collection-title" data-i18n="works.filter.branding">Branding</h2>
+      </header>
+      <div class="work-track">
+        <div class="project-card-wrapper">
+          <article class="project-card project-card--color proj-ar-4-5" data-project="22"
+                   data-title="third"
+                   data-role="Brand Identity, Logo Design, Merch Design, Business Card Design, Cup Design, Branding"
+                   data-software="Figma, InDesign, Illustrator"
+                   data-year="2026"
+                   data-img="third/business-cards.webp"
+                   data-gallery="portfolio"
+                   data-desc="third is a contemporary coworking space designed to exist between home and the traditional office — a third place where productivity, creativity, and community naturally intersect.">
+            <img class="project-img" src="third/business-cards.webp" alt="Business cards for third coworking" data-i18n-alt="project.22.alt"/>
+          </article>
+          <div class="project-card-footer">
+            <div>
+              <h2 class="project-card-title">third</h2>
+              <p class="project-card-meta" data-i18n="project.22.meta">Coworking brand identity and print design</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <a class="home-only works-all-link" href="/works" data-i18n="works.showAll">Show all work</a>
   </main>
 
 
-  <section class="home-section home-testimonials" aria-labelledby="testimonials-title">
+  <section class="home-only home-section home-testimonials" aria-labelledby="testimonials-title">
     <h2 id="testimonials-title" data-i18n="home.testimonials">Testimonials</h2>
     <div class="home-slots home-slots--testimonial" tabindex="0" role="group" aria-labelledby="testimonials-title">
       <a class="testimonial-image" href="homepage/reviews/1.webp">
@@ -3970,19 +4359,21 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
       </a>
     </div>
   </section>
-  <dialog id="testimonial-viewer" aria-labelledby="testimonials-title">
-    <form method="dialog">
+  <dialog id="testimonial-viewer" aria-label="Image viewer" data-i18n-aria="viewer.label">
+    <form method="dialog" class="image-viewer-toolbar">
+      <button type="button" class="image-viewer-zoom" data-zoom="-1" aria-label="Zoom out" data-i18n-aria="viewer.out">−</button>
+      <button type="button" class="image-viewer-zoom" data-zoom="1" aria-label="Zoom in" data-i18n-aria="viewer.in">+</button>
       <button type="submit" class="testimonial-viewer-close" data-i18n="modal.close" autofocus>Close</button>
     </form>
     <div class="testimonial-viewer-stage">
       <button type="button" class="testimonial-viewer-arrow" data-step="-1" aria-label="Previous testimonial" data-i18n-aria="home.previousTestimonial">←</button>
-      <img alt=""/>
+      <div class="image-viewer-viewport"><img alt="" draggable="false"/></div>
       <button type="button" class="testimonial-viewer-arrow" data-step="1" aria-label="Next testimonial" data-i18n-aria="home.nextTestimonial">→</button>
     </div>
   </dialog>
 
   <!-- ABOUT ME -->
-  <section id="about">
+  <section class="home-only" id="about">
     <div class="about-container">
       <div class="about-img-wrap">
         <img class="about-img"
@@ -4015,7 +4406,7 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
     </div>
   </section>
 
-  <section class="home-section home-clients" aria-labelledby="clients-title">
+  <section class="home-only home-section home-clients" aria-labelledby="clients-title">
     <h2 id="clients-title" data-i18n="home.clients">My clients</h2>
     <svg class="client-logo-filters" aria-hidden="true" width="0" height="0">
       <defs>
@@ -4042,7 +4433,7 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
   </section>
 
   <!-- BRAND LEVEL CTA -->
-  <section id="contact" class="brand-level">
+  <section id="contact" class="home-only brand-level">
     <h2 class="brand-level-title" data-i18n="home.contact">Get in touch</h2>
     <a class="brand-level-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=danayel97%40gmail.com" target="_blank" rel="noopener noreferrer">danayel97@gmail.com</a>
     <div class="brand-level-socials">
@@ -4289,16 +4680,51 @@ const I18N = {
     'meta.description': 'Dana Yeleuova designs brand identities, menus, packaging and event print for cafés, restaurants, shops and event agencies. Bachelor’s degree in graphic design.',
     'meta.ogAlt': 'Dana Does Design over the Athena Studio membership cards',
     'name.full': 'Dana Yeleuova',
-    'project.13.services': 'Logo Design, Illustration, Brand Identity, Business Card Design, Menu Design, Packaging Design, Sticker Design',
-    'project.15.services': 'Logo Design, Illustrations, Print Design (Flower Care), Sticker Design',
-    'project.16.services': 'Brand Identity, Print & Social Media Design, Logo Design, Gift Card Design, Business Card Design',
-    'project.17.services': 'Watercolor Illustration, Menu Design',
-    'project.19.services': 'Poster Design, Ticket Design, Event Map Design, Billboard Design',
-    'project.03.services': 'Logo Design, Brand Identity, Print Design, Merch Design, Membership Card Design, Welcome Card Design',
+    'project.22.meta': 'Coworking brand identity and print design',
+    'project.22.alt': 'Business cards for third coworking',
+    'project.22.services': 'Brand Identity, Logo Design, Merch Design, Business Card Design, Cup Design, Branding',
+    'project.14.services': 'Illustrator, Print Designer, Mascot Design, Brand Identity, Flower Shop Design',
+    'project.21.title': 'Social Media Design for Buondì Café',
+    'project.21.meta': 'Social media templates',
+    'project.21.alt': 'Buondì Café social media post designs',
+    'project.21.services': 'Social Media Design, Post Design, Canva, Editable Designs, Café Design',
+    'project.08.title': 'Vit insists! Tincture bottles packaging design',
+    'project.08.meta': 'Packaging and illustration',
+    'project.08.alt': 'Vit insists! tincture bottles and labels',
+    'project.08.services': 'Packaging Design, Illustration, Logo, Logo Design',
+    'project.20.title': 'Izburg Real Estate (Catalogue and Social Media)',
+    'project.20.meta': 'Catalogue and social media design',
+    'project.20.alt': 'Izburg real estate catalogue cover',
+    'project.20.services': 'Catalogue Design, Social Media Design, Social Media Post Templates, Editorial Layout, Real Estate Design, Construction Company Design',
+    'project.13.services': 'Logo Design, Illustration, Brand Identity, Business Card Design, Menu Design, Packaging Design, Sticker Design, Café, Café Design, Coffee Shop, Matcha, Cup Design',
+    'project.15.services': 'Logo Design, Illustrations, Print Design (Flower Care), Sticker Design, Flower Shop Design',
+    'project.16.services': 'Brand Identity, Print & Social Media Design, Logo Design, Gift Card Design, Business Card Design, Design for Classes and Courses',
+    'project.17.services': 'Watercolor Illustration, Menu Design, Café Design',
+    'project.19.services': 'Poster Design, Ticket Design, Event Map Design, Billboard Design, Festival Design',
+    'project.03.services': 'Logo Design, Brand Identity, Print Design, Merch Design, Membership Card Design, Welcome Card Design, Design for Classes and Courses',
     'project.06.services': 'Illustration, Character Design, Book Layout Design',
     'work.previous': 'Previous projects',
     'work.next': 'Next projects',
     'work.branding': 'Branding/Logo design',
+    'works.title': 'Works',
+    'works.back': 'Back',
+    'works.showAll': 'Show all work',
+    'works.showCategory.branding': 'Show all branding designs',
+    'works.showCategory.print': 'Show all print designs',
+    'works.showCategory.social': 'Show all social media designs',
+    'works.showCategory.events': 'Show all event designs',
+    'works.showCategory.illustration': 'Show all illustrations',
+    'works.featured': 'Featured projects',
+    'works.previous': 'Previous image',
+    'works.next': 'Next image',
+    'works.filters': 'Project categories',
+    'works.metaTitle': 'Work — Dana Yeleuova',
+    'works.filter.all': 'All',
+    'works.filter.branding': 'Branding',
+    'works.filter.print': 'Print',
+    'works.filter.social': 'Social media',
+    'works.filter.events': 'Events',
+    'works.filter.illustration': 'Illustration',
     'search.label': 'Search what you want',
     'search.example': 'e.g. business card design',
     'search.none': 'No projects found',
@@ -4311,6 +4737,9 @@ const I18N = {
     'home.greeting': 'Hi, I’m Dana Yeleuova',
     'home.intro': 'I’m a graphic designer with a university degree and a drive to create. I’ve worked with clients around the world for nearly three years. My clients trust my creative vision to help their brands leave a lasting impression.',
     'home.testimonials': 'Testimonials',
+    'viewer.label': 'Image viewer',
+    'viewer.in': 'Zoom in',
+    'viewer.out': 'Zoom out',
     'home.previousTestimonial': 'Previous testimonial',
     'home.nextTestimonial': 'Next testimonial',
     'home.testimonial1': 'Client testimonial 1',
@@ -4359,7 +4788,7 @@ const I18N = {
     'project.17.meta': 'Watercolor illustration',
     'project.17.alt': 'Watercolor desserts series — illustration',
     'project.06.meta': 'Illustrated book',
-    'project.06.alt': 'This Is Me — illustration',
+    'project.06.alt': 'This Is Me — book mockups',
     'want.static': 'Want to',
     'about.subtitle': 'Graphic Designer & Illustrator',
     'about.p1': 'I create visual identities and illustrations that make brands and events feel inviting and memorable. For cafés, restaurants and shops, I design logos, menus, social media graphics and business cards. I also design posters, tickets and billboards for event agencies, and covers and layouts for e-book publishers.',
@@ -4444,16 +4873,51 @@ const I18N = {
     'meta.description': 'Дана Елеуова — бакалавр графического дизайна. Айдентика, логотипы, меню, упаковка и полиграфия для кафе, ресторанов, магазинов и ивент-агентств.',
     'meta.ogAlt': 'Dana Does Design на фоне клубных карт Athena Studio',
     'name.full': 'Дана Елеуова',
-    'project.13.services': 'Дизайн логотипа, Иллюстрация, Айдентика бренда, Дизайн визитки, Дизайн меню, Дизайн упаковки, Дизайн стикеров',
-    'project.15.services': 'Дизайн логотипа, Иллюстрации, Принт-дизайн (памятка по уходу за цветами), Дизайн стикеров',
-    'project.16.services': 'Айдентика бренда, Принт-дизайн и дизайн для соцсетей, Дизайн логотипа, Дизайн подарочной карты, Дизайн визитки',
-    'project.17.services': 'Акварельная иллюстрация, Дизайн меню',
-    'project.19.services': 'Дизайн постеров, Дизайн билетов, Дизайн карты мероприятия, Дизайн билборда',
-    'project.03.services': 'Дизайн логотипа, Айдентика бренда, Принт-дизайн, Дизайн мерча, Дизайн клубной карты, Дизайн приветственной открытки',
+    'project.22.meta': 'Айдентика и полиграфия для коворкинга',
+    'project.22.alt': 'Визитки коворкинга third',
+    'project.22.services': 'Айдентика бренда, Дизайн логотипа, Дизайн мерча, Дизайн визиток, Дизайн стаканчиков, Брендинг',
+    'project.14.services': 'Иллюстрация, Принт-дизайн, Дизайн маскота, Айдентика бренда, Дизайн для цветочного магазина',
+    'project.21.title': 'Дизайн соцсетей для кафе Бонди',
+    'project.21.meta': 'Шаблоны для соцсетей',
+    'project.21.alt': 'Дизайн постов для кофейни Buondì',
+    'project.21.services': 'Дизайн соцсетей, Дизайн постов, Канва, Редактируемые дизайны, Дизайн для кофейни',
+    'project.08.title': 'Вит настаивает! Дизайн этикеток для настоек',
+    'project.08.meta': 'Дизайн упаковки и иллюстрация',
+    'project.08.alt': 'Бутылки и этикетки настоек «Вит настаивает!»',
+    'project.08.services': 'Дизайн упаковки, Иллюстрация, Логотип, Дизайн лого',
+    'project.20.title': 'Izburg Real Estate (каталог и соцсети)',
+    'project.20.meta': 'Дизайн каталога и соцсетей',
+    'project.20.alt': 'Обложка каталога недвижимости «Избург»',
+    'project.20.services': 'Дизайн каталога, Дизайн соцсетей, Шаблоны постов для соцсетей, Редакционная вёрстка, Дизайн для компаний недвижимости, Дизайн для строительных компаний',
+    'project.13.services': 'Дизайн логотипа, Иллюстрация, Айдентика бренда, Дизайн визитки, Дизайн меню, Дизайн упаковки, Дизайн стикеров, Кафе, Дизайн для кафе, Кофейня, Матча, Дизайн стаканчиков',
+    'project.15.services': 'Дизайн логотипа, Иллюстрации, Принт-дизайн (памятка по уходу за цветами), Дизайн стикеров, Дизайн для цветочного магазина',
+    'project.16.services': 'Айдентика бренда, Принт-дизайн и дизайн для соцсетей, Дизайн логотипа, Дизайн подарочной карты, Дизайн визитки, Дизайн для занятий и курсов',
+    'project.17.services': 'Акварельная иллюстрация, Дизайн меню, Дизайн для кафе',
+    'project.19.services': 'Дизайн постеров, Дизайн билетов, Дизайн карты мероприятия, Дизайн билборда, Дизайн для фестиваля',
+    'project.03.services': 'Дизайн логотипа, Айдентика бренда, Принт-дизайн, Дизайн мерча, Дизайн клубной карты, Дизайн приветственной открытки, Дизайн для занятий и курсов',
     'project.06.services': 'Иллюстрация, Дизайн персонажей, Вёрстка книги',
     'work.previous': 'Предыдущие работы',
     'work.next': 'Следующие работы',
     'work.branding': 'Брендинг / лого',
+    'works.title': 'Работы',
+    'works.back': 'Назад',
+    'works.showAll': 'Показать все работы',
+    'works.showCategory.branding': 'Показать все работы по брендингу',
+    'works.showCategory.print': 'Показать все принт-дизайны',
+    'works.showCategory.social': 'Показать все работы для соцсетей',
+    'works.showCategory.events': 'Показать все работы для ивентов',
+    'works.showCategory.illustration': 'Показать все иллюстрации',
+    'works.featured': 'Избранные проекты',
+    'works.previous': 'Предыдущее фото',
+    'works.next': 'Следующее фото',
+    'works.filters': 'Категории работ',
+    'works.metaTitle': 'Работы — Дана Елеуова',
+    'works.filter.all': 'Все',
+    'works.filter.branding': 'Брендинг',
+    'works.filter.print': 'Принт',
+    'works.filter.social': 'Соцсети',
+    'works.filter.events': 'Ивенты',
+    'works.filter.illustration': 'Иллюстрации',
     'search.label': 'Поиск по кейсам',
     'search.example': 'например дизайн визиток',
     'search.none': 'Кейсы не найдены',
@@ -4466,6 +4930,9 @@ const I18N = {
     'home.greeting': 'Привет, я Дана Елеуова',
     'home.intro': 'Я графический дизайнер с высшим образованием и жаждой творить. Уже около трёх лет я работаю с клиентами по всему миру. Мои клиенты доверяют моему видению, чтобы их бренды оставляли незабываемые впечатления.',
     'home.testimonials': 'Отзывы',
+    'viewer.label': 'Просмотр изображения',
+    'viewer.in': 'Увеличить',
+    'viewer.out': 'Уменьшить',
     'home.previousTestimonial': 'Предыдущий отзыв',
     'home.nextTestimonial': 'Следующий отзыв',
     'home.testimonial1': 'Отзыв клиента 1',
@@ -4514,7 +4981,7 @@ const I18N = {
     'project.17.meta': 'Акварельная иллюстрация',
     'project.17.alt': 'Серия акварельных десертов — иллюстрация',
     'project.06.meta': 'Иллюстрированная книга',
-    'project.06.alt': 'This Is Me — иллюстрация',
+    'project.06.alt': 'This Is Me — мокапы книги',
     'want.static': 'Хотите',
     'about.subtitle': 'Графический дизайнер и иллюстратор',
     'about.p1': 'Я создаю фирменный стиль и иллюстрации, которые помогают брендам и событиям запоминаться. Для кафе, ресторанов и магазинов я разрабатываю логотипы, меню, графику для соцсетей и визитки. Для ивент-агентств создаю постеры, билеты и билборды, а для издателей электронных книг оформляю обложки и делаю вёрстку.',
@@ -4523,7 +4990,7 @@ const I18N = {
 
     'about.lookArt': 'Посмотрите мои',
     'about.edu': 'Моё резюме',
-    'about.art': 'рисунки, живопись и цифровые работы',
+    'about.art': 'Рисунки, живопись и диджитал работы',
     'about.readMore': 'Читать дальше',
     'about.readLess': 'Свернуть',
     'contact.steps': 'Забронируйте звонок → Расскажите свою историю → Заполните бриф',
@@ -4607,6 +5074,31 @@ const WANT_PHRASES = {
 };
 
 const PROJECT_RU = {
+  '22': {
+    title: 'third',
+    client: '',
+    role: 'Айдентика бренда, Дизайн логотипа, Дизайн мерча, Дизайн визиток, Дизайн стаканчиков, Брендинг',
+    desc: 'third — современный коворкинг между домом и традиционным офисом. Это третье место, где естественно соединяются продуктивность, творчество и общение.'
+  },
+  '21': {
+    title: 'Дизайн соцсетей для кафе Бонди',
+    client: 'Buondì',
+    role: 'Дизайн соцсетей, Дизайн постов, Канва, Редактируемые дизайны, Дизайн для кофейни',
+    desc: 'Я создала шаблоны постов в формате 3:4 для Buondì, современной кофейни в центре Флоренции, где подают спешелти-кофе, матчу и выпечку. Задача была передать яркую современную атмосферу кофейни и сделать шаблоны в Canva такими, чтобы команда могла легко редактировать их после сдачи проекта.'
+  },
+  '08': {
+    title: 'Вит настаивает! Дизайн этикеток для настоек',
+    client: '',
+    role: 'Дизайн упаковки, Иллюстрация, Логотип, Дизайн лого',
+    software: 'Procreate (портрет), InDesign',
+    desc: 'Это заказ на дизайн этикеток для бутылок с домашними настойками для российских работников и жителей Вьетнама. Отсюда морская тематика. Заказчик попросил изобразить его в грозной позе, чтобы подчеркнуть игру слов в названии «Вит настаивает!». Настаивать можно и алкоголь, и на своём.'
+  },
+  '20': {
+    title: 'Izburg Real Estate (каталог и соцсети)',
+    client: 'Избург',
+    role: 'Дизайн каталога, Дизайн соцсетей, Шаблоны постов для соцсетей, Редакционная вёрстка, Дизайн для компаний недвижимости, Дизайн для строительных компаний',
+    desc: 'Этот проект я сделала во время университетской практики в «Избурге», компании в сфере строительства и недвижимости. Я оформляла посты и Reels для Instagram и разрабатывала печатные каталоги для выставок.'
+  },
   '19': {
     title: 'Type Shift',
     client: '',
@@ -4779,7 +5271,7 @@ function fillProjectModalCopy(card) {
   } else {
     description.textContent = ru?.desc || card.dataset.desc || '';
   }
-  document.getElementById('m-software').textContent = card.dataset.software || '—';
+  document.getElementById('m-software').textContent = ru?.software || card.dataset.software || '—';
   document.getElementById('m-year').textContent = card.dataset.year || '—';
 }
 
@@ -4815,7 +5307,8 @@ function fitAboutToPhoto() {
 
 function applyLang(fromUser) {
   document.documentElement.lang = siteLang;
-  document.title = t('meta.title');
+  document.title = t(isWorksPage ? 'works.metaTitle' : 'meta.title');
+  if (isWorksPage) setMeta('link[rel="canonical"]', 'href', 'https://www.danayeleuova.art/works');
   setMeta('meta[name="description"]', 'content', t('meta.description'));
   setMeta('meta[property="og:title"]', 'content', t('meta.title'));
   setMeta('meta[property="og:description"]', 'content', t('meta.description'));
@@ -4869,6 +5362,175 @@ function applyLang(fromUser) {
   if (fromUser) document.dispatchEvent(new CustomEvent('site-langchange'));
 }
 
+function initWorksPage() {
+  const groups = document.querySelectorAll('#grid .work-group');
+  const projects = new Map();
+  groups.forEach((group) => {
+    group.querySelectorAll('.project-card-wrapper').forEach((wrapper) => {
+      const id = wrapper.querySelector('.project-card').dataset.project;
+      if (!projects.has(id)) projects.set(id, wrapper);
+    });
+    group.remove();
+  });
+  const members = {
+    branding: ['03', '22', '16', '13', '14', '15', '08'],
+    print: ['20', '06', '19', '03', '16', '13', '14', '08', '22'],
+    social: ['16', '20', '21'],
+    events: ['19'],
+    illustration: ['06', '17', '13', '14', '08']
+  };
+  if (!isWorksPage) {
+    const picked = new Map();
+    const used = new Set();
+    Object.entries(members).sort((a, b) => a[1].length - b[1].length).forEach(([category, ids]) => {
+      const fresh = ids.filter((id) => !used.has(id));
+      const choices = fresh.length ? fresh : ids;
+      const id = choices[Math.floor(Math.random() * choices.length)];
+      picked.set(category, id);
+      used.add(id);
+    });
+    const link = document.querySelector('.works-all-link');
+    Object.keys(members).forEach((category) => {
+      const section = document.createElement('section');
+      section.className = 'home-featured-work';
+      const title = document.createElement('h2');
+      title.dataset.i18n = 'works.filter.' + category;
+      title.textContent = t(title.dataset.i18n);
+      const categoryLink = document.createElement('a');
+      categoryLink.className = 'category-works-link';
+      categoryLink.href = '/works?category=' + category + '#works-filters';
+      categoryLink.dataset.i18n = 'works.showCategory.' + category;
+      categoryLink.textContent = t(categoryLink.dataset.i18n);
+      section.append(title, projects.get(picked.get(category)), categoryLink);
+      link.before(section);
+    });
+    return;
+  }
+
+  const list = document.getElementById('works-cards');
+  const featuredOrder = ['03', '22', '21'];
+  const allIds = [...featuredOrder, ...[...projects.keys()].filter((id) => !featuredOrder.includes(id))];
+  document.getElementById('work-nav-trigger').setAttribute('aria-current', 'page');
+  document.querySelector('.nav-logo').href = '/?from=works';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const filters = [...document.querySelectorAll('[data-work-filter]')];
+  function renderFilter(button) {
+    const ids = members[button.dataset.workFilter] || allIds;
+    const selected = new Set(ids);
+    filters.forEach((filter) => filter.setAttribute('aria-pressed', String(filter === button)));
+    projects.forEach((wrapper, id) => { wrapper.hidden = !selected.has(id); });
+    ids.forEach((id) => list.append(projects.get(id)));
+  }
+
+  const requestedCategory = new URLSearchParams(location.search).get('category');
+  const initialFilter = filters.find((filter) => filter.dataset.workFilter === requestedCategory) || filters[0];
+  allIds.forEach((id) => list.append(projects.get(id)));
+  renderFilter(initialFilter);
+
+  let filterAnimation;
+  filters.forEach((button) => {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      filters.forEach((filter) => filter.setAttribute('aria-pressed', String(filter === button)));
+      const url = new URL(location.href);
+      if (button.dataset.workFilter === 'all') url.searchParams.delete('category');
+      else url.searchParams.set('category', button.dataset.workFilter);
+      history.replaceState(history.state, '', url);
+      const startOpacity = Number(getComputedStyle(list).opacity);
+      filterAnimation?.cancel();
+      if (reduceMotion.matches) {
+        renderFilter(button);
+        return;
+      }
+      filterAnimation = list.animate({ opacity: [startOpacity, 0] }, { duration: 120, fill: 'forwards' });
+      filterAnimation.onfinish = () => {
+        renderFilter(button);
+        filterAnimation.cancel();
+        filterAnimation = list.animate(
+          { opacity: [0, 1], transform: ['translateY(5px)', 'translateY(0)'] },
+          { duration: 240, easing: 'ease-out' }
+        );
+      };
+    });
+  });
+
+  const slides = [
+    ['Type Shift/billboard-original.webp', 'Type Shift'],
+    ['Izburg/catalogue-cover.webp', 'Izburg Real Estate'],
+    ['third/brand-identity.webp', 'third'],
+    ['vitnastaivaet/case-bottle-mockup.webp', 'Vit insists!'],
+    ['Fleur Ballet/instagram-horizontal.webp', 'Fleur Ballet'],
+    ['athena/mail.webp', 'Athena'],
+    ['Matcha verde/window.webp', 'Matcha Verde'],
+    ['Buondi Cafe/editable-templates.webp', 'Buondì Café'],
+    ['thisisme/books2.webp', 'This Is Me'],
+  ];
+  const images = [...document.querySelectorAll('.works-slide')];
+  let current = Math.floor(Math.random() * slides.length);
+  let request = 0;
+  let visible = 0;
+  function setSlide(image, index) {
+    const [path, title] = slides[index];
+    image.src = encodeURI(path);
+    image.alt = title;
+  }
+  setSlide(images[0], current);
+  images[0].classList.add('is-current');
+  const pauseButton = document.querySelector('.works-carousel-pause');
+  let playing = !reduceMotion.matches;
+  let timer;
+
+  function scheduleSlide() {
+    clearTimeout(timer);
+    if (!playing || document.hidden) return;
+    timer = setTimeout(() => {
+      moveSlide(1);
+      scheduleSlide();
+    }, 6500);
+  }
+
+  function updatePlayback() {
+    const key = playing ? 'hero.pause' : 'hero.play';
+    pauseButton.dataset.i18n = key;
+    pauseButton.textContent = t(key);
+    scheduleSlide();
+  }
+
+  async function moveSlide(step) {
+    current = (current + step + slides.length) % slides.length;
+    const token = ++request;
+    const next = 1 - visible;
+    setSlide(images[next], current);
+    try { await images[next].decode(); } catch (_) { return; }
+    if (token !== request) return;
+    images[visible].classList.remove('is-current');
+    images[visible].setAttribute('aria-hidden', 'true');
+    images[next].classList.add('is-current');
+    images[next].removeAttribute('aria-hidden');
+    visible = next;
+  }
+
+  document.querySelectorAll('[data-slide]').forEach((button) => {
+    button.addEventListener('click', () => {
+      moveSlide(Number(button.dataset.slide));
+      scheduleSlide();
+    });
+  });
+  pauseButton.addEventListener('click', () => {
+    playing = !playing;
+    updatePlayback();
+  });
+  reduceMotion.addEventListener('change', () => {
+    if (reduceMotion.matches) {
+      playing = false;
+      updatePlayback();
+    }
+  });
+  document.addEventListener('visibilitychange', scheduleSlide);
+  updatePlayback();
+}
+
 function initProjectSearch() {
   const dialog = document.getElementById('project-search-dialog');
   if (typeof dialog.showModal !== 'function') return;
@@ -4883,8 +5545,12 @@ function initProjectSearch() {
   strip.hidden = false;
 
   function normalize(value) {
-    return value.toLowerCase().replace(/ё/g, 'е')
+    return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
       .replace(/визит[а-я]*/g, 'визит')
+      .replace(/стаканчик[а-я]*/g, 'стаканчик')
+      .replace(/фестивал[а-я]*/g, 'фестивал')
+      .replace(/недвижимост[а-я]*/g, 'недвижимость')
+      .replace(/строитель[а-я]*/g, 'строитель')
       .replace(/[^a-zа-я0-9]+/g, ' ').trim();
   }
 
@@ -4962,8 +5628,10 @@ function setSiteLang(lang) {
 
 const PHONE_MQ = window.matchMedia('(max-width: 767px)');
 let casesSwipeMoved = false;
+const isWorksPage = document.documentElement.classList.contains('works-page');
+initWorksPage();
 applyLang(false);
-initProjectSearch();
+if (isWorksPage) initProjectSearch();
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => fitAboutToPhoto());
 }
@@ -5031,7 +5699,7 @@ function runWithoutGsap() {
   });
   closeBtn?.addEventListener('click', hideAllModals);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') hideAllModals();
+    if (e.key === 'Escape' && !document.querySelector('dialog[open]')) hideAllModals();
   });
 
   document.querySelectorAll('.cat-link[data-scroll-to]').forEach((btn) => {
@@ -5405,25 +6073,12 @@ const ATHENA_GALLERY_ROWS = [
 ];
 
 const VITNASTAIVAET_GALLERY_ROWS = [
-  { cols: 1, items: [{ src: 'vitnastaivaet/logo.webp', label: 'Logo' }] },
-  { cols: 3, items: [
-    { src: 'vitnastaivaet/pack1.webp', label: 'Packaging' },
-    { src: 'vitnastaivaet/pack2.webp', label: 'Packaging' },
-    { src: 'vitnastaivaet/pack3.webp', label: 'Packaging' }
-  ]},
-  { cols: 3, items: [
-    { src: 'vitnastaivaet/backpack1.webp', label: 'Back label' },
-    { src: 'vitnastaivaet/backpack2.webp', label: 'Back label' },
-    { src: 'vitnastaivaet/backpack3.webp', label: 'Back label' }
-  ]},
-  { cols: 1, items: [{ src: 'vitnastaivaet/bottles.webp', label: 'Product' }] },
-  { cols: 3, items: [
-    { src: 'vitnastaivaet/mockup1.webp', label: 'Mockup' },
-    { src: 'vitnastaivaet/mockup2.webp', label: 'Mockup' },
-    { src: 'vitnastaivaet/mockup3.webp', label: 'Mockup' }
-  ]},
-  { cols: 1, items: [{ src: 'vitnastaivaet/3bottle.webp', label: 'Product' }] },
-  { cols: 1, items: [{ src: 'vitnastaivaet/sticker.webp', label: 'Sticker' }] }
+  { cols: 1, items: [{ src: 'vitnastaivaet/case-logo.webp', label: 'Logo' }] },
+  { cols: 2, rowClass: 'gallery-portrait-pair gallery-portrait-fill', items: [
+    { src: 'vitnastaivaet/case-front-labels.webp' },
+    { src: 'vitnastaivaet/case-back-labels.webp' }
+  ] },
+  { cols: 1, items: [{ src: 'vitnastaivaet/case-bottle-mockup.webp' }] }
 ];
 
 const MATCHA_VERDE_FOLDER = 'Matcha verde';
@@ -5618,6 +6273,38 @@ const TYPE_SHIFT_GALLERY_ROWS = [
   { cols: 2, rowClass: 'gallery-portrait-fill', items: [{ src: 'Type Shift/poster-mockup.webp' }, { src: 'Type Shift/billboard-mockup.webp' }] }
 ];
 
+const IZBURG_GALLERY_ROWS = [
+  { cols: 2, rowClass: 'gallery-portrait-pair gallery-portrait-fill', items: [
+    { src: 'Izburg/social-media-posts.webp' },
+    { src: 'Izburg/instagram-profile.webp' }
+  ] },
+  { cols: 1, items: [{ src: 'Izburg/catalogue-cover.webp' }] },
+  { cols: 1, items: [{ src: 'Izburg/catalogue-spread-1.webp' }] },
+  { cols: 1, items: [{ src: 'Izburg/catalogue-spread-2.webp' }] }
+];
+
+const BUONDI_GALLERY_ROWS = [
+  { cols: 2, rowClass: 'gallery-portrait-pair gallery-portrait-fill', items: [
+    { src: 'Buondi Cafe/post-grid-mockup.webp' },
+    { src: 'Buondi Cafe/post-cards.webp' }
+  ] },
+  { cols: 1, items: [{ src: 'Buondi Cafe/editable-templates.webp' }] }
+];
+
+const THIRD_GALLERY_ROWS = [
+  { cols: 1, items: [{ src: 'third/brand-identity.webp' }] },
+  { cols: 2, items: [
+    { src: 'third/logo-on-paper.webp' },
+    { src: 'third/access-card.webp' }
+  ] },
+  { cols: 1, items: [{ src: 'third/business-cards.webp' }] },
+  { cols: 2, items: [
+    { src: 'third/coffee-cup.webp' },
+    { src: 'third/tote-bag.webp' }
+  ] },
+  { cols: 1, items: [{ src: 'third/poster-mockup.webp' }] }
+];
+
 const PORTFOLIO_GALLERIES = {
   '01': DRAFTT_GALLERY_ROWS,
   '02': LINEA_GALLERY_ROWS,
@@ -5633,7 +6320,10 @@ const PORTFOLIO_GALLERIES = {
   '16': FLEUR_BALLET_GALLERY_ROWS,
   '17': WATERCOLOR_DESSERTS_GALLERY_ROWS,
   '18': MALU_GALLERY_ROWS,
-  '19': TYPE_SHIFT_GALLERY_ROWS
+  '19': TYPE_SHIFT_GALLERY_ROWS,
+  '20': IZBURG_GALLERY_ROWS,
+  '21': BUONDI_GALLERY_ROWS,
+  '22': THIRD_GALLERY_ROWS
 };
 
 function isPortfolioProject(projectId) {
@@ -5871,7 +6561,7 @@ closeBtn.addEventListener('click', () => {
   else closeModal();
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
+  if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
   if (isEduModalOpen()) {
     closeEduModal();
     return;
@@ -5961,6 +6651,10 @@ function closeModal() {
 const counterEl = document.getElementById('loader-counter');
 const progressEl = document.getElementById('loader-progress');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (document.documentElement.classList.contains('skip-loader')) {
+  gsap.set('.nav-logo, .nav-links li > a, .nav-lang-toggle', { opacity: 1, y: 0 });
+  ScrollTrigger.refresh();
+} else {
 const motionScale = prefersReducedMotion ? 0.2 : 1;
 const d = (sec) => sec * motionScale;
 
@@ -6016,6 +6710,7 @@ tl.to('#loader-name', {
 .add(() => {
   ScrollTrigger.refresh();
 });
+}
 
 /* Hero rotating niche word — only the middle word changes */
 let heroRotateIndex = 0;
@@ -6386,120 +7081,39 @@ document.querySelectorAll('.work-track').forEach((track) => {
 /* в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
    8. РќРђР’РР“РђР¦РРћРќРќРђРЇ Р›РћР“РРљРђ: WORK DROPDOWN, SCROLL & HIGHLIGHT
 в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ */
-const workNavTrigger = document.getElementById('work-nav-trigger');
-const workDropdown = document.getElementById('work-dropdown');
 const aboutNavTrigger = document.getElementById('about-nav-trigger');
 const contactNavTrigger = document.getElementById('contact-nav-trigger');
-const workWrapper = document.querySelector('.nav-work-wrapper');
-const TOUCH_NAV_MQ = window.matchMedia('(hover: none) and (pointer: coarse)');
 
-function useTouchWorkNav() {
-  return TOUCH_NAV_MQ.matches || IPAD_MQ.matches;
-}
-
-function closeWorkDropdown() {
-  workDropdown?.classList.remove('active');
-  workWrapper?.classList.remove('is-expanded');
-  if (useTouchWorkNav()) {
-    workWrapper?.classList.add('force-close');
-    workNavTrigger?.blur();
-  }
-}
-
-function forceCloseDropdown() {
-  closeWorkDropdown();
-  if (useTouchWorkNav()) return;
-  workWrapper.classList.add('force-close');
-  workWrapper.addEventListener('mouseleave', function onLeave() {
-    workWrapper.classList.remove('force-close');
-  }, { once: true });
-}
-
-workNavTrigger.addEventListener('click', (e) => {
-  e.preventDefault();
-  if (useTouchWorkNav()) {
-    const willOpen = !workDropdown.classList.contains('active');
-    if (willOpen) {
-      workWrapper?.classList.remove('force-close');
-      workDropdown.classList.add('active');
-      workWrapper?.classList.add('is-expanded');
-    } else {
-      closeWorkDropdown();
-    }
-    return;
-  }
-  smoothScrollTo("#grid", 1.0, 80);
-});
-
-// РџСЂРѕРєСЂСѓС‚РєР° Рє ABOUT ME вЂ” С…РѕРІРµСЂ + РєР»РёРє
 const logoNavTrigger = document.querySelector('.nav-logo');
 let logoScrollTimer = null;
 logoNavTrigger.addEventListener('mouseenter', () => {
+  if (isWorksPage) return;
   logoScrollTimer = setTimeout(() => {
     smoothScrollTo(0, 1.0);
   }, 120);
 });
 logoNavTrigger.addEventListener('mouseleave', () => clearTimeout(logoScrollTimer));
 logoNavTrigger.addEventListener('click', (e) => {
+  if (isWorksPage) return;
   e.preventDefault();
   smoothScrollTo(0, 1.0);
 });
 
 // РџСЂРѕРєСЂСѓС‚РєР° Рє ABOUT ME вЂ” С…РѕРІРµСЂ + РєР»РёРє
-let aboutScrollTimer = null;
-aboutNavTrigger.addEventListener('mouseenter', () => {
-  aboutScrollTimer = setTimeout(() => {
-    smoothScrollTo("#about", 1.0, 100);
-  }, 120);
-});
-aboutNavTrigger.addEventListener('mouseleave', () => clearTimeout(aboutScrollTimer));
 aboutNavTrigger.addEventListener('click', (e) => {
+  if (isWorksPage) return;
   e.preventDefault();
   smoothScrollTo("#about", 1.0, 100);
 });
 
 // РџСЂРѕРєСЂСѓС‚РєР° Рє CONTACT вЂ” С…РѕРІРµСЂ + РєР»РёРє
-let contactScrollTimer = null;
-contactNavTrigger.addEventListener('mouseenter', () => {
-  contactScrollTimer = setTimeout(() => {
-    smoothScrollTo("#contact", 1.1);
-  }, 120);
-});
-contactNavTrigger.addEventListener('mouseleave', () => clearTimeout(contactScrollTimer));
 contactNavTrigger.addEventListener('click', (e) => {
+  if (isWorksPage) return;
   e.preventDefault();
   smoothScrollTo("#contact", 1.1);
 });
 
 // РџРµСЂРµС…РѕРґ РїРѕ РєРѕРЅРєСЂРµС‚РЅС‹Рј РїСЂРѕРµРєС‚Р°Рј РёР· РІС‹РїР°РґР°СЋС‰РµРіРѕ СЃРїРёСЃРєР° + РїРѕРґСЃРІРµС‚РєР° РїРµСЂРёРјРµС‚СЂР°
-const dropdownLinks = workDropdown.querySelectorAll('a');
-
-dropdownLinks.forEach(link => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    // Immediately hide dropdown + blur
-    forceCloseDropdown();
-
-    const projectId = link.getAttribute('data-project-target');
-    const group = link.dataset.workGroup ? document.getElementById(link.dataset.workGroup) : document;
-    const targetCard = group?.querySelector(`.project-card[data-project="${projectId}"]`);
-    
-    if (targetCard) {
-      const cardWrapper = targetCard.closest('.project-card-wrapper');
-      
-      const track = cardWrapper.closest('.work-track');
-      if (track) track.scrollLeft += cardWrapper.getBoundingClientRect().left - track.getBoundingClientRect().left;
-      smoothScrollTo(cardWrapper, 1.1, 120, () => {
-        ScrollTrigger.refresh();
-      });
-    }
-  });
-});
-/* в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
-   SUBTITLE CATEGORY LINKS в†’ scroll to section
-в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ */
 const catScrollMap = {
   'about':            '#about',
   'graphic-designer': '#cat-graphic-designer',
@@ -7171,34 +7785,90 @@ document.querySelectorAll('.work-group').forEach((group) => {
   if (typeof viewer.showModal !== 'function') return;
 
   const image = viewer.querySelector('img');
+  const viewport = viewer.querySelector('.image-viewer-viewport');
   const links = [...document.querySelectorAll('.testimonial-image')];
+  const zoomIn = viewer.querySelector('[data-zoom="1"]');
+  const zoomOut = viewer.querySelector('[data-zoom="-1"]');
+  const phone = window.matchMedia('(max-width: 767px)');
   let activeIndex = 0;
+  let scale = 1;
+  let pinch = null;
+
+  function setZoom(value) {
+    const oldScale = scale;
+    const centerX = (viewport.scrollLeft + viewport.clientWidth / 2) / oldScale;
+    const centerY = (viewport.scrollTop + viewport.clientHeight / 2) / oldScale;
+    scale = Math.min(4, Math.max(1, value));
+    zoomOut.disabled = scale <= 1;
+    zoomIn.disabled = scale >= 4;
+    if (!image.naturalWidth || !viewport.clientWidth) return;
+    const fit = Math.min(viewport.clientWidth / image.naturalWidth, viewport.clientHeight / image.naturalHeight, 1);
+    image.style.width = `${image.naturalWidth * fit * scale}px`;
+    image.style.height = `${image.naturalHeight * fit * scale}px`;
+    viewport.scrollLeft = centerX * scale - viewport.clientWidth / 2;
+    viewport.scrollTop = centerY * scale - viewport.clientHeight / 2;
+  }
+
+  function showImage(src, alt) {
+    scale = 1;
+    pinch = null;
+    viewport.scrollTop = 0;
+    viewport.scrollLeft = 0;
+    image.style.removeProperty('width');
+    image.style.removeProperty('height');
+    image.src = src;
+    image.alt = alt;
+    setZoom(1);
+  }
 
   function showTestimonial(index) {
     activeIndex = (index + links.length) % links.length;
     const link = links[activeIndex];
-    image.src = link.href;
-    image.alt = link.querySelector('img').alt;
+    showImage(link.href, link.querySelector('img').alt);
   }
 
+  image.addEventListener('load', () => setZoom(scale));
+  new ResizeObserver(() => setZoom(scale)).observe(viewport);
   links.forEach((link, index) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
-      showTestimonial(index);
-      link.focus({ preventScroll: true });
+      viewer.dataset.mode = 'reviews';
       viewer.showModal();
+      showTestimonial(index);
     });
+  });
+  document.getElementById('project-modal').addEventListener('click', (event) => {
+    if (!phone.matches || !event.target.matches('#m-gallery img, #m-img')) return;
+    const source = event.target;
+    viewer.dataset.mode = 'case';
+    viewer.showModal();
+    showImage(source.currentSrc || source.src, source.alt);
   });
   viewer.addEventListener('click', (event) => {
     const button = event.target.closest('button');
     if (button?.dataset.step) showTestimonial(activeIndex + Number(button.dataset.step));
+    else if (button?.dataset.zoom) setZoom(scale + Number(button.dataset.zoom) * 0.5);
     else if (!button && event.target !== image) viewer.close();
   });
   viewer.addEventListener('keydown', (event) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (viewer.dataset.mode !== 'reviews' || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
     event.preventDefault();
     showTestimonial(activeIndex + (event.key === 'ArrowLeft' ? -1 : 1));
   });
+  const distance = (touches) => Math.hypot(
+    touches[0].clientX - touches[1].clientX,
+    touches[0].clientY - touches[1].clientY
+  );
+  viewport.addEventListener('touchstart', (event) => {
+    if (event.touches.length === 2) pinch = { distance: distance(event.touches), scale };
+  }, { passive: true });
+  viewport.addEventListener('touchmove', (event) => {
+    if (!pinch || !pinch.distance || event.touches.length !== 2) return;
+    if (event.cancelable) event.preventDefault();
+    setZoom(pinch.scale * distance(event.touches) / pinch.distance);
+  }, { passive: false });
+  viewport.addEventListener('touchend', () => { pinch = null; });
+  viewport.addEventListener('touchcancel', () => { pinch = null; });
 })();
 </script>
 <script>
