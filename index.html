@@ -4178,6 +4178,31 @@ html:not(.works-page) #grid .work-track {
         </div>
       </div>
     </section>
+    <section class="work-group" aria-labelledby="buondi-collection-title">
+      <header class="work-group-header">
+        <h2 id="buondi-collection-title" data-i18n="works.filter.social">Social media</h2>
+      </header>
+      <div class="work-track">
+        <div class="project-card-wrapper">
+          <article class="project-card project-card--color proj-ar-4-5" data-project="21"
+                   data-title="Social Media Design for Buondì Café"
+                   data-role="Social Media Design, Post Design, Canva, Editable Designs, Café Design"
+                   data-software="Canva"
+                   data-year="2026"
+                   data-img="Buondi Cafe/post-cards.webp"
+                   data-gallery="portfolio"
+                   data-desc="I designed 3:4 social media post templates for Buondì, a modern café in central Florence serving specialty coffee, matcha and pastries. The goal was to capture the café’s bright, contemporary atmosphere and give the team Canva templates they could easily edit after handover.">
+            <img class="project-img" src="Buondi Cafe/post-cards.webp" alt="Buondì Café social media post designs" data-i18n-alt="project.21.alt"/>
+          </article>
+          <div class="project-card-footer">
+            <div>
+              <h2 class="project-card-title" data-i18n="project.21.title">Social Media Design for Buondì Café</h2>
+              <p class="project-card-meta" data-i18n="project.21.meta">Social media templates</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <a class="home-only works-all-link" href="/works" data-i18n="works.showAll">Show all work</a>
   </main>
 
@@ -4515,6 +4540,10 @@ const I18N = {
     'meta.description': 'Dana Yeleuova designs brand identities, menus, packaging and event print for cafés, restaurants, shops and event agencies. Bachelor’s degree in graphic design.',
     'meta.ogAlt': 'Dana Does Design over the Athena Studio membership cards',
     'name.full': 'Dana Yeleuova',
+    'project.21.title': 'Social Media Design for Buondì Café',
+    'project.21.meta': 'Social media templates',
+    'project.21.alt': 'Buondì Café social media post designs',
+    'project.21.services': 'Social Media Design, Post Design, Canva, Editable Designs, Café Design',
     'project.08.title': 'Vit insists! Tincture bottles packaging design',
     'project.08.meta': 'Packaging and illustration',
     'project.08.alt': 'Vit insists! tincture bottles and labels',
@@ -4692,6 +4721,10 @@ const I18N = {
     'meta.description': 'Дана Елеуова — бакалавр графического дизайна. Айдентика, логотипы, меню, упаковка и полиграфия для кафе, ресторанов, магазинов и ивент-агентств.',
     'meta.ogAlt': 'Dana Does Design на фоне клубных карт Athena Studio',
     'name.full': 'Дана Елеуова',
+    'project.21.title': 'Дизайн соцсетей для кафе Бонди',
+    'project.21.meta': 'Шаблоны для соцсетей',
+    'project.21.alt': 'Дизайн постов для кофейни Buondì',
+    'project.21.services': 'Дизайн соцсетей, Дизайн постов, Канва, Редактируемые дизайны, Дизайн для кофейни',
     'project.08.title': 'Вит настаивает! Дизайн этикеток для настоек',
     'project.08.meta': 'Дизайн упаковки и иллюстрация',
     'project.08.alt': 'Бутылки и этикетки настоек «Вит настаивает!»',
@@ -4877,6 +4910,12 @@ const WANT_PHRASES = {
 };
 
 const PROJECT_RU = {
+  '21': {
+    title: 'Дизайн соцсетей для кафе Бонди',
+    client: 'Buondì',
+    role: 'Дизайн соцсетей, Дизайн постов, Канва, Редактируемые дизайны, Дизайн для кофейни',
+    desc: 'Я создала шаблоны постов в формате 3:4 для Buondì, современной кофейни в центре Флоренции, где подают спешелти-кофе, матчу и выпечку. Задача была передать яркую современную атмосферу кофейни и сделать шаблоны в Canva такими, чтобы команда могла легко редактировать их после сдачи проекта.'
+  },
   '08': {
     title: 'Вит настаивает! Дизайн этикеток для настоек',
     client: '',
@@ -5166,7 +5205,7 @@ function initWorksPage() {
   const members = {
     branding: ['03', '16', '13', '14', '15', '08'],
     print: ['06', '19', '03', '16', '13', '14', '20', '08'],
-    social: ['16', '20'],
+    social: ['16', '20', '21'],
     events: ['19'],
     illustration: ['06', '17', '13', '14', '08']
   };
@@ -5236,7 +5275,7 @@ function initWorksPage() {
     ['Fleur Ballet/instagram-horizontal.webp', 'Fleur Ballet'],
     ['athena/mail.webp', 'Athena'],
     ['Matcha verde/window.webp', 'Matcha Verde'],
-    ['FIORA/2.webp', 'FIORA'],
+    ['Buondi Cafe/editable-templates.webp', 'Buondì Café'],
     ['thisisme/books2.webp', 'This Is Me'],
     ['Bloom/post-14.webp', 'Shades of Bloom'],
     ['malu/post-15.webp', 'Malu Bakery'],
@@ -6020,6 +6059,14 @@ const IZBURG_GALLERY_ROWS = [
   { cols: 1, items: [{ src: 'Izburg/catalogue-spread-2.webp' }] }
 ];
 
+const BUONDI_GALLERY_ROWS = [
+  { cols: 2, rowClass: 'gallery-portrait-pair gallery-portrait-fill', items: [
+    { src: 'Buondi Cafe/post-grid-mockup.webp' },
+    { src: 'Buondi Cafe/post-cards.webp' }
+  ] },
+  { cols: 1, items: [{ src: 'Buondi Cafe/editable-templates.webp' }] }
+];
+
 const PORTFOLIO_GALLERIES = {
   '01': DRAFTT_GALLERY_ROWS,
   '02': LINEA_GALLERY_ROWS,
@@ -6036,7 +6083,8 @@ const PORTFOLIO_GALLERIES = {
   '17': WATERCOLOR_DESSERTS_GALLERY_ROWS,
   '18': MALU_GALLERY_ROWS,
   '19': TYPE_SHIFT_GALLERY_ROWS,
-  '20': IZBURG_GALLERY_ROWS
+  '20': IZBURG_GALLERY_ROWS,
+  '21': BUONDI_GALLERY_ROWS
 };
 
 function isPortfolioProject(projectId) {
