@@ -4128,6 +4128,31 @@ html:not(.works-page) #grid .work-track {
     </div>
       </div>
     </section>
+    <section class="work-group" aria-labelledby="izburg-collection-title">
+      <header class="work-group-header">
+        <h2 id="izburg-collection-title" data-i18n="works.filter.print">Print</h2>
+      </header>
+      <div class="work-track">
+        <div class="project-card-wrapper">
+          <article class="project-card project-card--color proj-ar-4-5" data-project="20"
+                   data-title="Izburg Real Estate (Catalogue and Social Media)"
+                   data-role="Catalogue Design, Social Media Design, Social Media Post Templates, Editorial Layout, Real Estate Design, Construction Company Design"
+                   data-software="Figma, InDesign"
+                   data-year="2025–2026"
+                   data-img="Izburg/catalogue-cover.webp"
+                   data-gallery="portfolio"
+                   data-desc="I worked with Izburg, a construction and real estate company, during an internship as part of my university studies. I designed Instagram posts and Reels, as well as print catalogues for exhibitions.">
+            <img class="project-img" src="Izburg/catalogue-cover.webp" alt="Izburg real estate catalogue cover" data-i18n-alt="project.20.alt"/>
+          </article>
+          <div class="project-card-footer">
+            <div>
+              <h2 class="project-card-title" data-i18n="project.20.title">Izburg Real Estate (Catalogue and Social Media)</h2>
+              <p class="project-card-meta" data-i18n="project.20.meta">Catalogue and social media design</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <a class="home-only works-all-link" href="/works" data-i18n="works.showAll">Show all work</a>
   </main>
 
@@ -4465,6 +4490,10 @@ const I18N = {
     'meta.description': 'Dana Yeleuova designs brand identities, menus, packaging and event print for cafés, restaurants, shops and event agencies. Bachelor’s degree in graphic design.',
     'meta.ogAlt': 'Dana Does Design over the Athena Studio membership cards',
     'name.full': 'Dana Yeleuova',
+    'project.20.title': 'Izburg Real Estate (Catalogue and Social Media)',
+    'project.20.meta': 'Catalogue and social media design',
+    'project.20.alt': 'Izburg real estate catalogue cover',
+    'project.20.services': 'Catalogue Design, Social Media Design, Social Media Post Templates, Editorial Layout, Real Estate Design, Construction Company Design',
     'project.13.services': 'Logo Design, Illustration, Brand Identity, Business Card Design, Menu Design, Packaging Design, Sticker Design',
     'project.15.services': 'Logo Design, Illustrations, Print Design (Flower Care), Sticker Design',
     'project.16.services': 'Brand Identity, Print & Social Media Design, Logo Design, Gift Card Design, Business Card Design',
@@ -4634,6 +4663,10 @@ const I18N = {
     'meta.description': 'Дана Елеуова — бакалавр графического дизайна. Айдентика, логотипы, меню, упаковка и полиграфия для кафе, ресторанов, магазинов и ивент-агентств.',
     'meta.ogAlt': 'Dana Does Design на фоне клубных карт Athena Studio',
     'name.full': 'Дана Елеуова',
+    'project.20.title': 'Izburg Real Estate (каталог и соцсети)',
+    'project.20.meta': 'Дизайн каталога и соцсетей',
+    'project.20.alt': 'Обложка каталога недвижимости «Избург»',
+    'project.20.services': 'Дизайн каталога, Дизайн соцсетей, Шаблоны постов для соцсетей, Редакционная вёрстка, Дизайн для компаний недвижимости, Дизайн для строительных компаний',
     'project.13.services': 'Дизайн логотипа, Иллюстрация, Айдентика бренда, Дизайн визитки, Дизайн меню, Дизайн упаковки, Дизайн стикеров',
     'project.15.services': 'Дизайн логотипа, Иллюстрации, Принт-дизайн (памятка по уходу за цветами), Дизайн стикеров',
     'project.16.services': 'Айдентика бренда, Принт-дизайн и дизайн для соцсетей, Дизайн логотипа, Дизайн подарочной карты, Дизайн визитки',
@@ -4811,6 +4844,12 @@ const WANT_PHRASES = {
 };
 
 const PROJECT_RU = {
+  '20': {
+    title: 'Izburg Real Estate (каталог и соцсети)',
+    client: 'Избург',
+    role: 'Дизайн каталога, Дизайн соцсетей, Шаблоны постов для соцсетей, Редакционная вёрстка, Дизайн для компаний недвижимости, Дизайн для строительных компаний',
+    desc: 'Этот проект я сделала во время университетской практики в «Избурге», компании в сфере строительства и недвижимости. Я оформляла посты и Reels для Instagram и разрабатывала печатные каталоги для выставок.'
+  },
   '19': {
     title: 'Type Shift',
     client: '',
@@ -5086,8 +5125,8 @@ function initWorksPage() {
   });
   const members = {
     branding: ['03', '16', '13', '14', '15'],
-    print: ['06', '19', '03', '16', '13', '14'],
-    social: ['16'],
+    print: ['06', '19', '03', '16', '13', '14', '20'],
+    social: ['16', '20'],
     events: ['19'],
     illustration: ['06', '17', '13', '14']
   };
@@ -5152,6 +5191,7 @@ function initWorksPage() {
 
   const slides = [
     ['Type Shift/billboard-original.webp', 'Type Shift'],
+    ['Izburg/catalogue-cover.webp', 'Izburg Real Estate'],
     ['Fleur Ballet/instagram-horizontal.webp', 'Fleur Ballet'],
     ['athena/mail.webp', 'Athena'],
     ['Matcha verde/window.webp', 'Matcha Verde'],
@@ -5205,6 +5245,8 @@ function initProjectSearch() {
   function normalize(value) {
     return value.toLowerCase().replace(/ё/g, 'е')
       .replace(/визит[а-я]*/g, 'визит')
+      .replace(/недвижимост[а-я]*/g, 'недвижимость')
+      .replace(/строитель[а-я]*/g, 'строитель')
       .replace(/[^a-zа-я0-9]+/g, ' ').trim();
   }
 
@@ -5940,6 +5982,16 @@ const TYPE_SHIFT_GALLERY_ROWS = [
   { cols: 2, rowClass: 'gallery-portrait-fill', items: [{ src: 'Type Shift/poster-mockup.webp' }, { src: 'Type Shift/billboard-mockup.webp' }] }
 ];
 
+const IZBURG_GALLERY_ROWS = [
+  { cols: 2, rowClass: 'gallery-portrait-pair gallery-portrait-fill', items: [
+    { src: 'Izburg/social-media-posts.webp' },
+    { src: 'Izburg/instagram-profile.webp' }
+  ] },
+  { cols: 1, items: [{ src: 'Izburg/catalogue-cover.webp' }] },
+  { cols: 1, items: [{ src: 'Izburg/catalogue-spread-1.webp' }] },
+  { cols: 1, items: [{ src: 'Izburg/catalogue-spread-2.webp' }] }
+];
+
 const PORTFOLIO_GALLERIES = {
   '01': DRAFTT_GALLERY_ROWS,
   '02': LINEA_GALLERY_ROWS,
@@ -5955,7 +6007,8 @@ const PORTFOLIO_GALLERIES = {
   '16': FLEUR_BALLET_GALLERY_ROWS,
   '17': WATERCOLOR_DESSERTS_GALLERY_ROWS,
   '18': MALU_GALLERY_ROWS,
-  '19': TYPE_SHIFT_GALLERY_ROWS
+  '19': TYPE_SHIFT_GALLERY_ROWS,
+  '20': IZBURG_GALLERY_ROWS
 };
 
 function isPortfolioProject(projectId) {
