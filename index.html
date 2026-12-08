@@ -3745,7 +3745,21 @@ html:not(.works-page) #grid .work-track {
 }
 .home-featured-work .project-card-footer { margin-top: 9px; }
 .home-featured-work .project-card-title {
-  font-size: clamp(12px, 1.15vw, 14px);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+html.gsap-unavailable .home-featured-work .project-card::after {
+  content: attr(data-title);
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  color: #fff;
+  text-shadow: 0 1px 5px #393737;
+  font: 700 16px/1.2 'Libre Baskerville', serif;
 }
 .home-featured-work .project-card-meta { margin-top: 2px; }
 .home-featured-work .project-card-meta::before { content: '— '; }
@@ -4273,6 +4287,31 @@ html:not(.works-page) #grid .work-track {
         </div>
       </div>
     </section>
+    <section class="work-group" aria-labelledby="third-collection-title">
+      <header class="work-group-header">
+        <h2 id="third-collection-title" data-i18n="works.filter.branding">Branding</h2>
+      </header>
+      <div class="work-track">
+        <div class="project-card-wrapper">
+          <article class="project-card project-card--color proj-ar-4-5" data-project="22"
+                   data-title="third"
+                   data-role="Brand Identity, Logo Design, Merch Design, Business Card Design, Cup Design, Branding"
+                   data-software="Figma, InDesign, Illustrator"
+                   data-year="2026"
+                   data-img="third/brand-identity.webp"
+                   data-gallery="portfolio"
+                   data-desc="third is a contemporary coworking space designed to exist between home and the traditional office — a third place where productivity, creativity, and community naturally intersect.">
+            <img class="project-img" src="third/brand-identity.webp" alt="Three logo variations for third coworking" data-i18n-alt="project.22.alt"/>
+          </article>
+          <div class="project-card-footer">
+            <div>
+              <h2 class="project-card-title">third</h2>
+              <p class="project-card-meta" data-i18n="project.22.meta">Coworking brand identity and print design</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <a class="home-only works-all-link" href="/works" data-i18n="works.showAll">Show all work</a>
   </main>
 
@@ -4612,6 +4651,9 @@ const I18N = {
     'meta.description': 'Dana Yeleuova designs brand identities, menus, packaging and event print for cafés, restaurants, shops and event agencies. Bachelor’s degree in graphic design.',
     'meta.ogAlt': 'Dana Does Design over the Athena Studio membership cards',
     'name.full': 'Dana Yeleuova',
+    'project.22.meta': 'Coworking brand identity and print design',
+    'project.22.alt': 'Three logo variations for third coworking',
+    'project.22.services': 'Brand Identity, Logo Design, Merch Design, Business Card Design, Cup Design, Branding',
     'project.14.services': 'Illustrator, Print Designer, Mascot Design, Brand Identity, Flower Shop Design',
     'works.pauseCarousel': 'Pause slideshow',
     'works.playCarousel': 'Play slideshow',
@@ -4627,7 +4669,7 @@ const I18N = {
     'project.20.meta': 'Catalogue and social media design',
     'project.20.alt': 'Izburg real estate catalogue cover',
     'project.20.services': 'Catalogue Design, Social Media Design, Social Media Post Templates, Editorial Layout, Real Estate Design, Construction Company Design',
-    'project.13.services': 'Logo Design, Illustration, Brand Identity, Business Card Design, Menu Design, Packaging Design, Sticker Design, Café, Café Design, Coffee Shop, Matcha',
+    'project.13.services': 'Logo Design, Illustration, Brand Identity, Business Card Design, Menu Design, Packaging Design, Sticker Design, Café, Café Design, Coffee Shop, Matcha, Cup Design',
     'project.15.services': 'Logo Design, Illustrations, Print Design (Flower Care), Sticker Design, Flower Shop Design',
     'project.16.services': 'Brand Identity, Print & Social Media Design, Logo Design, Gift Card Design, Business Card Design, Design for Classes and Courses',
     'project.17.services': 'Watercolor Illustration, Menu Design, Café Design',
@@ -4799,6 +4841,9 @@ const I18N = {
     'meta.description': 'Дана Елеуова — бакалавр графического дизайна. Айдентика, логотипы, меню, упаковка и полиграфия для кафе, ресторанов, магазинов и ивент-агентств.',
     'meta.ogAlt': 'Dana Does Design на фоне клубных карт Athena Studio',
     'name.full': 'Дана Елеуова',
+    'project.22.meta': 'Айдентика и полиграфия для коворкинга',
+    'project.22.alt': 'Три варианта логотипа коворкинга third',
+    'project.22.services': 'Айдентика бренда, Дизайн логотипа, Дизайн мерча, Дизайн визиток, Дизайн стаканчиков, Брендинг',
     'project.14.services': 'Иллюстрация, Принт-дизайн, Дизайн маскота, Айдентика бренда, Дизайн для цветочного магазина',
     'works.pauseCarousel': 'Приостановить слайд-шоу',
     'works.playCarousel': 'Запустить слайд-шоу',
@@ -4814,7 +4859,7 @@ const I18N = {
     'project.20.meta': 'Дизайн каталога и соцсетей',
     'project.20.alt': 'Обложка каталога недвижимости «Избург»',
     'project.20.services': 'Дизайн каталога, Дизайн соцсетей, Шаблоны постов для соцсетей, Редакционная вёрстка, Дизайн для компаний недвижимости, Дизайн для строительных компаний',
-    'project.13.services': 'Дизайн логотипа, Иллюстрация, Айдентика бренда, Дизайн визитки, Дизайн меню, Дизайн упаковки, Дизайн стикеров, Кафе, Дизайн для кафе, Кофейня, Матча',
+    'project.13.services': 'Дизайн логотипа, Иллюстрация, Айдентика бренда, Дизайн визитки, Дизайн меню, Дизайн упаковки, Дизайн стикеров, Кафе, Дизайн для кафе, Кофейня, Матча, Дизайн стаканчиков',
     'project.15.services': 'Дизайн логотипа, Иллюстрации, Принт-дизайн (памятка по уходу за цветами), Дизайн стикеров, Дизайн для цветочного магазина',
     'project.16.services': 'Айдентика бренда, Принт-дизайн и дизайн для соцсетей, Дизайн логотипа, Дизайн подарочной карты, Дизайн визитки, Дизайн для занятий и курсов',
     'project.17.services': 'Акварельная иллюстрация, Дизайн меню, Дизайн для кафе',
@@ -4994,6 +5039,12 @@ const WANT_PHRASES = {
 };
 
 const PROJECT_RU = {
+  '22': {
+    title: 'third',
+    client: '',
+    role: 'Айдентика бренда, Дизайн логотипа, Дизайн мерча, Дизайн визиток, Дизайн стаканчиков, Брендинг',
+    desc: 'third — современный коворкинг между домом и традиционным офисом. Это третье место, где естественно соединяются продуктивность, творчество и общение.'
+  },
   '21': {
     title: 'Дизайн соцсетей для кафе Бонди',
     client: 'Buondì',
@@ -5287,8 +5338,8 @@ function initWorksPage() {
     group.remove();
   });
   const members = {
-    branding: ['03', '16', '13', '14', '15', '08'],
-    print: ['06', '19', '03', '16', '13', '14', '20', '08'],
+    branding: ['03', '16', '13', '14', '15', '08', '22'],
+    print: ['06', '19', '03', '16', '13', '14', '20', '08', '22'],
     social: ['16', '20', '21'],
     events: ['19'],
     illustration: ['06', '17', '13', '14', '08']
@@ -5355,6 +5406,7 @@ function initWorksPage() {
   const slides = [
     ['Type Shift/billboard-original.webp', 'Type Shift'],
     ['Izburg/catalogue-cover.webp', 'Izburg Real Estate'],
+    ['third/brand-identity.webp', 'third'],
     ['vitnastaivaet/case-bottle-mockup.webp', 'Vit insists!'],
     ['Fleur Ballet/instagram-horizontal.webp', 'Fleur Ballet'],
     ['athena/mail.webp', 'Athena'],
@@ -5444,6 +5496,7 @@ function initProjectSearch() {
   function normalize(value) {
     return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
       .replace(/визит[а-я]*/g, 'визит')
+      .replace(/стаканчик[а-я]*/g, 'стаканчик')
       .replace(/фестивал[а-я]*/g, 'фестивал')
       .replace(/недвижимост[а-я]*/g, 'недвижимость')
       .replace(/строитель[а-я]*/g, 'строитель')
@@ -6187,6 +6240,20 @@ const BUONDI_GALLERY_ROWS = [
   { cols: 1, items: [{ src: 'Buondi Cafe/editable-templates.webp' }] }
 ];
 
+const THIRD_GALLERY_ROWS = [
+  { cols: 1, items: [{ src: 'third/brand-identity.webp' }] },
+  { cols: 2, items: [
+    { src: 'third/logo-on-paper.webp' },
+    { src: 'third/access-card.webp' }
+  ] },
+  { cols: 1, items: [{ src: 'third/business-cards.webp' }] },
+  { cols: 2, items: [
+    { src: 'third/coffee-cup.webp' },
+    { src: 'third/tote-bag.webp' }
+  ] },
+  { cols: 1, items: [{ src: 'third/poster-mockup.webp' }] }
+];
+
 const PORTFOLIO_GALLERIES = {
   '01': DRAFTT_GALLERY_ROWS,
   '02': LINEA_GALLERY_ROWS,
@@ -6204,7 +6271,8 @@ const PORTFOLIO_GALLERIES = {
   '18': MALU_GALLERY_ROWS,
   '19': TYPE_SHIFT_GALLERY_ROWS,
   '20': IZBURG_GALLERY_ROWS,
-  '21': BUONDI_GALLERY_ROWS
+  '21': BUONDI_GALLERY_ROWS,
+  '22': THIRD_GALLERY_ROWS
 };
 
 function isPortfolioProject(projectId) {
