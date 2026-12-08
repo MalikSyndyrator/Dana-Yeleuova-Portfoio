@@ -3773,7 +3773,7 @@ html:not(.works-page) #grid .work-track {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity .38s ease;
+  transition: opacity .7s ease-in-out;
 }
 .works-carousel .works-slide.is-current { opacity: 1; }
 .works-carousel-controls { z-index: 1; }
@@ -3829,6 +3829,17 @@ html:not(.works-page) #grid .work-track {
 #testimonial-viewer[data-mode="case"] .testimonial-viewer-arrow { display: none; }
 @media (max-width: 767px) {
   #m-gallery img, #m-img { cursor: zoom-in; }
+}
+[data-project="03"] .project-card-overlay-services,
+[data-project="13"] .project-card-overlay-services {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+}
+[data-project="03"] .project-card-overlay-services li,
+[data-project="13"] .project-card-overlay-services li {
+  font-size: clamp(10px, 1.05vw, 13px);
+  line-height: 1.2;
 }
 </style>
 </head>
@@ -3908,6 +3919,7 @@ html:not(.works-page) #grid .work-track {
         <img class="works-slide" alt="" width="1920" height="964" fetchpriority="high"/>
         <img class="works-slide" alt="" width="1920" height="964" aria-hidden="true"/>
         <div class="works-carousel-controls">
+          <button type="button" class="work-arrow works-carousel-pause" aria-label="Pause slideshow" data-i18n-aria="works.pauseCarousel">Ⅱ</button>
           <button type="button" class="work-arrow" data-slide="-1" aria-label="Previous image" data-i18n-aria="works.previous">←</button>
           <button type="button" class="work-arrow" data-slide="1" aria-label="Next image" data-i18n-aria="works.next">→</button>
         </div>
@@ -4600,6 +4612,9 @@ const I18N = {
     'meta.description': 'Dana Yeleuova designs brand identities, menus, packaging and event print for cafés, restaurants, shops and event agencies. Bachelor’s degree in graphic design.',
     'meta.ogAlt': 'Dana Does Design over the Athena Studio membership cards',
     'name.full': 'Dana Yeleuova',
+    'project.14.services': 'Illustrator, Print Designer, Mascot Design, Brand Identity, Flower Shop Design',
+    'works.pauseCarousel': 'Pause slideshow',
+    'works.playCarousel': 'Play slideshow',
     'project.21.title': 'Social Media Design for Buondì Café',
     'project.21.meta': 'Social media templates',
     'project.21.alt': 'Buondì Café social media post designs',
@@ -4612,12 +4627,12 @@ const I18N = {
     'project.20.meta': 'Catalogue and social media design',
     'project.20.alt': 'Izburg real estate catalogue cover',
     'project.20.services': 'Catalogue Design, Social Media Design, Social Media Post Templates, Editorial Layout, Real Estate Design, Construction Company Design',
-    'project.13.services': 'Logo Design, Illustration, Brand Identity, Business Card Design, Menu Design, Packaging Design, Sticker Design',
-    'project.15.services': 'Logo Design, Illustrations, Print Design (Flower Care), Sticker Design',
-    'project.16.services': 'Brand Identity, Print & Social Media Design, Logo Design, Gift Card Design, Business Card Design',
-    'project.17.services': 'Watercolor Illustration, Menu Design',
-    'project.19.services': 'Poster Design, Ticket Design, Event Map Design, Billboard Design',
-    'project.03.services': 'Logo Design, Brand Identity, Print Design, Merch Design, Membership Card Design, Welcome Card Design',
+    'project.13.services': 'Logo Design, Illustration, Brand Identity, Business Card Design, Menu Design, Packaging Design, Sticker Design, Café, Café Design, Coffee Shop, Matcha',
+    'project.15.services': 'Logo Design, Illustrations, Print Design (Flower Care), Sticker Design, Flower Shop Design',
+    'project.16.services': 'Brand Identity, Print & Social Media Design, Logo Design, Gift Card Design, Business Card Design, Design for Classes and Courses',
+    'project.17.services': 'Watercolor Illustration, Menu Design, Café Design',
+    'project.19.services': 'Poster Design, Ticket Design, Event Map Design, Billboard Design, Festival Design',
+    'project.03.services': 'Logo Design, Brand Identity, Print Design, Merch Design, Membership Card Design, Welcome Card Design, Design for Classes and Courses',
     'project.06.services': 'Illustration, Character Design, Book Layout Design',
     'work.previous': 'Previous projects',
     'work.next': 'Next projects',
@@ -4784,6 +4799,9 @@ const I18N = {
     'meta.description': 'Дана Елеуова — бакалавр графического дизайна. Айдентика, логотипы, меню, упаковка и полиграфия для кафе, ресторанов, магазинов и ивент-агентств.',
     'meta.ogAlt': 'Dana Does Design на фоне клубных карт Athena Studio',
     'name.full': 'Дана Елеуова',
+    'project.14.services': 'Иллюстрация, Принт-дизайн, Дизайн маскота, Айдентика бренда, Дизайн для цветочного магазина',
+    'works.pauseCarousel': 'Приостановить слайд-шоу',
+    'works.playCarousel': 'Запустить слайд-шоу',
     'project.21.title': 'Дизайн соцсетей для кафе Бонди',
     'project.21.meta': 'Шаблоны для соцсетей',
     'project.21.alt': 'Дизайн постов для кофейни Buondì',
@@ -4796,12 +4814,12 @@ const I18N = {
     'project.20.meta': 'Дизайн каталога и соцсетей',
     'project.20.alt': 'Обложка каталога недвижимости «Избург»',
     'project.20.services': 'Дизайн каталога, Дизайн соцсетей, Шаблоны постов для соцсетей, Редакционная вёрстка, Дизайн для компаний недвижимости, Дизайн для строительных компаний',
-    'project.13.services': 'Дизайн логотипа, Иллюстрация, Айдентика бренда, Дизайн визитки, Дизайн меню, Дизайн упаковки, Дизайн стикеров',
-    'project.15.services': 'Дизайн логотипа, Иллюстрации, Принт-дизайн (памятка по уходу за цветами), Дизайн стикеров',
-    'project.16.services': 'Айдентика бренда, Принт-дизайн и дизайн для соцсетей, Дизайн логотипа, Дизайн подарочной карты, Дизайн визитки',
-    'project.17.services': 'Акварельная иллюстрация, Дизайн меню',
-    'project.19.services': 'Дизайн постеров, Дизайн билетов, Дизайн карты мероприятия, Дизайн билборда',
-    'project.03.services': 'Дизайн логотипа, Айдентика бренда, Принт-дизайн, Дизайн мерча, Дизайн клубной карты, Дизайн приветственной открытки',
+    'project.13.services': 'Дизайн логотипа, Иллюстрация, Айдентика бренда, Дизайн визитки, Дизайн меню, Дизайн упаковки, Дизайн стикеров, Кафе, Дизайн для кафе, Кофейня, Матча',
+    'project.15.services': 'Дизайн логотипа, Иллюстрации, Принт-дизайн (памятка по уходу за цветами), Дизайн стикеров, Дизайн для цветочного магазина',
+    'project.16.services': 'Айдентика бренда, Принт-дизайн и дизайн для соцсетей, Дизайн логотипа, Дизайн подарочной карты, Дизайн визитки, Дизайн для занятий и курсов',
+    'project.17.services': 'Акварельная иллюстрация, Дизайн меню, Дизайн для кафе',
+    'project.19.services': 'Дизайн постеров, Дизайн билетов, Дизайн карты мероприятия, Дизайн билборда, Дизайн для фестиваля',
+    'project.03.services': 'Дизайн логотипа, Айдентика бренда, Принт-дизайн, Дизайн мерча, Дизайн клубной карты, Дизайн приветственной открытки, Дизайн для занятий и курсов',
     'project.06.services': 'Иллюстрация, Дизайн персонажей, Вёрстка книги',
     'work.previous': 'Предыдущие работы',
     'work.next': 'Следующие работы',
@@ -5343,8 +5361,6 @@ function initWorksPage() {
     ['Matcha verde/window.webp', 'Matcha Verde'],
     ['Buondi Cafe/editable-templates.webp', 'Buondì Café'],
     ['thisisme/books2.webp', 'This Is Me'],
-    ['Bloom/post-14.webp', 'Shades of Bloom'],
-    ['Watercolor desserts/post-19.webp', 'Watercolor desserts series']
   ];
   const images = [...document.querySelectorAll('.works-slide')];
   let current = Math.floor(Math.random() * slides.length);
@@ -5357,21 +5373,59 @@ function initWorksPage() {
   }
   setSlide(images[0], current);
   images[0].classList.add('is-current');
+  const pauseButton = document.querySelector('.works-carousel-pause');
+  let playing = !reduceMotion.matches;
+  let timer;
+
+  function scheduleSlide() {
+    clearTimeout(timer);
+    if (!playing || document.hidden) return;
+    timer = setTimeout(() => {
+      moveSlide(1);
+      scheduleSlide();
+    }, 6500);
+  }
+
+  function updatePlayback() {
+    const key = playing ? 'works.pauseCarousel' : 'works.playCarousel';
+    pauseButton.dataset.i18nAria = key;
+    pauseButton.setAttribute('aria-label', t(key));
+    pauseButton.textContent = playing ? 'Ⅱ' : '▶';
+    scheduleSlide();
+  }
+
+  async function moveSlide(step) {
+    current = (current + step + slides.length) % slides.length;
+    const token = ++request;
+    const next = 1 - visible;
+    setSlide(images[next], current);
+    try { await images[next].decode(); } catch (_) { return; }
+    if (token !== request) return;
+    images[visible].classList.remove('is-current');
+    images[visible].setAttribute('aria-hidden', 'true');
+    images[next].classList.add('is-current');
+    images[next].removeAttribute('aria-hidden');
+    visible = next;
+  }
+
   document.querySelectorAll('[data-slide]').forEach((button) => {
-    button.addEventListener('click', async () => {
-      current = (current + Number(button.dataset.slide) + slides.length) % slides.length;
-      const token = ++request;
-      const next = 1 - visible;
-      setSlide(images[next], current);
-      try { await images[next].decode(); } catch (_) { return; }
-      if (token !== request) return;
-      images[visible].classList.remove('is-current');
-      images[visible].setAttribute('aria-hidden', 'true');
-      images[next].classList.add('is-current');
-      images[next].removeAttribute('aria-hidden');
-      visible = next;
+    button.addEventListener('click', () => {
+      moveSlide(Number(button.dataset.slide));
+      scheduleSlide();
     });
   });
+  pauseButton.addEventListener('click', () => {
+    playing = !playing;
+    updatePlayback();
+  });
+  reduceMotion.addEventListener('change', () => {
+    if (reduceMotion.matches) {
+      playing = false;
+      updatePlayback();
+    }
+  });
+  document.addEventListener('visibilitychange', scheduleSlide);
+  updatePlayback();
 }
 
 function initProjectSearch() {
@@ -5388,8 +5442,9 @@ function initProjectSearch() {
   strip.hidden = false;
 
   function normalize(value) {
-    return value.toLowerCase().replace(/ё/g, 'е')
+    return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
       .replace(/визит[а-я]*/g, 'визит')
+      .replace(/фестивал[а-я]*/g, 'фестивал')
       .replace(/недвижимост[а-я]*/g, 'недвижимость')
       .replace(/строитель[а-я]*/g, 'строитель')
       .replace(/[^a-zа-я0-9]+/g, ' ').trim();
