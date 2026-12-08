@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<base href="/"/>
+<script>
+if (/^\/works\/?$/.test(location.pathname)) document.documentElement.classList.add('works-page');
+</script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
 <script>
@@ -3602,6 +3606,120 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
 #project-search-dialog::-webkit-scrollbar {
   display: none;
 }
+html:not(.works-page) .works-only,
+.works-page .home-only,
+.works-page #grid > .work-group,
+.works-cards [hidden] {
+  display: none !important;
+}
+.works-page #main-wrapper {
+  padding-top: clamp(88px, 11vw, 128px);
+}
+.works-page nav.is-over-hero {
+  background: #fcf6e4;
+}
+.works-page nav.is-over-hero :is(.nav-logo, .nav-links > li > a, .nav-lang-toggle) {
+  color: #393737;
+}
+.nav-logo { text-decoration: none; }
+html:not(.works-page) #grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+html:not(.works-page) #grid .work-group {
+  margin: 0;
+  min-width: 0;
+}
+html:not(.works-page) #grid .work-track {
+  display: block;
+  overflow: visible;
+}
+.works-all-link {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: inline-block;
+  margin-top: 12px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: #393737;
+  color: #fcf6e4;
+  text-decoration: none;
+}
+.works-hero h1 {
+  margin: 0 0 18px;
+  font: 400 clamp(29px, 5vw, 60px)/1.1 'Libre Baskerville', serif;
+  letter-spacing: -.035em;
+}
+.works-carousel {
+  position: relative;
+  aspect-ratio: 2.25;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #e8e0d0;
+}
+.works-carousel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.works-carousel-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+}
+.works-page .project-search-strip {
+  margin: clamp(24px, 4vw, 44px) 0 18px;
+}
+.works-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px clamp(14px, 3vw, 36px);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.works-filters button {
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #393737;
+  font: 600 13px/1.2 system-ui, sans-serif;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.works-filters button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: .42em;
+  text-decoration-thickness: 2px;
+}
+.works-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 20px;
+  margin-top: 22px;
+}
+.works-cards .project-card-wrapper {
+  opacity: 1;
+  transform: none;
+  min-width: 0;
+}
+.works-cards .project-card {
+  aspect-ratio: 16 / 10;
+}
+@media (max-width: 900px) {
+  .works-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  html:not(.works-page) #grid,
+  .works-cards { grid-template-columns: minmax(0, 1fr); }
+  .works-carousel { aspect-ratio: 1.65; }
+}
 </style>
 </head>
 <body>
@@ -3627,7 +3745,7 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
      РќРђР’РР“РђР¦РРЇ
      в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ -->
 <nav class="is-over-hero">
-  <div class="nav-logo">Dana Yeleuova</div>
+  <a class="nav-logo" href="/">Dana Yeleuova</a>
   <ul class="nav-links" id="nav-menu">
     <li class="nav-lang-item">
       <button type="button" class="nav-lang-toggle" id="lang-toggle" aria-label="Switch to Russian">
@@ -3636,27 +3754,9 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
         <span class="nav-lang-opt" data-set-lang="ru">RU</span>
       </button>
     </li>
-    <li class="nav-work-wrapper">
-      <a href="#" id="work-nav-trigger" data-i18n="nav.work">Work</a>
-      <ul class="work-dropdown" id="work-dropdown">
-        <li class="work-dropdown-label" data-i18n="work.branding">Branding/Logo design</li>
-        <li><a href="#" data-project-target="03">Athena</a></li>
-        <li><a href="#" data-project-target="16">Fleur Ballet</a></li>
-        <li><a href="#" data-project-target="15">Shades of Bloom</a></li>
-        <li class="work-dropdown-label" data-i18n="work.event-print">Print Design for Events</li>
-        <li><a href="#" data-project-target="19">Type Shift</a></li>
-        <li class="work-dropdown-label" data-i18n="work.cafe-menus">Café Menus</li>
-        <li><a href="#" data-project-target="13">Matcha Verde</a></li>
-        <li><a href="#" data-project-target="18">Malu Bakery</a></li>
-        <li><a href="#" data-work-group="cafe-menus" data-project-target="17" data-i18n="project.17.title">Watercolor desserts series</a></li>
-        <li class="work-dropdown-label" data-i18n="work.book-brand-illustration">Book and Brand Illustration</li>
-        <li><a href="#" data-work-group="book-brand-illustration" data-project-target="17" data-i18n="project.17.title">Watercolor desserts series</a></li>
-        <li><a href="#" data-project-target="06">This Is Me</a></li>
-        <li><a href="#" data-project-target="14">FIORA</a></li>
-      </ul>
-    </li>
-    <li><a href="#" id="about-nav-trigger" data-i18n="nav.about">About</a></li>
-    <li><a href="#" id="contact-nav-trigger" data-i18n="nav.contact">Contact</a></li>
+    <li><a href="/works" id="work-nav-trigger" data-i18n="nav.work">Work</a></li>
+    <li><a href="/#about" id="about-nav-trigger" data-i18n="nav.about">About</a></li>
+    <li><a href="/#contact" id="contact-nav-trigger" data-i18n="nav.contact">Contact</a></li>
   </ul>
 </nav>
 
@@ -3669,7 +3769,7 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
 <div id="main-wrapper">
   
   <!-- HERO РЎР•РљР¦РРЇ -->
-  <section id="hero" aria-labelledby="hero-banner-name">
+  <section class="home-only" id="hero" aria-labelledby="hero-banner-name">
     <div class="hero-banner">
       <picture>
         <source media="(max-width: 767px)" srcset="homepage/postcard-mobile-poster.webp"/>
@@ -3682,7 +3782,7 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
       <p class="hero-banner-name" id="hero-banner-name">Dana Does Design</p>
     </div>
   </section>
-  <section class="home-section home-intro">
+  <section class="home-only home-section home-intro">
     <h1 id="home-intro-title" data-i18n="home.greeting">Hi, I’m Dana Yeleuova</h1>
     <p data-i18n="home.intro">I’m a graphic designer with a university degree and a drive to create. I’ve worked with clients around the world for nearly three years. My clients trust my creative vision to help their brands leave a lasting impression.</p>
   </section>
@@ -3691,7 +3791,17 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
        РЎР•РўРљРђ РџР РћР•РљРўРћР’ (РљР»РёРє РѕС‚РєСЂС‹РІР°РµС‚ РїСЂРѕРµРєС‚)
        в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ -->
   <main id="grid">
-    <div class="project-search-strip" id="project-search-strip" hidden>
+    <section class="works-only works-hero" aria-labelledby="works-title">
+      <h1 id="works-title" data-i18n="works.title">Selected work</h1>
+      <div class="works-carousel" aria-label="Featured projects" data-i18n-aria="works.featured">
+        <img id="works-carousel-image" alt="" width="1920" height="964" fetchpriority="high"/>
+        <div class="works-carousel-controls">
+          <button type="button" class="work-arrow" data-slide="-1" aria-label="Previous image" data-i18n-aria="works.previous">←</button>
+          <button type="button" class="work-arrow" data-slide="1" aria-label="Next image" data-i18n-aria="works.next">→</button>
+        </div>
+      </div>
+    </section>
+    <div class="project-search-strip works-only" id="project-search-strip" hidden>
       <label for="project-search" data-i18n="search.label">Search what you want</label>
       <input type="text" inputmode="search" enterkeyhint="search" id="project-search" autocomplete="off" placeholder="e.g. business card design" data-i18n-placeholder="search.example" aria-haspopup="dialog" aria-controls="project-search-dialog"/>
     </div>
@@ -3706,6 +3816,15 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
         <div id="project-search-results"></div>
       </div>
     </dialog>
+    <div class="works-only works-filters" aria-label="Project categories" data-i18n-aria="works.filters">
+      <button type="button" data-work-filter="all" data-i18n="works.filter.all" aria-pressed="true">All</button>
+      <button type="button" data-work-filter="branding" data-i18n="works.filter.branding" aria-pressed="false">Branding</button>
+      <button type="button" data-work-filter="print" data-i18n="works.filter.print" aria-pressed="false">Print</button>
+      <button type="button" data-work-filter="social" data-i18n="works.filter.social" aria-pressed="false">Social media</button>
+      <button type="button" data-work-filter="events" data-i18n="works.filter.events" aria-pressed="false">Events</button>
+      <button type="button" data-work-filter="illustration" data-i18n="works.filter.illustration" aria-pressed="false">Illustration</button>
+    </div>
+    <div class="works-only works-cards" id="works-cards"></div>
     <section class="work-group" id="branding" aria-labelledby="branding-title">
       <header class="work-group-header">
         <h2 id="branding-title" data-i18n="work.branding">Branding/Logo design</h2>
@@ -3953,10 +4072,11 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
     </div>
       </div>
     </section>
+    <a class="home-only works-all-link" href="/works" data-i18n="works.showAll">Show all work</a>
   </main>
 
 
-  <section class="home-section home-testimonials" aria-labelledby="testimonials-title">
+  <section class="home-only home-section home-testimonials" aria-labelledby="testimonials-title">
     <h2 id="testimonials-title" data-i18n="home.testimonials">Testimonials</h2>
     <div class="home-slots home-slots--testimonial" tabindex="0" role="group" aria-labelledby="testimonials-title">
       <a class="testimonial-image" href="homepage/reviews/1.webp">
@@ -3982,7 +4102,7 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
   </dialog>
 
   <!-- ABOUT ME -->
-  <section id="about">
+  <section class="home-only" id="about">
     <div class="about-container">
       <div class="about-img-wrap">
         <img class="about-img"
@@ -4015,7 +4135,7 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
     </div>
   </section>
 
-  <section class="home-section home-clients" aria-labelledby="clients-title">
+  <section class="home-only home-section home-clients" aria-labelledby="clients-title">
     <h2 id="clients-title" data-i18n="home.clients">My clients</h2>
     <svg class="client-logo-filters" aria-hidden="true" width="0" height="0">
       <defs>
@@ -4042,7 +4162,7 @@ html:has(#project-search-dialog[open], #testimonial-viewer[open]):not(:has(#dial
   </section>
 
   <!-- BRAND LEVEL CTA -->
-  <section id="contact" class="brand-level">
+  <section id="contact" class="home-only brand-level">
     <h2 class="brand-level-title" data-i18n="home.contact">Get in touch</h2>
     <a class="brand-level-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=danayel97%40gmail.com" target="_blank" rel="noopener noreferrer">danayel97@gmail.com</a>
     <div class="brand-level-socials">
@@ -4299,6 +4419,19 @@ const I18N = {
     'work.previous': 'Previous projects',
     'work.next': 'Next projects',
     'work.branding': 'Branding/Logo design',
+    'works.title': 'Selected work',
+    'works.showAll': 'Show all work',
+    'works.featured': 'Featured projects',
+    'works.previous': 'Previous image',
+    'works.next': 'Next image',
+    'works.filters': 'Project categories',
+    'works.metaTitle': 'Work — Dana Yeleuova',
+    'works.filter.all': 'All',
+    'works.filter.branding': 'Branding',
+    'works.filter.print': 'Print',
+    'works.filter.social': 'Social media',
+    'works.filter.events': 'Events',
+    'works.filter.illustration': 'Illustration',
     'search.label': 'Search what you want',
     'search.example': 'e.g. business card design',
     'search.none': 'No projects found',
@@ -4454,6 +4587,19 @@ const I18N = {
     'work.previous': 'Предыдущие работы',
     'work.next': 'Следующие работы',
     'work.branding': 'Брендинг / лого',
+    'works.title': 'Избранные работы',
+    'works.showAll': 'Показать все работы',
+    'works.featured': 'Избранные проекты',
+    'works.previous': 'Предыдущее фото',
+    'works.next': 'Следующее фото',
+    'works.filters': 'Категории работ',
+    'works.metaTitle': 'Работы — Дана Елеуова',
+    'works.filter.all': 'Все',
+    'works.filter.branding': 'Брендинг',
+    'works.filter.print': 'Принт',
+    'works.filter.social': 'Соцсети',
+    'works.filter.events': 'Ивенты',
+    'works.filter.illustration': 'Иллюстрации',
     'search.label': 'Поиск по кейсам',
     'search.example': 'например дизайн визиток',
     'search.none': 'Кейсы не найдены',
@@ -4815,7 +4961,8 @@ function fitAboutToPhoto() {
 
 function applyLang(fromUser) {
   document.documentElement.lang = siteLang;
-  document.title = t('meta.title');
+  document.title = t(isWorksPage ? 'works.metaTitle' : 'meta.title');
+  if (isWorksPage) setMeta('link[rel="canonical"]', 'href', 'https://www.danayeleuova.art/works');
   setMeta('meta[name="description"]', 'content', t('meta.description'));
   setMeta('meta[property="og:title"]', 'content', t('meta.title'));
   setMeta('meta[property="og:description"]', 'content', t('meta.description'));
@@ -4867,6 +5014,67 @@ function applyLang(fromUser) {
   requestAnimationFrame(fitAboutToPhoto);
 
   if (fromUser) document.dispatchEvent(new CustomEvent('site-langchange'));
+}
+
+function initWorksPage() {
+  const groups = document.querySelectorAll('#grid .work-group');
+  if (!isWorksPage) {
+    const featured = new Set(['03', '19', '06']);
+    groups.forEach((group) => {
+      group.querySelectorAll('.project-card-wrapper').forEach((wrapper) => {
+        if (!featured.has(wrapper.querySelector('.project-card').dataset.project)) wrapper.remove();
+      });
+      if (!group.querySelector('.project-card')) group.remove();
+      else group.querySelector('.work-group-controls')?.remove();
+    });
+    return;
+  }
+
+  const list = document.getElementById('works-cards');
+  const projects = new Map();
+  groups.forEach((group) => {
+    group.querySelectorAll('.project-card-wrapper').forEach((wrapper) => {
+      const id = wrapper.querySelector('.project-card').dataset.project;
+      if (!projects.has(id)) {
+        projects.set(id, wrapper);
+        list.append(wrapper);
+      }
+    });
+    group.remove();
+  });
+  document.getElementById('work-nav-trigger').setAttribute('aria-current', 'page');
+  const filters = [...document.querySelectorAll('[data-work-filter]')];
+  const members = {"branding":["03","16","13","14","15"],"print":["06","19","03","16","13","14"],"social":["16"],"events":["19"],"illustration":["06","17","13","14"]};
+  filters.forEach((button) => {
+    button.addEventListener('click', () => {
+      const ids = members[button.dataset.workFilter] || [...projects.keys()];
+      const selected = new Set(ids);
+      filters.forEach((filter) => filter.setAttribute('aria-pressed', String(filter === button)));
+      projects.forEach((wrapper, id) => { wrapper.hidden = !selected.has(id); });
+      ids.forEach((id) => list.append(projects.get(id)));
+    });
+  });
+
+  const slides = [
+    ['Type Shift/billboard-original.webp', 'Type Shift'],
+    ['Type Shift/festival-map.webp', 'Type Shift'],
+    ['Fleur Ballet/instagram-horizontal.webp', 'Fleur Ballet'],
+    ['athena/mail.webp', 'Athena']
+  ];
+  const image = document.getElementById('works-carousel-image');
+  let current = Math.floor(Math.random() * slides.length);
+  function showSlide() {
+    const [path, title] = slides[current];
+    image.src = encodeURI(path);
+    image.alt = title;
+  }
+  showSlide();
+  document.querySelectorAll('[data-slide]').forEach((button) => {
+    button.addEventListener('click', () => {
+      current = (current + Number(button.dataset.slide) + slides.length) % slides.length;
+      showSlide();
+    });
+  });
 }
 
 function initProjectSearch() {
@@ -4962,8 +5170,10 @@ function setSiteLang(lang) {
 
 const PHONE_MQ = window.matchMedia('(max-width: 767px)');
 let casesSwipeMoved = false;
+const isWorksPage = document.documentElement.classList.contains('works-page');
+initWorksPage();
 applyLang(false);
-initProjectSearch();
+if (isWorksPage) initProjectSearch();
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => fitAboutToPhoto());
 }
@@ -6386,61 +6596,20 @@ document.querySelectorAll('.work-track').forEach((track) => {
 /* в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
    8. РќРђР’РР“РђР¦РРћРќРќРђРЇ Р›РћР“РРљРђ: WORK DROPDOWN, SCROLL & HIGHLIGHT
 в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ */
-const workNavTrigger = document.getElementById('work-nav-trigger');
-const workDropdown = document.getElementById('work-dropdown');
 const aboutNavTrigger = document.getElementById('about-nav-trigger');
 const contactNavTrigger = document.getElementById('contact-nav-trigger');
-const workWrapper = document.querySelector('.nav-work-wrapper');
-const TOUCH_NAV_MQ = window.matchMedia('(hover: none) and (pointer: coarse)');
 
-function useTouchWorkNav() {
-  return TOUCH_NAV_MQ.matches || IPAD_MQ.matches;
-}
-
-function closeWorkDropdown() {
-  workDropdown?.classList.remove('active');
-  workWrapper?.classList.remove('is-expanded');
-  if (useTouchWorkNav()) {
-    workWrapper?.classList.add('force-close');
-    workNavTrigger?.blur();
-  }
-}
-
-function forceCloseDropdown() {
-  closeWorkDropdown();
-  if (useTouchWorkNav()) return;
-  workWrapper.classList.add('force-close');
-  workWrapper.addEventListener('mouseleave', function onLeave() {
-    workWrapper.classList.remove('force-close');
-  }, { once: true });
-}
-
-workNavTrigger.addEventListener('click', (e) => {
-  e.preventDefault();
-  if (useTouchWorkNav()) {
-    const willOpen = !workDropdown.classList.contains('active');
-    if (willOpen) {
-      workWrapper?.classList.remove('force-close');
-      workDropdown.classList.add('active');
-      workWrapper?.classList.add('is-expanded');
-    } else {
-      closeWorkDropdown();
-    }
-    return;
-  }
-  smoothScrollTo("#grid", 1.0, 80);
-});
-
-// РџСЂРѕРєСЂСѓС‚РєР° Рє ABOUT ME вЂ” С…РѕРІРµСЂ + РєР»РёРє
 const logoNavTrigger = document.querySelector('.nav-logo');
 let logoScrollTimer = null;
 logoNavTrigger.addEventListener('mouseenter', () => {
+  if (isWorksPage) return;
   logoScrollTimer = setTimeout(() => {
     smoothScrollTo(0, 1.0);
   }, 120);
 });
 logoNavTrigger.addEventListener('mouseleave', () => clearTimeout(logoScrollTimer));
 logoNavTrigger.addEventListener('click', (e) => {
+  if (isWorksPage) return;
   e.preventDefault();
   smoothScrollTo(0, 1.0);
 });
@@ -6448,12 +6617,14 @@ logoNavTrigger.addEventListener('click', (e) => {
 // РџСЂРѕРєСЂСѓС‚РєР° Рє ABOUT ME вЂ” С…РѕРІРµСЂ + РєР»РёРє
 let aboutScrollTimer = null;
 aboutNavTrigger.addEventListener('mouseenter', () => {
+  if (isWorksPage) return;
   aboutScrollTimer = setTimeout(() => {
     smoothScrollTo("#about", 1.0, 100);
   }, 120);
 });
 aboutNavTrigger.addEventListener('mouseleave', () => clearTimeout(aboutScrollTimer));
 aboutNavTrigger.addEventListener('click', (e) => {
+  if (isWorksPage) return;
   e.preventDefault();
   smoothScrollTo("#about", 1.0, 100);
 });
@@ -6461,45 +6632,19 @@ aboutNavTrigger.addEventListener('click', (e) => {
 // РџСЂРѕРєСЂСѓС‚РєР° Рє CONTACT вЂ” С…РѕРІРµСЂ + РєР»РёРє
 let contactScrollTimer = null;
 contactNavTrigger.addEventListener('mouseenter', () => {
+  if (isWorksPage) return;
   contactScrollTimer = setTimeout(() => {
     smoothScrollTo("#contact", 1.1);
   }, 120);
 });
 contactNavTrigger.addEventListener('mouseleave', () => clearTimeout(contactScrollTimer));
 contactNavTrigger.addEventListener('click', (e) => {
+  if (isWorksPage) return;
   e.preventDefault();
   smoothScrollTo("#contact", 1.1);
 });
 
 // РџРµСЂРµС…РѕРґ РїРѕ РєРѕРЅРєСЂРµС‚РЅС‹Рј РїСЂРѕРµРєС‚Р°Рј РёР· РІС‹РїР°РґР°СЋС‰РµРіРѕ СЃРїРёСЃРєР° + РїРѕРґСЃРІРµС‚РєР° РїРµСЂРёРјРµС‚СЂР°
-const dropdownLinks = workDropdown.querySelectorAll('a');
-
-dropdownLinks.forEach(link => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    // Immediately hide dropdown + blur
-    forceCloseDropdown();
-
-    const projectId = link.getAttribute('data-project-target');
-    const group = link.dataset.workGroup ? document.getElementById(link.dataset.workGroup) : document;
-    const targetCard = group?.querySelector(`.project-card[data-project="${projectId}"]`);
-    
-    if (targetCard) {
-      const cardWrapper = targetCard.closest('.project-card-wrapper');
-      
-      const track = cardWrapper.closest('.work-track');
-      if (track) track.scrollLeft += cardWrapper.getBoundingClientRect().left - track.getBoundingClientRect().left;
-      smoothScrollTo(cardWrapper, 1.1, 120, () => {
-        ScrollTrigger.refresh();
-      });
-    }
-  });
-});
-/* в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ
-   SUBTITLE CATEGORY LINKS в†’ scroll to section
-в”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђв”Ђ */
 const catScrollMap = {
   'about':            '#about',
   'graphic-designer': '#cat-graphic-designer',

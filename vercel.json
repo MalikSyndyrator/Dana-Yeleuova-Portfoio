@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/works",
+      "destination": "/index.html"
+    }
+  ]
+}
