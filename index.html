@@ -4153,6 +4153,31 @@ html:not(.works-page) #grid .work-track {
         </div>
       </div>
     </section>
+    <section class="work-group" aria-labelledby="vit-collection-title">
+      <header class="work-group-header">
+        <h2 id="vit-collection-title" data-i18n="works.filter.branding">Branding</h2>
+      </header>
+      <div class="work-track">
+        <div class="project-card-wrapper">
+          <article class="project-card project-card--color proj-ar-4-5" data-project="08"
+                   data-title="Vit insists! Tincture bottles packaging design"
+                   data-role="Packaging Design, Illustration, Logo, Logo Design"
+                   data-software="Procreate (portrait), InDesign"
+                   data-year="2025"
+                   data-img="vitnastaivaet/case-bottle-mockup.webp"
+                   data-gallery="portfolio"
+                   data-desc="A commissioned label design for homemade tinctures made for Russian workers and residents in Vietnam. The setting inspired the nautical theme. The client asked me to draw him in a stern pose to play up the name. In Russian, «настаивать» can mean both to infuse alcohol and to insist or stand one’s ground.">
+            <img class="project-img" src="vitnastaivaet/case-bottle-mockup.webp" alt="Vit insists! tincture bottles and labels" data-i18n-alt="project.08.alt"/>
+          </article>
+          <div class="project-card-footer">
+            <div>
+              <h2 class="project-card-title" data-i18n="project.08.title">Vit insists! Tincture bottles packaging design</h2>
+              <p class="project-card-meta" data-i18n="project.08.meta">Packaging and illustration</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <a class="home-only works-all-link" href="/works" data-i18n="works.showAll">Show all work</a>
   </main>
 
@@ -4490,6 +4515,10 @@ const I18N = {
     'meta.description': 'Dana Yeleuova designs brand identities, menus, packaging and event print for cafés, restaurants, shops and event agencies. Bachelor’s degree in graphic design.',
     'meta.ogAlt': 'Dana Does Design over the Athena Studio membership cards',
     'name.full': 'Dana Yeleuova',
+    'project.08.title': 'Vit insists! Tincture bottles packaging design',
+    'project.08.meta': 'Packaging and illustration',
+    'project.08.alt': 'Vit insists! tincture bottles and labels',
+    'project.08.services': 'Packaging Design, Illustration, Logo, Logo Design',
     'project.20.title': 'Izburg Real Estate (Catalogue and Social Media)',
     'project.20.meta': 'Catalogue and social media design',
     'project.20.alt': 'Izburg real estate catalogue cover',
@@ -4663,6 +4692,10 @@ const I18N = {
     'meta.description': 'Дана Елеуова — бакалавр графического дизайна. Айдентика, логотипы, меню, упаковка и полиграфия для кафе, ресторанов, магазинов и ивент-агентств.',
     'meta.ogAlt': 'Dana Does Design на фоне клубных карт Athena Studio',
     'name.full': 'Дана Елеуова',
+    'project.08.title': 'Вит настаивает! Дизайн этикеток для настоек',
+    'project.08.meta': 'Дизайн упаковки и иллюстрация',
+    'project.08.alt': 'Бутылки и этикетки настоек «Вит настаивает!»',
+    'project.08.services': 'Дизайн упаковки, Иллюстрация, Логотип, Дизайн лого',
     'project.20.title': 'Izburg Real Estate (каталог и соцсети)',
     'project.20.meta': 'Дизайн каталога и соцсетей',
     'project.20.alt': 'Обложка каталога недвижимости «Избург»',
@@ -4844,6 +4877,13 @@ const WANT_PHRASES = {
 };
 
 const PROJECT_RU = {
+  '08': {
+    title: 'Вит настаивает! Дизайн этикеток для настоек',
+    client: '',
+    role: 'Дизайн упаковки, Иллюстрация, Логотип, Дизайн лого',
+    software: 'Procreate (портрет), InDesign',
+    desc: 'Это заказ на дизайн этикеток для бутылок с домашними настойками для российских работников и жителей Вьетнама. Отсюда морская тематика. Заказчик попросил изобразить его в грозной позе, чтобы подчеркнуть игру слов в названии «Вит настаивает!». Настаивать можно и алкоголь, и на своём.'
+  },
   '20': {
     title: 'Izburg Real Estate (каталог и соцсети)',
     client: 'Избург',
@@ -5022,7 +5062,7 @@ function fillProjectModalCopy(card) {
   } else {
     description.textContent = ru?.desc || card.dataset.desc || '';
   }
-  document.getElementById('m-software').textContent = card.dataset.software || '—';
+  document.getElementById('m-software').textContent = ru?.software || card.dataset.software || '—';
   document.getElementById('m-year').textContent = card.dataset.year || '—';
 }
 
@@ -5124,11 +5164,11 @@ function initWorksPage() {
     group.remove();
   });
   const members = {
-    branding: ['03', '16', '13', '14', '15'],
-    print: ['06', '19', '03', '16', '13', '14', '20'],
+    branding: ['03', '16', '13', '14', '15', '08'],
+    print: ['06', '19', '03', '16', '13', '14', '20', '08'],
     social: ['16', '20'],
     events: ['19'],
-    illustration: ['06', '17', '13', '14']
+    illustration: ['06', '17', '13', '14', '08']
   };
   if (!isWorksPage) {
     const picked = new Map();
@@ -5192,6 +5232,7 @@ function initWorksPage() {
   const slides = [
     ['Type Shift/billboard-original.webp', 'Type Shift'],
     ['Izburg/catalogue-cover.webp', 'Izburg Real Estate'],
+    ['vitnastaivaet/case-bottle-mockup.webp', 'Vit insists!'],
     ['Fleur Ballet/instagram-horizontal.webp', 'Fleur Ballet'],
     ['athena/mail.webp', 'Athena'],
     ['Matcha verde/window.webp', 'Matcha Verde'],
@@ -5769,25 +5810,12 @@ const ATHENA_GALLERY_ROWS = [
 ];
 
 const VITNASTAIVAET_GALLERY_ROWS = [
-  { cols: 1, items: [{ src: 'vitnastaivaet/logo.webp', label: 'Logo' }] },
-  { cols: 3, items: [
-    { src: 'vitnastaivaet/pack1.webp', label: 'Packaging' },
-    { src: 'vitnastaivaet/pack2.webp', label: 'Packaging' },
-    { src: 'vitnastaivaet/pack3.webp', label: 'Packaging' }
-  ]},
-  { cols: 3, items: [
-    { src: 'vitnastaivaet/backpack1.webp', label: 'Back label' },
-    { src: 'vitnastaivaet/backpack2.webp', label: 'Back label' },
-    { src: 'vitnastaivaet/backpack3.webp', label: 'Back label' }
-  ]},
-  { cols: 1, items: [{ src: 'vitnastaivaet/bottles.webp', label: 'Product' }] },
-  { cols: 3, items: [
-    { src: 'vitnastaivaet/mockup1.webp', label: 'Mockup' },
-    { src: 'vitnastaivaet/mockup2.webp', label: 'Mockup' },
-    { src: 'vitnastaivaet/mockup3.webp', label: 'Mockup' }
-  ]},
-  { cols: 1, items: [{ src: 'vitnastaivaet/3bottle.webp', label: 'Product' }] },
-  { cols: 1, items: [{ src: 'vitnastaivaet/sticker.webp', label: 'Sticker' }] }
+  { cols: 1, items: [{ src: 'vitnastaivaet/case-logo.webp', label: 'Logo' }] },
+  { cols: 2, rowClass: 'gallery-portrait-pair gallery-portrait-fill', items: [
+    { src: 'vitnastaivaet/case-front-labels.webp' },
+    { src: 'vitnastaivaet/case-back-labels.webp' }
+  ] },
+  { cols: 1, items: [{ src: 'vitnastaivaet/case-bottle-mockup.webp' }] }
 ];
 
 const MATCHA_VERDE_FOLDER = 'Matcha verde';
