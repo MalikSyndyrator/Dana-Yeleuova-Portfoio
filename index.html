@@ -3737,11 +3737,20 @@ html:not(.works-page) #grid .work-track {
 .home-featured-work {
   min-width: 0;
 }
-.home-featured-work h2 {
+.home-featured-work > h2 {
   margin-bottom: 12px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--rule);
-  font: 400 clamp(18px, 2.2vw, 26px)/1.2 'Libre Baskerville', serif;
+  font: 700 clamp(18px, 2.2vw, 26px)/1.2 'Libre Baskerville', serif;
+}
+.home-featured-work .project-card-footer { margin-top: 9px; }
+.home-featured-work .project-card-title {
+  font-size: clamp(12px, 1.15vw, 14px);
+}
+.home-featured-work .project-card-meta { margin-top: 2px; }
+.home-featured-work .project-card-meta::before { content: '— '; }
+@media (max-width: 620px) {
+  .home-featured-work + .home-featured-work { margin-top: 12px; }
 }
 .home-featured-work .project-card-wrapper {
   opacity: 1;
@@ -3773,6 +3782,53 @@ html:not(.works-page) #grid .work-track {
 .works-filters button:hover { color: #393737; }
 @media (prefers-reduced-motion: reduce) {
   .works-carousel .works-slide, .works-filters button { transition: none; }
+}
+.testimonial-image {
+  -webkit-tap-highlight-color: transparent;
+}
+.testimonial-image:focus { outline: none; }
+@media (hover: hover) and (pointer: fine) {
+  .testimonial-image:focus-visible { outline: 2px solid #393737; }
+}
+.image-viewer-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.image-viewer-toolbar .testimonial-viewer-close { margin: 0 0 0 4px; }
+.image-viewer-zoom {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #fcf6e4;
+  font: 24px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.image-viewer-zoom:disabled { opacity: .4; }
+.image-viewer-viewport {
+  height: min(calc(100dvh - 76px), 780px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  align-content: safe center;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+.image-viewer-viewport::-webkit-scrollbar { display: none; }
+#testimonial-viewer .image-viewer-viewport img {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0 auto;
+}
+#testimonial-viewer[data-mode="case"] .testimonial-viewer-stage {
+  grid-template-columns: minmax(0, 1fr);
+}
+#testimonial-viewer[data-mode="case"] .testimonial-viewer-arrow { display: none; }
+@media (max-width: 767px) {
+  #m-gallery img, #m-img { cursor: zoom-in; }
 }
 </style>
 </head>
@@ -4010,7 +4066,8 @@ html:not(.works-page) #grid .work-track {
         </div>
       </div>
     </div>
-        <div class="project-card-wrapper">
+        <template id="malu-case-template">
+<div class="project-card-wrapper">
       <article class="project-card project-card--color proj-ar-4-5" data-project="18"
                data-title="Malu Bakery"
                data-client="PERSONAL PROJECT"
@@ -4031,6 +4088,7 @@ html:not(.works-page) #grid .work-track {
         </div>
       </div>
     </div>
+        </template>
         <div class="project-card-wrapper">
       <article class="project-card project-card--color proj-ar-4-5" data-project="17"
                data-title="Watercolor desserts series"
@@ -4221,13 +4279,15 @@ html:not(.works-page) #grid .work-track {
       </a>
     </div>
   </section>
-  <dialog id="testimonial-viewer" aria-labelledby="testimonials-title">
-    <form method="dialog">
+  <dialog id="testimonial-viewer" aria-label="Image viewer" data-i18n-aria="viewer.label">
+    <form method="dialog" class="image-viewer-toolbar">
+      <button type="button" class="image-viewer-zoom" data-zoom="-1" aria-label="Zoom out" data-i18n-aria="viewer.out">−</button>
+      <button type="button" class="image-viewer-zoom" data-zoom="1" aria-label="Zoom in" data-i18n-aria="viewer.in">+</button>
       <button type="submit" class="testimonial-viewer-close" data-i18n="modal.close" autofocus>Close</button>
     </form>
     <div class="testimonial-viewer-stage">
       <button type="button" class="testimonial-viewer-arrow" data-step="-1" aria-label="Previous testimonial" data-i18n-aria="home.previousTestimonial">←</button>
-      <img alt=""/>
+      <div class="image-viewer-viewport"><img alt="" draggable="false"/></div>
       <button type="button" class="testimonial-viewer-arrow" data-step="1" aria-label="Next testimonial" data-i18n-aria="home.nextTestimonial">→</button>
     </div>
   </dialog>
@@ -4588,6 +4648,9 @@ const I18N = {
     'home.greeting': 'Hi, I’m Dana Yeleuova',
     'home.intro': 'I’m a graphic designer with a university degree and a drive to create. I’ve worked with clients around the world for nearly three years. My clients trust my creative vision to help their brands leave a lasting impression.',
     'home.testimonials': 'Testimonials',
+    'viewer.label': 'Image viewer',
+    'viewer.in': 'Zoom in',
+    'viewer.out': 'Zoom out',
     'home.previousTestimonial': 'Previous testimonial',
     'home.nextTestimonial': 'Next testimonial',
     'home.testimonial1': 'Client testimonial 1',
@@ -4769,6 +4832,9 @@ const I18N = {
     'home.greeting': 'Привет, я Дана Елеуова',
     'home.intro': 'Я графический дизайнер с высшим образованием и жаждой творить. Уже около трёх лет я работаю с клиентами по всему миру. Мои клиенты доверяют моему видению, чтобы их бренды оставляли незабываемые впечатления.',
     'home.testimonials': 'Отзывы',
+    'viewer.label': 'Просмотр изображения',
+    'viewer.in': 'Увеличить',
+    'viewer.out': 'Уменьшить',
     'home.previousTestimonial': 'Предыдущий отзыв',
     'home.nextTestimonial': 'Следующий отзыв',
     'home.testimonial1': 'Отзыв клиента 1',
@@ -4826,7 +4892,7 @@ const I18N = {
 
     'about.lookArt': 'Посмотрите мои',
     'about.edu': 'Моё резюме',
-    'about.art': 'рисунки, живопись и цифровые работы',
+    'about.art': 'Рисунки, живопись и диджитал работы',
     'about.readMore': 'Читать дальше',
     'about.readLess': 'Свернуть',
     'contact.steps': 'Забронируйте звонок → Расскажите свою историю → Заполните бриф',
@@ -5278,7 +5344,6 @@ function initWorksPage() {
     ['Buondi Cafe/editable-templates.webp', 'Buondì Café'],
     ['thisisme/books2.webp', 'This Is Me'],
     ['Bloom/post-14.webp', 'Shades of Bloom'],
-    ['malu/post-15.webp', 'Malu Bakery'],
     ['Watercolor desserts/post-19.webp', 'Watercolor desserts series']
   ];
   const images = [...document.querySelectorAll('.works-slide')];
@@ -5475,7 +5540,7 @@ function runWithoutGsap() {
   });
   closeBtn?.addEventListener('click', hideAllModals);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') hideAllModals();
+    if (e.key === 'Escape' && !document.querySelector('dialog[open]')) hideAllModals();
   });
 
   document.querySelectorAll('.cat-link[data-scroll-to]').forEach((btn) => {
@@ -6322,7 +6387,7 @@ closeBtn.addEventListener('click', () => {
   else closeModal();
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
+  if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;
   if (isEduModalOpen()) {
     closeEduModal();
     return;
@@ -7546,34 +7611,90 @@ document.querySelectorAll('.work-group').forEach((group) => {
   if (typeof viewer.showModal !== 'function') return;
 
   const image = viewer.querySelector('img');
+  const viewport = viewer.querySelector('.image-viewer-viewport');
   const links = [...document.querySelectorAll('.testimonial-image')];
+  const zoomIn = viewer.querySelector('[data-zoom="1"]');
+  const zoomOut = viewer.querySelector('[data-zoom="-1"]');
+  const phone = window.matchMedia('(max-width: 767px)');
   let activeIndex = 0;
+  let scale = 1;
+  let pinch = null;
+
+  function setZoom(value) {
+    const oldScale = scale;
+    const centerX = (viewport.scrollLeft + viewport.clientWidth / 2) / oldScale;
+    const centerY = (viewport.scrollTop + viewport.clientHeight / 2) / oldScale;
+    scale = Math.min(4, Math.max(1, value));
+    zoomOut.disabled = scale <= 1;
+    zoomIn.disabled = scale >= 4;
+    if (!image.naturalWidth || !viewport.clientWidth) return;
+    const fit = Math.min(viewport.clientWidth / image.naturalWidth, viewport.clientHeight / image.naturalHeight, 1);
+    image.style.width = `${image.naturalWidth * fit * scale}px`;
+    image.style.height = `${image.naturalHeight * fit * scale}px`;
+    viewport.scrollLeft = centerX * scale - viewport.clientWidth / 2;
+    viewport.scrollTop = centerY * scale - viewport.clientHeight / 2;
+  }
+
+  function showImage(src, alt) {
+    scale = 1;
+    pinch = null;
+    viewport.scrollTop = 0;
+    viewport.scrollLeft = 0;
+    image.style.removeProperty('width');
+    image.style.removeProperty('height');
+    image.src = src;
+    image.alt = alt;
+    setZoom(1);
+  }
 
   function showTestimonial(index) {
     activeIndex = (index + links.length) % links.length;
     const link = links[activeIndex];
-    image.src = link.href;
-    image.alt = link.querySelector('img').alt;
+    showImage(link.href, link.querySelector('img').alt);
   }
 
+  image.addEventListener('load', () => setZoom(scale));
+  new ResizeObserver(() => setZoom(scale)).observe(viewport);
   links.forEach((link, index) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
-      showTestimonial(index);
-      link.focus({ preventScroll: true });
+      viewer.dataset.mode = 'reviews';
       viewer.showModal();
+      showTestimonial(index);
     });
+  });
+  document.getElementById('project-modal').addEventListener('click', (event) => {
+    if (!phone.matches || !event.target.matches('#m-gallery img, #m-img')) return;
+    const source = event.target;
+    viewer.dataset.mode = 'case';
+    viewer.showModal();
+    showImage(source.currentSrc || source.src, source.alt);
   });
   viewer.addEventListener('click', (event) => {
     const button = event.target.closest('button');
     if (button?.dataset.step) showTestimonial(activeIndex + Number(button.dataset.step));
+    else if (button?.dataset.zoom) setZoom(scale + Number(button.dataset.zoom) * 0.5);
     else if (!button && event.target !== image) viewer.close();
   });
   viewer.addEventListener('keydown', (event) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (viewer.dataset.mode !== 'reviews' || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
     event.preventDefault();
     showTestimonial(activeIndex + (event.key === 'ArrowLeft' ? -1 : 1));
   });
+  const distance = (touches) => Math.hypot(
+    touches[0].clientX - touches[1].clientX,
+    touches[0].clientY - touches[1].clientY
+  );
+  viewport.addEventListener('touchstart', (event) => {
+    if (event.touches.length === 2) pinch = { distance: distance(event.touches), scale };
+  }, { passive: true });
+  viewport.addEventListener('touchmove', (event) => {
+    if (!pinch || !pinch.distance || event.touches.length !== 2) return;
+    if (event.cancelable) event.preventDefault();
+    setZoom(pinch.scale * distance(event.touches) / pinch.distance);
+  }, { passive: false });
+  viewport.addEventListener('touchend', () => { pinch = null; });
+  viewport.addEventListener('touchcancel', () => { pinch = null; });
 })();
 </script>
 <script>
