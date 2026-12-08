@@ -3,7 +3,12 @@
 <head>
 <base href="/"/>
 <script>
-if (/^\/works\/?$/.test(location.pathname)) document.documentElement.classList.add('works-page');
+const openingWorks = /^\/works\/?$/.test(location.pathname);
+if (openingWorks) document.documentElement.classList.add('works-page');
+const returningFromWorks = new URLSearchParams(location.search).get('from') === 'works'
+  || (document.referrer && new URL(document.referrer).origin === location.origin
+    && /^\/works\/?$/.test(new URL(document.referrer).pathname));
+if (openingWorks || returningFromWorks) document.documentElement.classList.add('skip-loader');
 </script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
@@ -3720,6 +3725,55 @@ html:not(.works-page) #grid .work-track {
   .works-cards { grid-template-columns: minmax(0, 1fr); }
   .works-carousel { aspect-ratio: 1.65; }
 }
+.skip-loader #loader {
+  display: none !important;
+}
+.skip-loader .nav-logo,
+.skip-loader .nav-links li > a,
+.skip-loader .nav-lang-toggle {
+  opacity: 1;
+  transform: none;
+}
+.home-featured-work {
+  min-width: 0;
+}
+.home-featured-work h2 {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+  font: 400 clamp(18px, 2.2vw, 26px)/1.2 'Libre Baskerville', serif;
+}
+.home-featured-work .project-card-wrapper {
+  opacity: 1;
+  transform: none;
+}
+.home-featured-work .project-card {
+  aspect-ratio: 16 / 10;
+}
+.works-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 10px;
+  color: #393737;
+  text-decoration: none;
+}
+.works-back:hover { text-decoration: underline; }
+.works-carousel .works-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .38s ease;
+}
+.works-carousel .works-slide.is-current { opacity: 1; }
+.works-carousel-controls { z-index: 1; }
+.works-filters button { transition: color .18s ease, text-decoration-color .18s ease; }
+.works-filters button:not([aria-pressed="true"]) { color: #766d61; }
+.works-filters button:hover { color: #393737; }
+@media (prefers-reduced-motion: reduce) {
+  .works-carousel .works-slide, .works-filters button { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -3792,9 +3846,11 @@ html:not(.works-page) #grid .work-track {
        в•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђв•ђ -->
   <main id="grid">
     <section class="works-only works-hero" aria-labelledby="works-title">
-      <h1 id="works-title" data-i18n="works.title">Selected work</h1>
+      <a class="works-back" href="/?from=works"><span aria-hidden="true">←</span> <span data-i18n="works.back">Back</span></a>
+      <h1 id="works-title" data-i18n="works.title">Works</h1>
       <div class="works-carousel" aria-label="Featured projects" data-i18n-aria="works.featured">
-        <img id="works-carousel-image" alt="" width="1920" height="964" fetchpriority="high"/>
+        <img class="works-slide" alt="" width="1920" height="964" fetchpriority="high"/>
+        <img class="works-slide" alt="" width="1920" height="964" aria-hidden="true"/>
         <div class="works-carousel-controls">
           <button type="button" class="work-arrow" data-slide="-1" aria-label="Previous image" data-i18n-aria="works.previous">←</button>
           <button type="button" class="work-arrow" data-slide="1" aria-label="Next image" data-i18n-aria="works.next">→</button>
@@ -4419,7 +4475,8 @@ const I18N = {
     'work.previous': 'Previous projects',
     'work.next': 'Next projects',
     'work.branding': 'Branding/Logo design',
-    'works.title': 'Selected work',
+    'works.title': 'Works',
+    'works.back': 'Back',
     'works.showAll': 'Show all work',
     'works.featured': 'Featured projects',
     'works.previous': 'Previous image',
@@ -4587,7 +4644,8 @@ const I18N = {
     'work.previous': 'Предыдущие работы',
     'work.next': 'Следующие работы',
     'work.branding': 'Брендинг / лого',
-    'works.title': 'Избранные работы',
+    'works.title': 'Работы',
+    'works.back': 'Назад',
     'works.showAll': 'Показать все работы',
     'works.featured': 'Избранные проекты',
     'works.previous': 'Предыдущее фото',
@@ -5018,61 +5076,115 @@ function applyLang(fromUser) {
 
 function initWorksPage() {
   const groups = document.querySelectorAll('#grid .work-group');
+  const projects = new Map();
+  groups.forEach((group) => {
+    group.querySelectorAll('.project-card-wrapper').forEach((wrapper) => {
+      const id = wrapper.querySelector('.project-card').dataset.project;
+      if (!projects.has(id)) projects.set(id, wrapper);
+    });
+    group.remove();
+  });
+  const members = {
+    branding: ['03', '16', '13', '14', '15'],
+    print: ['06', '19', '03', '16', '13', '14'],
+    social: ['16'],
+    events: ['19'],
+    illustration: ['06', '17', '13', '14']
+  };
   if (!isWorksPage) {
-    const featured = new Set(['03', '19', '06']);
-    groups.forEach((group) => {
-      group.querySelectorAll('.project-card-wrapper').forEach((wrapper) => {
-        if (!featured.has(wrapper.querySelector('.project-card').dataset.project)) wrapper.remove();
-      });
-      if (!group.querySelector('.project-card')) group.remove();
-      else group.querySelector('.work-group-controls')?.remove();
+    const picked = new Map();
+    const used = new Set();
+    Object.entries(members).sort((a, b) => a[1].length - b[1].length).forEach(([category, ids]) => {
+      const fresh = ids.filter((id) => !used.has(id));
+      const choices = fresh.length ? fresh : ids;
+      const id = choices[Math.floor(Math.random() * choices.length)];
+      picked.set(category, id);
+      used.add(id);
+    });
+    const link = document.querySelector('.works-all-link');
+    Object.keys(members).forEach((category) => {
+      const section = document.createElement('section');
+      section.className = 'home-featured-work';
+      const title = document.createElement('h2');
+      title.dataset.i18n = 'works.filter.' + category;
+      title.textContent = t(title.dataset.i18n);
+      section.append(title, projects.get(picked.get(category)));
+      link.before(section);
     });
     return;
   }
 
   const list = document.getElementById('works-cards');
-  const projects = new Map();
-  groups.forEach((group) => {
-    group.querySelectorAll('.project-card-wrapper').forEach((wrapper) => {
-      const id = wrapper.querySelector('.project-card').dataset.project;
-      if (!projects.has(id)) {
-        projects.set(id, wrapper);
-        list.append(wrapper);
-      }
-    });
-    group.remove();
-  });
+  projects.forEach((wrapper) => list.append(wrapper));
   document.getElementById('work-nav-trigger').setAttribute('aria-current', 'page');
+  document.querySelector('.nav-logo').href = '/?from=works';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const filters = [...document.querySelectorAll('[data-work-filter]')];
-  const members = {"branding":["03","16","13","14","15"],"print":["06","19","03","16","13","14"],"social":["16"],"events":["19"],"illustration":["06","17","13","14"]};
+  let filterAnimation;
   filters.forEach((button) => {
     button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
       const ids = members[button.dataset.workFilter] || [...projects.keys()];
       const selected = new Set(ids);
       filters.forEach((filter) => filter.setAttribute('aria-pressed', String(filter === button)));
-      projects.forEach((wrapper, id) => { wrapper.hidden = !selected.has(id); });
-      ids.forEach((id) => list.append(projects.get(id)));
+      const startOpacity = Number(getComputedStyle(list).opacity);
+      filterAnimation?.cancel();
+      function render() {
+        projects.forEach((wrapper, id) => { wrapper.hidden = !selected.has(id); });
+        ids.forEach((id) => list.append(projects.get(id)));
+      }
+      if (reduceMotion.matches) {
+        render();
+        return;
+      }
+      filterAnimation = list.animate({ opacity: [startOpacity, 0] }, { duration: 120, fill: 'forwards' });
+      filterAnimation.onfinish = () => {
+        render();
+        filterAnimation.cancel();
+        filterAnimation = list.animate(
+          { opacity: [0, 1], transform: ['translateY(5px)', 'translateY(0)'] },
+          { duration: 240, easing: 'ease-out' }
+        );
+      };
     });
   });
 
   const slides = [
     ['Type Shift/billboard-original.webp', 'Type Shift'],
-    ['Type Shift/festival-map.webp', 'Type Shift'],
     ['Fleur Ballet/instagram-horizontal.webp', 'Fleur Ballet'],
-    ['athena/mail.webp', 'Athena']
+    ['athena/mail.webp', 'Athena'],
+    ['Matcha verde/window.webp', 'Matcha Verde'],
+    ['FIORA/2.webp', 'FIORA'],
+    ['thisisme/books2.webp', 'This Is Me'],
+    ['Bloom/post-14.webp', 'Shades of Bloom'],
+    ['malu/post-15.webp', 'Malu Bakery'],
+    ['Watercolor desserts/post-19.webp', 'Watercolor desserts series']
   ];
-  const image = document.getElementById('works-carousel-image');
+  const images = [...document.querySelectorAll('.works-slide')];
   let current = Math.floor(Math.random() * slides.length);
-  function showSlide() {
-    const [path, title] = slides[current];
+  let request = 0;
+  let visible = 0;
+  function setSlide(image, index) {
+    const [path, title] = slides[index];
     image.src = encodeURI(path);
     image.alt = title;
   }
-  showSlide();
+  setSlide(images[0], current);
+  images[0].classList.add('is-current');
   document.querySelectorAll('[data-slide]').forEach((button) => {
-    button.addEventListener('click', () => {
+    button.addEventListener('click', async () => {
       current = (current + Number(button.dataset.slide) + slides.length) % slides.length;
-      showSlide();
+      const token = ++request;
+      const next = 1 - visible;
+      setSlide(images[next], current);
+      try { await images[next].decode(); } catch (_) { return; }
+      if (token !== request) return;
+      images[visible].classList.remove('is-current');
+      images[visible].setAttribute('aria-hidden', 'true');
+      images[next].classList.add('is-current');
+      images[next].removeAttribute('aria-hidden');
+      visible = next;
     });
   });
 }
@@ -6171,6 +6283,10 @@ function closeModal() {
 const counterEl = document.getElementById('loader-counter');
 const progressEl = document.getElementById('loader-progress');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (document.documentElement.classList.contains('skip-loader')) {
+  gsap.set('.nav-logo, .nav-links li > a, .nav-lang-toggle', { opacity: 1, y: 0 });
+  ScrollTrigger.refresh();
+} else {
 const motionScale = prefersReducedMotion ? 0.2 : 1;
 const d = (sec) => sec * motionScale;
 
@@ -6226,6 +6342,7 @@ tl.to('#loader-name', {
 .add(() => {
   ScrollTrigger.refresh();
 });
+}
 
 /* Hero rotating niche word — only the middle word changes */
 let heroRotateIndex = 0;
@@ -6615,14 +6732,6 @@ logoNavTrigger.addEventListener('click', (e) => {
 });
 
 // РџСЂРѕРєСЂСѓС‚РєР° Рє ABOUT ME вЂ” С…РѕРІРµСЂ + РєР»РёРє
-let aboutScrollTimer = null;
-aboutNavTrigger.addEventListener('mouseenter', () => {
-  if (isWorksPage) return;
-  aboutScrollTimer = setTimeout(() => {
-    smoothScrollTo("#about", 1.0, 100);
-  }, 120);
-});
-aboutNavTrigger.addEventListener('mouseleave', () => clearTimeout(aboutScrollTimer));
 aboutNavTrigger.addEventListener('click', (e) => {
   if (isWorksPage) return;
   e.preventDefault();
@@ -6630,14 +6739,6 @@ aboutNavTrigger.addEventListener('click', (e) => {
 });
 
 // РџСЂРѕРєСЂСѓС‚РєР° Рє CONTACT вЂ” С…РѕРІРµСЂ + РєР»РёРє
-let contactScrollTimer = null;
-contactNavTrigger.addEventListener('mouseenter', () => {
-  if (isWorksPage) return;
-  contactScrollTimer = setTimeout(() => {
-    smoothScrollTo("#contact", 1.1);
-  }, 120);
-});
-contactNavTrigger.addEventListener('mouseleave', () => clearTimeout(contactScrollTimer));
 contactNavTrigger.addEventListener('click', (e) => {
   if (isWorksPage) return;
   e.preventDefault();
