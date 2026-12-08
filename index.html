@@ -3737,6 +3737,16 @@ html:not(.works-page) #grid .work-track {
 .home-featured-work {
   min-width: 0;
 }
+.category-works-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  color: #393737;
+  font-size: .85rem;
+  text-underline-offset: .22em;
+}
+#works-filters { scroll-margin-top: 100px; }
 .home-featured-work > h2 {
   margin-bottom: 12px;
   padding-bottom: 8px;
@@ -3954,7 +3964,7 @@ html.gsap-unavailable .home-featured-work .project-card::after {
         <div id="project-search-results"></div>
       </div>
     </dialog>
-    <div class="works-only works-filters" aria-label="Project categories" data-i18n-aria="works.filters">
+    <div id="works-filters" class="works-only works-filters" aria-label="Project categories" data-i18n-aria="works.filters">
       <button type="button" data-work-filter="all" data-i18n="works.filter.all" aria-pressed="true">All</button>
       <button type="button" data-work-filter="branding" data-i18n="works.filter.branding" aria-pressed="false">Branding</button>
       <button type="button" data-work-filter="print" data-i18n="works.filter.print" aria-pressed="false">Print</button>
@@ -4682,6 +4692,11 @@ const I18N = {
     'works.title': 'Works',
     'works.back': 'Back',
     'works.showAll': 'Show all work',
+    'works.showCategory.branding': 'Show all branding work',
+    'works.showCategory.print': 'Show all print work',
+    'works.showCategory.social': 'Show all social media work',
+    'works.showCategory.events': 'Show all event work',
+    'works.showCategory.illustration': 'Show all illustrations',
     'works.featured': 'Featured projects',
     'works.previous': 'Previous image',
     'works.next': 'Next image',
@@ -4872,6 +4887,11 @@ const I18N = {
     'works.title': 'Работы',
     'works.back': 'Назад',
     'works.showAll': 'Показать все работы',
+    'works.showCategory.branding': 'Показать все работы по брендингу',
+    'works.showCategory.print': 'Показать все принт-дизайны',
+    'works.showCategory.social': 'Показать все работы для соцсетей',
+    'works.showCategory.events': 'Показать все работы для ивентов',
+    'works.showCategory.illustration': 'Показать все иллюстрации',
     'works.featured': 'Избранные проекты',
     'works.previous': 'Предыдущее фото',
     'works.next': 'Следующее фото',
@@ -5338,7 +5358,7 @@ function initWorksPage() {
     group.remove();
   });
   const members = {
-    branding: ['03', '16', '13', '14', '15', '08', '22'],
+    branding: ['03', '22', '16', '13', '14', '15', '08'],
     print: ['06', '19', '03', '16', '13', '14', '20', '08', '22'],
     social: ['16', '20', '21'],
     events: ['19'],
@@ -5361,39 +5381,56 @@ function initWorksPage() {
       const title = document.createElement('h2');
       title.dataset.i18n = 'works.filter.' + category;
       title.textContent = t(title.dataset.i18n);
-      section.append(title, projects.get(picked.get(category)));
+      const categoryLink = document.createElement('a');
+      categoryLink.className = 'category-works-link';
+      categoryLink.href = '/works?category=' + category + '#works-filters';
+      categoryLink.dataset.i18n = 'works.showCategory.' + category;
+      categoryLink.textContent = t(categoryLink.dataset.i18n);
+      section.append(title, projects.get(picked.get(category)), categoryLink);
       link.before(section);
     });
     return;
   }
 
   const list = document.getElementById('works-cards');
-  projects.forEach((wrapper) => list.append(wrapper));
+  const featuredOrder = ['03', '22', '21'];
+  const allIds = [...featuredOrder, ...[...projects.keys()].filter((id) => !featuredOrder.includes(id))];
   document.getElementById('work-nav-trigger').setAttribute('aria-current', 'page');
   document.querySelector('.nav-logo').href = '/?from=works';
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const filters = [...document.querySelectorAll('[data-work-filter]')];
+  function renderFilter(button) {
+    const ids = members[button.dataset.workFilter] || allIds;
+    const selected = new Set(ids);
+    filters.forEach((filter) => filter.setAttribute('aria-pressed', String(filter === button)));
+    projects.forEach((wrapper, id) => { wrapper.hidden = !selected.has(id); });
+    ids.forEach((id) => list.append(projects.get(id)));
+  }
+
+  const requestedCategory = new URLSearchParams(location.search).get('category');
+  const initialFilter = filters.find((filter) => filter.dataset.workFilter === requestedCategory) || filters[0];
+  allIds.forEach((id) => list.append(projects.get(id)));
+  renderFilter(initialFilter);
+
   let filterAnimation;
   filters.forEach((button) => {
     button.addEventListener('click', () => {
       if (button.getAttribute('aria-pressed') === 'true') return;
-      const ids = members[button.dataset.workFilter] || [...projects.keys()];
-      const selected = new Set(ids);
       filters.forEach((filter) => filter.setAttribute('aria-pressed', String(filter === button)));
+      const url = new URL(location.href);
+      if (button.dataset.workFilter === 'all') url.searchParams.delete('category');
+      else url.searchParams.set('category', button.dataset.workFilter);
+      history.replaceState(history.state, '', url);
       const startOpacity = Number(getComputedStyle(list).opacity);
       filterAnimation?.cancel();
-      function render() {
-        projects.forEach((wrapper, id) => { wrapper.hidden = !selected.has(id); });
-        ids.forEach((id) => list.append(projects.get(id)));
-      }
       if (reduceMotion.matches) {
-        render();
+        renderFilter(button);
         return;
       }
       filterAnimation = list.animate({ opacity: [startOpacity, 0] }, { duration: 120, fill: 'forwards' });
       filterAnimation.onfinish = () => {
-        render();
+        renderFilter(button);
         filterAnimation.cancel();
         filterAnimation = list.animate(
           { opacity: [0, 1], transform: ['translateY(5px)', 'translateY(0)'] },
