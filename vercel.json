@@ -1,5 +1,26 @@
 {
   "buildCommand": "node build.mjs",
   "outputDirectory": "dist",
-  "cleanUrls": true
+  "rewrites": [
+    {
+      "source": "/works",
+      "destination": "/works.html"
+    },
+    {
+      "source": "/ru",
+      "destination": "/ru/index.html"
+    },
+    {
+      "source": "/ru/works",
+      "destination": "/ru/works.html"
+    },
+    {
+      "source": "/projects/:slug",
+      "destination": "/projects/:slug.html"
+    },
+    {
+      "source": "/ru/projects/:slug",
+      "destination": "/ru/projects/:slug.html"
+    }
+  ]
 }
