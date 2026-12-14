@@ -1,8 +1,5 @@
 {
-  "rewrites": [
-    {
-      "source": "/works",
-      "destination": "/index.html"
-    }
-  ]
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true
 }

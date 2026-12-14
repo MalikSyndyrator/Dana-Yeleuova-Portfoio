@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #fcf6e4;
+  color: #393737;
+  font: 16px/1.65 "Libre Baskerville", Georgia, serif;
+}
+a { color: inherit; text-underline-offset: .2em; }
+header, main { padding-inline: clamp(16px, 5vw, 72px); }
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-block: 20px;
+}
+header nav { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .85rem; }
+main { max-width: 1540px; margin-inline: auto; padding-block: 32px 64px; }
+.back { font-size: .9rem; }
+h1 { margin: 12px 0 20px; font-size: clamp(1.9rem, 5vw, 3.8rem); line-height: 1.18; }
+.description { max-width: 64ch; }
+dl { margin: 24px 0 32px; }
+dl div { display: flex; gap: 8px; }
+dt { font-weight: 700; }
+dd { margin: 0; }
+.gallery, .gallery-row { display: grid; gap: clamp(8px, 1.3vw, 20px); }
+.gallery-row { grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); align-items: start; }
+.gallery img { display: block; width: 100%; height: auto; }
+@media (max-width: 767px) {
+  .gallery-row { grid-template-columns: minmax(0, 1fr); }
+}

@@ -3,11 +3,13 @@
 <head>
 <base href="/"/>
 <script>
-const openingWorks = /^\/works\/?$/.test(location.pathname);
+const sitePrefix = /^\/ru(?:\/|$)/.test(location.pathname) ? '/ru' : '';
+const worksPathPattern = /^(?:\/ru)?\/works\/?$/;
+const openingWorks = worksPathPattern.test(location.pathname);
 if (openingWorks) document.documentElement.classList.add('works-page');
 const returningFromWorks = new URLSearchParams(location.search).get('from') === 'works'
   || (document.referrer && new URL(document.referrer).origin === location.origin
-    && /^\/works\/?$/.test(new URL(document.referrer).pathname));
+    && worksPathPattern.test(new URL(document.referrer).pathname));
 if (openingWorks || returningFromWorks) document.documentElement.classList.add('skip-loader');
 </script>
 <meta charset="UTF-8"/>
@@ -29,14 +31,6 @@ if (openingWorks || returningFromWorks) document.documentElement.classList.add('
 </script>
 <title>Dana Yeleuova — Graphic Designer &amp; Illustrator</title>
 <meta name="description" content="Dana Yeleuova designs brand identities, menus, packaging and event print for cafés, restaurants, shops and event agencies. Bachelor’s degree in graphic design."/>
-<script>
-(function () {
-  try {
-    var lang = localStorage.getItem('site-lang');
-    if (lang === 'ru' || lang === 'en') document.documentElement.lang = lang;
-  } catch (e) {}
-})();
-</script>
 <meta name="author" content="Dana Yeleuova"/>
 <link rel="canonical" href="https://www.danayeleuova.art/"/>
 
@@ -3142,6 +3136,7 @@ nav.is-over-hero .nav-lang-opt.is-active::after {
 .home-clients {
   padding-bottom: 0;
 }
+.contact-availability { margin: 0 auto 16px; }
 .brand-level-email {
   display: inline-grid;
   place-items: center;
@@ -3642,6 +3637,7 @@ html:not(.works-page) #grid .work-track {
   color: #fcf6e4;
   text-decoration: none;
 }
+.case-page-link { display: inline-block; margin-top: 6px; color: inherit; font-size: .8rem; text-underline-offset: .2em; }
 .works-hero h1 {
   margin: 0 0 18px;
   font: 400 clamp(29px, 5vw, 60px)/1.1 'Libre Baskerville', serif;
@@ -4426,6 +4422,7 @@ html.gsap-unavailable .home-featured-work .project-card::after {
   <!-- BRAND LEVEL CTA -->
   <section id="contact" class="home-only brand-level">
     <h2 class="brand-level-title" data-i18n="home.contact">Get in touch</h2>
+    <p class="contact-availability" data-i18n="home.availability">I work remotely with clients worldwide.</p>
     <a class="brand-level-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=danayel97%40gmail.com" target="_blank" rel="noopener noreferrer">danayel97@gmail.com</a>
     <div class="brand-level-socials">
       <a href="https://www.instagram.com/dana_does_design/" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram">Instagram
@@ -4709,7 +4706,8 @@ const I18N = {
     'works.previous': 'Previous image',
     'works.next': 'Next image',
     'works.filters': 'Project categories',
-    'works.metaTitle': 'Work — Dana Yeleuova',
+    'works.metaTitle': 'Graphic Design Portfolio — Dana Yeleuova',
+    'works.metaDescription': 'Explore branding, menus, social media design, event print and book illustrations by graphic designer Dana Yeleuova.',
     'works.filter.all': 'All',
     'works.filter.branding': 'Branding',
     'works.filter.print': 'Print',
@@ -4741,6 +4739,7 @@ const I18N = {
     'client.izburg': 'Izburg',
 
     'home.contact': 'Get in touch',
+    'home.availability': 'I work remotely with clients worldwide.',
     'hero.pause': 'Pause animation',
     'hero.play': 'Play animation',
     'loader.name': 'Dana',
@@ -4902,7 +4901,8 @@ const I18N = {
     'works.previous': 'Предыдущее фото',
     'works.next': 'Следующее фото',
     'works.filters': 'Категории работ',
-    'works.metaTitle': 'Работы — Дана Елеуова',
+    'works.metaTitle': 'Портфолио графического дизайнера — Дана Елеуова',
+    'works.metaDescription': 'Работы Даны Елеуовой: брендинг, дизайн меню и соцсетей, полиграфия для мероприятий и книжная иллюстрация.',
     'works.filter.all': 'Все',
     'works.filter.branding': 'Брендинг',
     'works.filter.print': 'Принт',
@@ -4934,6 +4934,7 @@ const I18N = {
     'client.izburg': 'Избург',
 
     'home.contact': 'Связаться со мной',
+    'home.availability': 'Работаю удалённо с клиентами по всему миру.',
     'hero.pause': 'Приостановить анимацию',
     'hero.play': 'Воспроизвести анимацию',
     'loader.name': 'Дана',
@@ -5172,11 +5173,7 @@ const PROJECT_RU = {
   }
 };
 
-let siteLang = 'en';
-try {
-  const stored = localStorage.getItem('site-lang');
-  if (stored === 'ru' || stored === 'en') siteLang = stored;
-} catch (e) {}
+const siteLang = sitePrefix ? 'ru' : 'en';
 
 let lastOpenedProjectCard = null;
 
@@ -5298,16 +5295,17 @@ function fitAboutToPhoto() {
 
 function applyLang(fromUser) {
   document.documentElement.lang = siteLang;
-  document.title = t(isWorksPage ? 'works.metaTitle' : 'meta.title');
-  if (isWorksPage) setMeta('link[rel="canonical"]', 'href', 'https://www.danayeleuova.art/works');
-  setMeta('meta[name="description"]', 'content', t('meta.description'));
-  setMeta('meta[property="og:title"]', 'content', t('meta.title'));
-  setMeta('meta[property="og:description"]', 'content', t('meta.description'));
+  const title = t(isWorksPage ? 'works.metaTitle' : 'meta.title');
+  const description = t(isWorksPage ? 'works.metaDescription' : 'meta.description');
+  document.title = title;
+  setMeta('meta[name="description"]', 'content', description);
+  setMeta('meta[property="og:title"]', 'content', title);
+  setMeta('meta[property="og:description"]', 'content', description);
   setMeta('meta[property="og:image:alt"]', 'content', t('meta.ogAlt'));
   setMeta('meta[property="og:site_name"]', 'content', t('name.full'));
-  setMeta('meta[name="twitter:title"]', 'content', t('meta.title'));
+  setMeta('meta[name="twitter:title"]', 'content', title);
   setMeta('meta[name="twitter:image:alt"]', 'content', t('meta.ogAlt'));
-  setMeta('meta[name="twitter:description"]', 'content', t('meta.description'));
+  setMeta('meta[name="twitter:description"]', 'content', description);
   setMeta('meta[name="author"]', 'content', t('name.full'));
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -5389,7 +5387,7 @@ function initWorksPage() {
       title.textContent = t(title.dataset.i18n);
       const categoryLink = document.createElement('a');
       categoryLink.className = 'category-works-link';
-      categoryLink.href = '/works?category=' + category + '#works-filters';
+      categoryLink.href = sitePrefix + '/works?category=' + category + '#works-filters';
       categoryLink.dataset.i18n = 'works.showCategory.' + category;
       categoryLink.textContent = t(categoryLink.dataset.i18n);
       section.append(title, projects.get(picked.get(category)), categoryLink);
@@ -5402,7 +5400,7 @@ function initWorksPage() {
   const featuredOrder = ['03', '22', '21'];
   const allIds = [...featuredOrder, ...[...projects.keys()].filter((id) => !featuredOrder.includes(id))];
   document.getElementById('work-nav-trigger').setAttribute('aria-current', 'page');
-  document.querySelector('.nav-logo').href = '/?from=works';
+  document.querySelector('.nav-logo').href = (sitePrefix || '/') + '?from=works';
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const filters = [...document.querySelectorAll('[data-work-filter]')];
@@ -5612,9 +5610,9 @@ function initProjectSearch() {
 function setSiteLang(lang) {
   if (lang !== 'en' && lang !== 'ru') return;
   if (lang === siteLang) return;
-  siteLang = lang;
-  try { localStorage.setItem('site-lang', lang); } catch (e) {}
-  applyLang(true);
+  const url = new URL(location.href);
+  url.pathname = (lang === 'ru' ? (isWorksPage ? '/ru/works' : '/ru') : (isWorksPage ? '/works' : '/'));
+  location.assign(url);
 }
 
 const PHONE_MQ = window.matchMedia('(max-width: 767px)');
